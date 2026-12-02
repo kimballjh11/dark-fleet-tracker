@@ -13,3 +13,5 @@
 12. Ports from Natural Earth until the World Port Index is reachable.
 13. Supabase publishable/secret keys are used, not the legacy anon/service_role keys (legacy retire early 2027). Variable names unchanged.
 14. Sanction listings get their own table (several lists per vessel); ingest_state.last_error is hidden from the public role.
+15. Polling uses the anonymous Open Waters tier from pg_cron/pg_net, so no token is stored in Supabase.
+16. Retention: 90 days for listed or elevated vessels, 7 days for other tankers, 30 days for cell counts.

@@ -32,5 +32,7 @@ try {
 } finally {
   const c = await call(S, "DELETE", `vessels?imo=eq.${PROBE}`); check("probe removed", c.status === 200 && c.rows === 1, c);
 }
-const left = await call(S, "GET", "vessels?select=id"); check("vessels empty again", left.rows === 0, left);
+const left = await call(S, "GET", `vessels?imo=eq.${PROBE}&select=id`); check("no probe left", left.rows === 0, left);
+const fn = await call(A, "POST", "rpc/rls_auto_enable", {}); check("anon cannot call rls_auto_enable", fn.status >= 400, fn);
+const ing = await call(A, "POST", "rpc/retention", {}); check("anon cannot reach ingest functions", ing.status === 404, ing);
 console.log(bad ? `${bad} FAILED` : "ALL PASSED"); process.exit(bad ? 1 : 0);
