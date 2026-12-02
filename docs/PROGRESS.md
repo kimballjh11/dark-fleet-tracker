@@ -1,9 +1,9 @@
 # Progress
 ## Phase 0: done except GFW
 GFW registration is with the owner; nothing about GFW is verified by call.
-## Phase 1: built and passing locally, not yet applied to Supabase
-Workspace, env validation, logging, zones, typed client, migration, RLS tests, CI file. Lint, typecheck and 53 tests pass on Postgres 18 / PostGIS 3.7. CI has never run because nothing is pushed.
-Supabase keys are in .env.local and accepted by the project (emtruzveysefligcgmjd).
-Remaining: apply the migration to Supabase and re-check RLS there with the publishable key.
-## Next
-Phase 2: ingest adapters and scheduled polling.
+## Phase 1: done
+Migration 20261202000001 applied by hand in the Supabase SQL editor on 2026-12-02 (project emtruzveysefligcgmjd), so Supabase's own migration history does not list it. `scripts/verify_remote_rls.ts` passed against the live project. CI file has never run (nothing pushed).
+## Phase 2: started
+Done: Open Waters adapter and parser, coverage cell counts, tests (61 pass in total). Owner approved the repo URL as the User-Agent contact.
+Open: database writes, retention, OFAC/OpenSanctions sync, ports load, schedule host, 24 hour run. No AIS data stored yet.
+Decision needed: where polling runs before the push. GitHub Actions is unavailable until then.
