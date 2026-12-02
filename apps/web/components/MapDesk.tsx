@@ -9,7 +9,7 @@ interface V { vessel_id: number; imo: string; name: string | null; flag: string 
 interface E { id: number; type: string; imo: string; name: string | null; start_ts: string; lat: number; lon: number; source: string }
 interface Data { vessels: V[]; monitored: number; events: E[]; sources: { source: string; last_success_at: string | null }[] }
 const ZONES: Record<string, [string, number, number, number, number]> = { gulf_finland: ["Gulf of Finland", 58.5, 20, 60.7, 30.5], south_baltic: ["South Baltic", 53.5, 10, 58.5, 21], sea_of_japan: ["Sea of Japan", 38, 130, 44, 142], malacca: ["Malacca and Singapore", 0, 99, 6, 106], uae_gulf: ["UAE Gulf", 24, 51, 27, 57], red_sea_s: ["Red Sea south", 11, 40, 21, 50], red_sea_n: ["Red Sea north", 20, 33, 30, 40] };
-const COLOR: Record<string, string> = { listed: "#ff6b5e", elevated: "#ffb020", watch: "#7cc4ff", gap: "#c792ea", sts: "#5ee6a8", spoof: "#f78fb3" };
+const COLOR: Record<string, string> = { listed: "#ff6b5e", elevated: "#ffb020", watch: "#7cc4ff", gap: "#c792ea", sts: "#5ee6a8" };
 function icon(shape: string, color: string): ImageData {
   const c = document.createElement("canvas"); c.width = c.height = 32; const x = c.getContext("2d"); if (!x) return new ImageData(32, 32); x.fillStyle = color; x.strokeStyle = "#07090c"; x.lineWidth = 3; x.beginPath();
   if (shape === "listed") { x.moveTo(16, 4); x.lineTo(28, 16); x.lineTo(16, 28); x.lineTo(4, 16); } else if (shape === "elevated") { x.moveTo(16, 4); x.lineTo(28, 27); x.lineTo(4, 27); } else if (shape === "watch") x.arc(16, 16, 10, 0, 7); else if (shape === "gap") { x.rect(6, 13, 20, 6); } else if (shape === "sts") { x.arc(10, 16, 6, 0, 7); x.moveTo(28, 16); x.arc(22, 16, 6, 0, 7); } else { x.moveTo(5, 5); x.lineTo(27, 27); x.lineTo(27, 16); x.lineTo(16, 5); }
@@ -31,6 +31,7 @@ export default function MapDesk() {
     let gone = false;
     import("maplibre-gl").then((ml) => {
       if (gone || !el.current) return;
+      ml.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const m = new ml.Map({ container: el.current, center: [70, 35], zoom: 1.8, maxZoom: 11, fadeDuration: calm ? 0 : 300, attributionControl: false, style: { version: 8, sources: { land: { type: "geojson", data: "/land.json", attribution: "Land: Natural Earth" }, zones: { type: "geojson", data: fc(Object.entries(ZONES).map(([id, [name, s, w, n, e]]) => ({ type: "Feature", properties: { id, name }, geometry: { type: "Polygon", coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] } }))) } }, layers: [{ id: "sea", type: "background", paint: { "background-color": "#07090c" } }, { id: "land", type: "fill", source: "land", paint: { "fill-color": "#141b23", "fill-outline-color": "#2a3542" } }, { id: "zones", type: "line", source: "zones", paint: { "line-color": "#4d6075", "line-dasharray": [3, 3] } }] } });
       m.addControl(new ml.NavigationControl({ showCompass: false }), "top-left");
@@ -62,13 +63,13 @@ export default function MapDesk() {
   const fresh = (p: string) => data?.sources.filter((s) => s.source.startsWith(p)).map((s) => s.last_success_at).filter(Boolean).sort().at(-1);
   const rows = (vs: V[]) => <ul className="list">{vs.map((v) => <li key={v.imo}><Link href={`/vessel/${v.imo}`} prefetch={false}><span>{v.name ?? "Name not reported"}</span><span className={`band ${v.band}`}>{SHAPE[v.band]} {BAND[v.band]}</span><span className="mono dim">IMO {v.imo}{v.flag ? ` · ${v.flag}` : ""}</span><span className="mono dim">{v.band === "listed" ? "" : `score ${v.score}`}</span></Link></li>)}</ul>;
   return <div className="desk">
-    <div className="map"><div ref={el} role="application" aria-label="Map of monitored tankers and events. The same vessels are listed beside the map." /><div className="legend"><span style={{ color: COLOR.listed }}>◆ Listed</span><span style={{ color: COLOR.elevated }}>▲ Elevated indicators</span><span style={{ color: COLOR.watch }}>● Watch</span><span style={{ color: COLOR.gap }}>▬ AIS gap</span><span style={{ color: COLOR.sts }}>●● Close meeting</span><span style={{ color: COLOR.spoof }}>◣ Position jump</span><span className="dim">Dashed: live zones</span></div></div>
+    <div className="map"><div ref={el} role="application" aria-label="Map of monitored tankers and events. The same vessels are listed beside the map." /><div className="legend"><span style={{ color: COLOR.listed }}>◆ Listed</span><span style={{ color: COLOR.elevated }}>▲ Elevated indicators</span><span style={{ color: COLOR.watch }}>● Watch</span><span style={{ color: COLOR.gap }}>▬ AIS gap</span><span style={{ color: COLOR.sts }}>●● Close meeting</span><span className="dim">Dashed: live zones</span></div></div>
     <aside className="panel" aria-label="Vessels">
       <h1>Tankers of interest</h1>
       <p className="note">{data ? `${data.monitored} tankers monitored. ` : ""}Listings are facts. Everything else is an indicator with other possible explanations.</p>
       <div className="filters">
         <label>Zone<select value={zone} onChange={(e) => setZone(e.target.value)}><option value="all">All zones</option>{Object.entries(ZONES).map(([k, z]) => <option key={k} value={k}>{z[0]}</option>)}</select></label>
-        <label>Event<select value={type} onChange={(e) => setType(e.target.value)}><option value="all">All events</option>{["gap", "sts", "spoof"].map((k) => <option key={k} value={k}>{EVENT[k]}</option>)}</select></label>
+        <label>Event<select value={type} onChange={(e) => setType(e.target.value)}><option value="all">All events</option>{["gap", "sts"].map((k) => <option key={k} value={k}>{EVENT[k]}</option>)}</select></label>
         <label>Window<select value={days} onChange={(e) => setDays(Number(e.target.value))}>{[7, 30, 90].map((d) => <option key={d} value={d}>{d} days</option>)}</select></label>
         <label>Ending {back === 0 ? "today" : `${back} days ago`}<input type="range" min={0} max={83} value={83 - back} onChange={(e) => setBack(83 - Number(e.target.value))} aria-valuetext={back === 0 ? "today" : `${back} days ago`} /></label>
       </div>

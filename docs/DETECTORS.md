@@ -11,5 +11,9 @@ All thresholds are in `packages/core/src/detect.ts` (constant `T`).
 
 Not implemented: position on land, same MMSI in two places, vessel age. Positions come from a single de-duplicated feed, the history API removes impossible positions itself, and no source gives build year reliably.
 
+## Calibration, 2026-12-02 (behavior only, 60 listed, 711 unlisted)
+AUC 0.738 pooled, after ignoring identity changes on ships with under 24 months of records (0.718 before; that rule was added after seeing shipyard-to-owner changes flagged). Pre-rule by zone: Gulf of Finland 0.673, Sea of Japan 0.704, South Baltic 0.926 (10 listed); Malacca and UAE have too few listed ships to judge. Component choice used the same data, so this is in-sample.
+Position jumps raised pooled AUC to 0.807 but cluster at Vladivostok and St Petersburg (interference). Live gaps had AUC 0.565. Neither is scored, stored or shown. Four close meetings were all at Primorsk, missing from Natural Earth.
+
 ## Score
-GFW gaps up to 30, live gaps up to 12, close meetings up to 20, position jumps up to 20, identity up to 40; capped at 100. Elevated indicators at 60, Watch at 30. Live gaps alone cannot leave Normal. Listed vessels show at least 80, but the behavior score is kept separate and calibration uses it alone.
+GFW gaps up to 30, close meetings up to 20, identity up to 40. Elevated indicators at 60, Watch at 30. Listed vessels show at least 80, but the behavior score is kept separate.

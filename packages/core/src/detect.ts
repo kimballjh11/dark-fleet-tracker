@@ -5,7 +5,7 @@ export const T = {
   stsNm: 0.5, stsMaxKn: 3, stsMinHours: 1, stsPortNm: 20, stsMaxStepMin: 45, stsPairMin: 12,
   anchorageCellDeg: 0.1, anchorageMinVessels: 5, anchorageMaxKn: 1,
   spoofKn: 30, spoofMinNm: 10, spoofMinMinutes: 2, spoofMaxHours: 6, jamCellDeg: 1, jamMinVessels: 3,
-  identityMonths: 12,
+  identityMonths: 12, newbuildMonths: 24,
 } as const;
 
 export interface Pos { ts: number; lat: number; lon: number; sog: number | null }
@@ -117,6 +117,9 @@ export function identityChanges(ids: readonly Identity[], now: number): { flags:
   const since = new Date(now); since.setUTCMonth(since.getUTCMonth() - T.identityMonths);
   const norm = (s: string | null): string => (s ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const sorted = [...ids].sort((x, y) => Date.parse(x.from) - Date.parse(y.from)), n = { flags: 0, names: 0, mmsis: 0 };
+  // A new ship swaps its yard name and flag on delivery, so it needs an older record before changes count.
+  const old = new Date(now); old.setUTCMonth(old.getUTCMonth() - T.newbuildMonths);
+  if (!sorted[0] || Date.parse(sorted[0].from) > old.getTime()) return n;
   sorted.forEach((b, i) => {
     const a = sorted[i - 1];
     if (!a || Date.parse(b.from) < since.getTime()) return;
@@ -127,12 +130,13 @@ export function identityChanges(ids: readonly Identity[], now: number): { flags:
   return n;
 }
 
-export interface ScoreInput { listed: boolean; liveGaps: number; gfwGaps: number; gfwGapHours: number; sts: number; spoof: number; flags: number; names: number; mmsis: number }
+/** Live gaps and position jumps are deliberately not scored: calibration showed they track receiver coverage and regional interference. */
+export interface ScoreInput { listed: boolean; gfwGaps: number; gfwGapHours: number; sts: number; flags: number; names: number; mmsis: number }
 export function score(x: ScoreInput): { score: number; behavior: number; band: "listed" | "elevated" | "watch" | "normal"; components: Record<string, number> } {
   const cap = (v: number, m: number): number => Math.min(m, v);
   const c = {
-    gfw_gaps: cap(x.gfwGaps * 12 + x.gfwGapHours / 24, 30), live_gaps: cap(x.liveGaps * 4, 12), sts: cap(x.sts * 10, 20),
-    spoof: cap(x.spoof * 10, 20), identity: cap(x.flags * 15 + x.names * 8 + Math.max(0, x.mmsis - x.flags) * 5, 40),
+    gfw_gaps: cap(x.gfwGaps * 12 + x.gfwGapHours / 24, 30), sts: cap(x.sts * 10, 20),
+    identity: cap(x.flags * 15 + x.names * 8 + Math.max(0, x.mmsis - x.flags) * 5, 40),
   };
   const behavior = Math.round(cap(Object.values(c).reduce((a, b) => a + b, 0), 100) * 10) / 10;
   const total = x.listed ? Math.max(80, behavior) : behavior;

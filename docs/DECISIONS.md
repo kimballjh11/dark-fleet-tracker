@@ -18,3 +18,7 @@
 17. GFW supplies identity history, gaps and loitering for vessels matched by IMO. Ship to ship detection uses live zones only.
 18. Owner chose to use Open Waters past tracks although they can contain aisstream positions that cannot be separated. Credit all sources. Live rows tagged aisstream are still dropped.
 19. Launch core first: map, ranked list, vessel pages, methodology, status, about, README (recommended; owner did not object).
+20. Position jumps and live gaps are diagnostics only (see DETECTORS.md calibration).
+21. UK, EU, Canada, Switzerland and UN listings added with dates from OpenSanctions; EU needs two sources.
+22. Identity changes are ignored on ships with under 24 months of identity records (shipyard-to-owner false positives).
+23. detect.ts never deletes stored events unless run with --prune, which needs owner approval.

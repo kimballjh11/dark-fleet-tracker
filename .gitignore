@@ -9,3 +9,5 @@ dist/
 *.pem
 .pnpm-store/
 fixtures/private/
+apps/web/public/maplibre/
+*.tsbuildinfo

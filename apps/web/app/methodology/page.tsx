@@ -1,3 +1,18 @@
 import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Methodology" };
-export default function Page() { return <div className="page"><h1>Methodology</h1><p>Validation results are being computed.</p></div>; }
+export default function Page() {
+  return <div className="page"><h1>Methodology</h1>
+    <p>This site answers two questions about tankers in seven monitored zones: is the ship on a sanctions list, and does its record show changes or silences that are unusual? The first is a fact with a date. The second is a prompt to look closer.</p>
+    <h2>What the score measures</h2>
+    <p>The behavior score runs from 0 to 100. It adds points for gaps in AIS recorded by Global Fishing Watch, slow close meetings between tankers away from ports, and changes of flag, name or radio identity in the past 12 months. Being listed adds nothing to it. A ship scoring 60 or more is marked Elevated indicators, and 30 or more is marked Watch.</p>
+    <h2>How well it works</h2>
+    <p>On December 2, 2026 we compared 60 listed tankers with 711 unlisted ones, using behavior alone. A random listed tanker scored higher than a random unlisted tanker 74 percent of the time, counting ties as half; chance is 50 percent.</p>
+    <div className="wrap"><table><thead><tr><th scope="col">Result</th><th scope="col">Listed</th><th scope="col">Unlisted</th></tr></thead><tbody>
+      <tr><td>Mean behavior score</td><td className="mono">13.3</td><td className="mono">1.4</td></tr><tr><td>Any identity change in 12 months</td><td className="mono">31 of 60</td><td className="mono">46 of 711</td></tr><tr><td>Score of 30 or more</td><td className="mono">11 of 60</td><td className="mono">4 of 711</td></tr><tr><td>Score of 60 or more</td><td className="mono">0 of 60</td><td className="mono">0 of 711</td></tr></tbody></table></div>
+    <p>Most listed tankers score low, so a low score is not a clean bill of health. Almost all of the separation comes from identity changes, and some of those happened because a ship was listed. We chose the components, and excluded ships with under 24 months of identity records, after seeing this same data, so expect weaker results on new ships.</p>
+    <h2>What we tested and left out</h2>
+    <ul><li><strong>Position jumps.</strong> We found 73 that survived a jamming filter. Most clustered near Vladivostok and St Petersburg, and some involved positions well inland. That pattern suggests regional interference, so jumps are not scored or shown.</li><li><strong>Short AIS gaps in live zones.</strong> A filter for receiver coverage removed 8,660 of 8,851. The remaining 191 barely separated listed from unlisted ships, so they are not scored or shown.</li><li><strong>Close meetings.</strong> Four were detected, all at the Primorsk oil terminal, which was missing from our port data. After adding it, none remain.</li><li><strong>Vessel age, positions on land, and one identity in two places</strong> are not implemented.</li></ul>
+    <h2>Coverage limits</h2><p>Live positions come from shore receivers, which reach tens of miles. The Red Sea zones have shown no tankers because no receiver there feeds our source, not because no tankers are there. Global Fishing Watch data runs several days behind and returned no gaps in the Gulf for September to November 2026. Encounter data from Global Fishing Watch is built around fishing, so it is not used.</p>
+    <h2>Sanctions matching</h2><p>Matches use the IMO number only, against OFAC, UK, EU, Canadian, Swiss and UN lists as downloaded on December 2, 2026. EU matches require agreement between two EU sources. A ship can broadcast an IMO number that is not its own. Lists change; check the official source.</p>
+    <h2>Ethics</h2><p>We do not name owners, managers or crews. We do not say that any unlisted ship has done anything wrong. No track download is offered.</p></div>;
+}

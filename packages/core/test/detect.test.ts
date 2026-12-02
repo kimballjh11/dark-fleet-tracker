@@ -42,13 +42,17 @@ it("counts identity changes inside 12 months only", () => {
   const i = (mmsi: string, flag: string, name: string, from: string) => ({ mmsi, flag, name, from, to: from });
   expect(identityChanges([i("1", "A", "X", "2020-01-01"), i("2", "B", "Y", "2021-01-01"), i("3", "C", "y.", "2026-06-01")], Date.parse("2026-12-02"))).toEqual({ flags: 1, names: 0, mmsis: 1 });
 });
+it("ignores shipyard-to-owner changes on new ships", () => {
+  const i = (mmsi: string, flag: string, name: string, from: string) => ({ mmsi, flag, name, from, to: from });
+  expect(identityChanges([i("1", "CHN", "YARD 18", "2026-01-01"), i("2", "IDN", "OWNER", "2026-03-01")], Date.parse("2026-12-02"))).toEqual({ flags: 0, names: 0, mmsis: 0 });
+});
 describe("score", () => {
-  const z: ScoreInput = { listed: false, liveGaps: 0, gfwGaps: 0, gfwGapHours: 0, sts: 0, spoof: 0, flags: 0, names: 0, mmsis: 0 };
+  const z: ScoreInput = { listed: false, gfwGaps: 0, gfwGapHours: 0, sts: 0, flags: 0, names: 0, mmsis: 0 };
   it("floors listed vessels but reports behavior separately", () => expect(score({ ...z, listed: true })).toMatchObject({ score: 80, behavior: 0, band: "listed" }));
   it("bands at 30 and 60", () => {
     expect(score(z).band).toBe("normal");
     expect(score({ ...z, flags: 2 }).band).toBe("watch");
     expect(score({ ...z, flags: 3, sts: 2 }).band).toBe("elevated");
   });
-  it("live gaps alone can never raise a vessel above normal", () => expect(score({ ...z, liveGaps: 99 }).band).toBe("normal"));
+  it("has no component for live gaps or position jumps", () => expect(Object.keys(score(z).components).sort()).toEqual(["behavior", "gfw_gaps", "identity", "sanctions", "sts"]));
 });
