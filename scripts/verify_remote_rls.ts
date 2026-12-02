@@ -16,6 +16,7 @@ let bad = 0;
 const check = (name: string, ok: boolean, got: unknown) => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name, JSON.stringify(got)); };
 const denied = (r: { code?: string | undefined }) => r.code === "42501";
 const A = env.SUPABASE_ANON_KEY, S = env.SUPABASE_SERVICE_ROLE_KEY, PROBE = "0000000";
+if (!A) throw new Error("SUPABASE_ANON_KEY is required for this check");
 for (const t of pub) { const r = await call(A, "GET", `${t}?limit=1`); check(`anon reads ${t}`, r.status === 200, r); }
 for (const t of priv) { const r = await call(A, "GET", `${t}?limit=1`); check(`anon cannot read ${t}`, denied(r), r); }
 for (const t of [...pub, ...priv, "ingest_state"]) {

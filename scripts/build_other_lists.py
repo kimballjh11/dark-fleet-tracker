@@ -1,8 +1,8 @@
 """Adds UK, EU, Canada, Switzerland and UN vessel listings (OpenSanctions, CC BY-NC 4.0) to sanctions.json. Usage: osdir outfile"""
-import json, re, sys
+import datetime, json, re, sys
 d, out = sys.argv[1:3]
 LISTS = {"gb_fcdo_sanctions": "UK FCDO", "eu_journal_sanctions": "EU", "ca_dfatd_sema_sanctions": "Canada SEMA", "ch_seco_sanctions": "Switzerland SECO", "un_1718_vessels": "UN 1718"}
-TODAY = "2026-12-02"
+TODAY = datetime.date.today().isoformat()
 def vessels(ds):
     for l in open(f"{d}/{ds}.json", encoding="utf-8"):
         e = json.loads(l)

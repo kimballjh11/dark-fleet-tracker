@@ -15,7 +15,23 @@ async function post(path: string, rows: unknown[], prefer: string) {
   }
 }
 const read = (f: string) => JSON.parse(readFileSync(f, "utf8")) as unknown[];
-await post("sanction_listings?on_conflict=list_name,list_ref", read("fixtures/private/sanctions.json"), "resolution=merge-duplicates,return=minimal");
+const fresh = read("fixtures/private/sanctions.json") as { list_name: string; list_ref: string }[];
+const stored: { list_name: string; list_ref: string }[] = [];
+for (let i = 0; ; i += 1000) {
+  const r = await fetch(url(`sanction_listings?select=list_name,list_ref&order=id&limit=1000&offset=${i}`), { headers: h });
+  if (!r.ok) throw new Error(`sanction_listings: HTTP ${r.status}`);
+  const d = (await r.json()) as typeof stored;
+  stored.push(...d);
+  if (d.length < 1000) break;
+}
+// A truncated download looks like mass delisting. Refuse any list that shrinks by more than 10 percent.
+for (const name of new Set(stored.map((s) => s.list_name))) {
+  const was = stored.filter((s) => s.list_name === name).length, now = fresh.filter((s) => s.list_name === name).length;
+  if (now < was * 0.9) throw new Error(`${name} shrank from ${was} to ${now}`);
+}
+const have = new Set(fresh.map((s) => `${s.list_name}:${s.list_ref}`));
+console.log("stored listings no longer published (not removed):", stored.filter((s) => !have.has(`${s.list_name}:${s.list_ref}`)).length);
+await post("sanction_listings?on_conflict=list_name,list_ref", fresh, "resolution=merge-duplicates,return=minimal");
 if ((await count("ports")) === 0) await post("ports", read("fixtures/private/ports.json"), "return=minimal");
 await post("ingest_state?on_conflict=source", [{ source: "ofac_sdn", last_success_at: new Date().toISOString(), last_error: null, rows_ingested: await count("sanction_listings") }], "resolution=merge-duplicates,return=minimal");
 console.log("sanction_listings", await count("sanction_listings"), "ports", await count("ports"));

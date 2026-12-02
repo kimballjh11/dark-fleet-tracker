@@ -3,10 +3,10 @@ import { z } from "zod";
 const optional = z.string().trim().optional().transform((v) => (v ? v : undefined));
 
 export const envSchema = z.object({
-  OPENWATERS_TOKEN: z.string().trim().min(1),
+  OPENWATERS_TOKEN: optional,
   OPENWATERS_USER_AGENT: optional,
   SUPABASE_URL: z.url(),
-  SUPABASE_ANON_KEY: z.string().trim().min(1),
+  SUPABASE_ANON_KEY: optional,
   SUPABASE_SERVICE_ROLE_KEY: z.string().trim().min(1),
   GFW_TOKEN: optional,
 });

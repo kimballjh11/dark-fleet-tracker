@@ -1,0 +1,28 @@
+name: refresh
+# Daily sanctions, Global Fishing Watch and detector run. Raw AIS stays on the runner and is never uploaded or cached.
+on:
+  schedule: [{ cron: "40 10 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: refresh, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      GFW_TOKEN: ${{ secrets.GFW_TOKEN }}
+      OPENWATERS_USER_AGENT: dark-fleet-tracker/0.1 (+https://github.com/${{ github.repository }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pnpm install --frozen-lockfile
+      - run: mkdir -p fixtures/private/tracks
+      - run: bash scripts/download_reference.sh "$RUNNER_TEMP/ref" fixtures/private
+      - run: pnpm exec tsx scripts/load_reference_data.ts
+      - run: node scripts/fetch_gfw.mjs
+      - run: node scripts/backfill_tracks.mjs
+      - run: pnpm exec tsx scripts/detect.ts --write
