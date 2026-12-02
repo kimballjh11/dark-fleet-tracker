@@ -15,3 +15,4 @@
 14. Sanction listings get their own table (several lists per vessel); ingest_state.last_error is hidden from the public role.
 15. Polling uses the anonymous Open Waters tier from pg_cron/pg_net, so no token is stored in Supabase.
 16. Retention: 90 days for listed or elevated vessels, 7 days for other tankers, 30 days for cell counts.
+17. GFW supplies identity history, gaps and loitering for vessels matched by IMO. Ship to ship detection uses live zones only.

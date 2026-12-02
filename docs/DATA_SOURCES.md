@@ -25,8 +25,20 @@ Limits: terrestrial only, so leaving range looks like going dark. Sources: AISHu
 ## OpenSanctions maritime.csv: verified, GO
 CC BY-NC 4.0. 2,019 vessel IMOs tagged `sanction` (all 1,555 OFAC IMOs included), 896 tagged `mare.shadow`, 120 of those shadow only. No listing dates in this file; EU, UK, Canada and Swiss dates are unresolved.
 
-## Global Fishing Watch: PENDING owner registration
-Token not yet available, so nothing is verified by call. From the docs: gaps, loitering and port visits cover all vessel types; encounters do not list tanker-to-tanker. Docs conflict on whether gap events are unfiltered or intentional only.
+## Global Fishing Watch: tested 2026-12-02, PARTIAL GO
+Token works. Box queries, 2026-09-01 to 2026-12-02 (first 200 events of each inspected, newest first):
+
+| Zone | Gaps | Encounters | Loitering |
+|---|---|---|---|
+| Gulf and Gulf of Oman | 0 | 12,118 | 80,196 |
+| Red Sea and Gulf of Aden | 138 | 11,082 | 37,583 |
+| Malacca | 6 | 570 | 31,682 |
+
+- Gaps: all 144 returned were flagged intentional, at least 12 hours, starting at least 93 km offshore. The guide's "naive gap" claim is wrong for this dataset.
+- Encounters: all 600 inspected were fishing-fishing. No tanker pairs seen.
+- There is no tanker type; tankers must be matched by IMO.
+- Newest events were about 4 days old.
+- Identity lookup by IMO works and returns past MMSI and flag (9187629: IRN and TZA).
 
 ## Ports: GO with Natural Earth
 `ne_10m_ports` (public domain). NGA World Port Index did not resolve from this network; retry later. Natural Earth land polygons downloaded.

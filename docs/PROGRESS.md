@@ -1,5 +1,5 @@
 # Progress
-## Phase 0: done except GFW tests (owner has a token)
+## Phase 0: done (GFW tested; partial go)
 ## Phase 1: done
 Migrations 1 to 3 were applied by hand in the Supabase SQL editor on 2026-12-02 (project emtruzveysefligcgmjd), so Supabase's migration history does not list them. CI has never run (nothing pushed).
 ## Phase 2: in progress
