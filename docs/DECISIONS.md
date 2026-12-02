@@ -1,0 +1,13 @@
+# Decisions
+1. Seven zones, not two: they fit the 400 square degree token. Red Sea shows "no coverage".
+2. Scheduled REST polling replaces the 24/7 worker (owner approved).
+3. Band renamed "Elevated indicators" (owner approved).
+4. AI layer dropped; templates instead (owner declined an API key).
+5. Drop `aisstream` rows: no published terms. Cost: South Baltic tankers 119 to 70 in the snapshot.
+6. Raw snapshots stay out of git: AISHub terms.
+7. OFAC source is SDN_ENHANCED.XML because the CSV has no listing dates.
+8. Calibrate on behavior components only; the sanctions floor would make the test circular.
+9. Shadow tags are shown separately and never count as Listed.
+10. Barrels use length bands: OFAC tonnage exists for only 44 of 829 tankers.
+11. Store tanker positions only, plus per-cell traffic counts for the coverage filter.
+12. Ports from Natural Earth until the World Port Index is reachable.

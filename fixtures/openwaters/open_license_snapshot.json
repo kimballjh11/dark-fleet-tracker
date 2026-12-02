@@ -1,0 +1,6629 @@
+{
+"type": "FeatureCollection",
+"attribution": [
+"Source: Fintraffic / digitraffic.fi, license CC 4.0 BY",
+"Data delivered by BarentsWatch (NLOD 2.0)"
+],
+"features": [
+{
+"geometry": {
+"coordinates": [
+20.302005,
+59.42513666666667
+],
+"type": "Point"
+},
+"id": 255916070,
+"properties": {
+"beam": 13,
+"callsign": "CQ2499",
+"cog": 332.8,
+"destination": "FIRAU",
+"draught": 6.1,
+"eta": "12-03 11:00",
+"flag": "PT",
+"heading": 334,
+"imo": 9552056,
+"kind": "vessel",
+"length": 100,
+"mmsi": 255916070,
+"msg_type": "PositionReport",
+"name": "ROCAMAR",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:22Z",
+"sog": 9.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 89,
+"to_port": 2,
+"to_starboard": 11,
+"to_stern": 11,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+20.146381666666667,
+59.55157
+],
+"type": "Point"
+},
+"id": 246507000,
+"properties": {
+"beam": 14,
+"callsign": "PHBA",
+"cog": 0,
+"destination": "KOKKOLA",
+"draught": 6.7,
+"eta": "12-04 08:00",
+"flag": "NL",
+"heading": 0,
+"imo": 9313826,
+"kind": "vessel",
+"length": 111,
+"mmsi": 246507000,
+"msg_type": "PositionReport",
+"name": "TERSCHELLING",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 9.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 97,
+"to_port": 3,
+"to_starboard": 11,
+"to_stern": 14,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+21.780166666666666,
+59.21617166666667
+],
+"type": "Point"
+},
+"id": 461000254,
+"properties": {
+"beam": 46,
+"callsign": "A4DV5",
+"cog": 230.1,
+"destination": "EGPSD",
+"draught": 9.3,
+"eta": "12-19 00:09",
+"flag": "OM",
+"heading": 230,
+"imo": 9610781,
+"kind": "vessel",
+"length": 250,
+"mmsi": 461000254,
+"msg_type": "PositionReport",
+"name": "NOMAD",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:14Z",
+"sog": 9.8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 208,
+"to_port": 31,
+"to_starboard": 15,
+"to_stern": 42,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+21.897755,
+59.132621666666665
+],
+"type": "Point"
+},
+"id": 255915771,
+"properties": {
+"beam": 42,
+"callsign": "CQ2229",
+"cog": 51.1,
+"destination": "BALTIC FOR ORDERS",
+"draught": 8.5,
+"eta": "12-03 19:00",
+"flag": "PT",
+"heading": 49,
+"imo": 9568172,
+"kind": "vessel",
+"length": 244,
+"mmsi": 255915771,
+"msg_type": "PositionReport",
+"name": "P.MONTEREY",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 12.9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 204,
+"to_port": 29,
+"to_starboard": 13,
+"to_stern": 40,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+21.534721666666666,
+59.059491666666666
+],
+"type": "Point"
+},
+"id": 314747000,
+"properties": {
+"beam": 20,
+"callsign": "8PLO9",
+"cog": 213.4,
+"destination": "EGEDK",
+"draught": 7.3,
+"eta": "12-17 05:00",
+"flag": "BB",
+"heading": 215,
+"imo": 9387607,
+"kind": "vessel",
+"length": 129,
+"mmsi": 314747000,
+"msg_type": "ShipStaticData",
+"name": "RMS MEL",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:27Z",
+"sog": 12.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 0,
+"to_port": 20,
+"to_starboard": 0,
+"to_stern": 129,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+21.489808333333333,
+59.03543166666667
+],
+"type": "Point"
+},
+"id": 341806002,
+"properties": {
+"beam": 19,
+"callsign": "V4SQ7",
+"cog": 213.3,
+"destination": "NLRTM",
+"draught": 6.3,
+"eta": "12-06 12:00",
+"flag": "KN",
+"heading": 215,
+"imo": 9292943,
+"kind": "vessel",
+"length": 133,
+"mmsi": 341806002,
+"msg_type": "PositionReport",
+"name": "ZEYNEP",
+"nav_status": 0,
+"seen": "2026-12-02T22:08:12Z",
+"sog": 10.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 120,
+"to_port": 10,
+"to_starboard": 9,
+"to_stern": 13,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+21.521406666666667,
+59.009545
+],
+"type": "Point"
+},
+"id": 354711000,
+"properties": {
+"beam": 33,
+"callsign": "H3RJ",
+"cog": 192.2,
+"destination": "LTKLJ",
+"draught": 10.7,
+"eta": "12-03 15:00",
+"flag": "PA",
+"heading": 192,
+"imo": 9155107,
+"kind": "vessel",
+"length": 196,
+"mmsi": 354711000,
+"msg_type": "PositionReport",
+"name": "MSC MARIA PIA",
+"nav_status": 0,
+"seen": "2026-12-02T21:52:08Z",
+"sog": 13.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 148,
+"to_port": 13,
+"to_starboard": 20,
+"to_stern": 48,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+21.839380000000002,
+59.25226
+],
+"type": "Point"
+},
+"id": 314322000,
+"properties": {
+"beam": 48,
+"callsign": "8PWU",
+"cog": 236.1,
+"destination": "SUEZ FOR ORDERS",
+"draught": 15,
+"eta": "12-18 17:00",
+"flag": "BB",
+"heading": 235,
+"imo": 9293129,
+"kind": "vessel",
+"length": 274,
+"mmsi": 314322000,
+"msg_type": "PositionReport",
+"name": "WARRIOR SPIRIT",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:29Z",
+"sog": 10.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 229,
+"to_port": 24,
+"to_starboard": 24,
+"to_stern": 45,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.019026666666665,
+59.52817666666667
+],
+"type": "Point"
+},
+"id": 255915979,
+"properties": {
+"beam": 23,
+"callsign": "CQ2437",
+"cog": 266.6,
+"destination": "FIKOK",
+"draught": 9.1,
+"eta": "12-04 02:00",
+"flag": "PT",
+"heading": 266,
+"imo": 9407988,
+"kind": "vessel",
+"length": 144,
+"mmsi": 255915979,
+"msg_type": "PositionReport",
+"name": "STEN BERGEN",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 9.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 114,
+"to_port": 8,
+"to_starboard": 15,
+"to_stern": 30,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.735421666666664,
+59.55802166666667
+],
+"type": "Point"
+},
+"id": 273396870,
+"properties": {
+"beam": 19,
+"callsign": "UFVH",
+"cog": 255.9,
+"destination": "RU KGD",
+"draught": 7.3,
+"eta": "12-04 13:00",
+"flag": "RU",
+"heading": 254,
+"imo": 8821802,
+"kind": "vessel",
+"length": 130,
+"mmsi": 273396870,
+"msg_type": "PositionReport",
+"name": "TIKSY",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 8.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 118,
+"to_port": 10,
+"to_starboard": 9,
+"to_stern": 12,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.847526666666667,
+59.551921666666665
+],
+"type": "Point"
+},
+"id": 255917332,
+"properties": {
+"beam": 13,
+"callsign": "CQ2961",
+"cog": 259.2,
+"destination": "FIKOK",
+"draught": 5.3,
+"eta": "12-04 18:00",
+"flag": "PT",
+"heading": 257,
+"imo": 9995868,
+"kind": "vessel",
+"length": 89,
+"mmsi": 255917332,
+"msg_type": "PositionReport",
+"name": "FORTY-TWO G.",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 5.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 79,
+"to_port": 5,
+"to_starboard": 8,
+"to_stern": 10,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.60999,
+59.41152666666667
+],
+"type": "Point"
+},
+"id": 305075300,
+"properties": {
+"beam": 27,
+"callsign": "V2B2075",
+"cog": 70.2,
+"destination": "RULED",
+"draught": 5.5,
+"eta": "12-03 18:00",
+"flag": "AG",
+"heading": 72,
+"imo": 9445203,
+"kind": "vessel",
+"length": 170,
+"mmsi": 305075300,
+"msg_type": "PositionReport",
+"name": "REK GRACE",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:24Z",
+"sog": 12.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 144,
+"to_port": 17,
+"to_starboard": 10,
+"to_stern": 26,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.705846666666666,
+59.901606666666666
+],
+"type": "Point"
+},
+"id": 230666000,
+"properties": {
+"beam": 14,
+"callsign": "OJRV",
+"cog": 288.9,
+"destination": "TURKU",
+"draught": 4.3,
+"eta": "12-03 03:00",
+"flag": "FI",
+"heading": 288,
+"imo": 9100138,
+"kind": "vessel",
+"length": 90,
+"mmsi": 230666000,
+"msg_type": "PositionReport",
+"name": "BALTIC MADONNA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:29Z",
+"sog": 10.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 77,
+"to_port": 7,
+"to_starboard": 7,
+"to_stern": 13,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.983206666666668,
+59.57906
+],
+"type": "Point"
+},
+"id": 631010148,
+"properties": {
+"beam": 44,
+"callsign": "3CAN76",
+"cog": 255,
+"destination": "RU ULU",
+"draught": 7.5,
+"eta": "12-02 11:00",
+"flag": "GQ",
+"imo": 9213313,
+"kind": "vessel",
+"length": 250,
+"mmsi": 631010148,
+"msg_type": "PositionReport",
+"name": "NOVAM",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:27Z",
+"sog": 3.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 200,
+"to_port": 22,
+"to_starboard": 22,
+"to_stern": 50,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.428735,
+59.340495000000004
+],
+"type": "Point"
+},
+"id": 273348830,
+"properties": {
+"beam": 8,
+"callsign": "UIBW",
+"cog": 50.5,
+"destination": "RU SPB",
+"draught": 2.1,
+"eta": "12-04 05:00",
+"flag": "RU",
+"heading": 52,
+"imo": 8870839,
+"kind": "vessel",
+"length": 89,
+"mmsi": 273348830,
+"msg_type": "PositionReport",
+"name": "LETNIY BEREG",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:13Z",
+"sog": 9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 12,
+"to_port": 0,
+"to_starboard": 8,
+"to_stern": 77,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.413341666666668,
+59.92248666666667
+],
+"type": "Point"
+},
+"id": 230128800,
+"properties": {
+"beam": 10,
+"callsign": "OH7045",
+"destination": "KASNAS AREA",
+"draught": 2,
+"eta": "09-15 12:00",
+"flag": "FI",
+"kind": "vessel",
+"length": 23,
+"mmsi": 230128800,
+"msg_type": "PositionReport",
+"name": "OERNEN",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:24Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 21,
+"to_port": 5,
+"to_starboard": 5,
+"to_stern": 2,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.440206666666665,
+59.48988166666666
+],
+"type": "Point"
+},
+"id": 273349470,
+"properties": {
+"beam": 14,
+"callsign": "UBUL4",
+"cog": 233.1,
+"destination": "RU KGD",
+"draught": 5.9,
+"eta": "12-04 06:00",
+"flag": "RU",
+"heading": 231,
+"imo": 9194062,
+"kind": "vessel",
+"length": 99,
+"mmsi": 273349470,
+"msg_type": "PositionReport",
+"name": "YANTARNY",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:29Z",
+"sog": 7.4,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 88,
+"to_port": 11,
+"to_starboard": 3,
+"to_stern": 11,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.94823166666667,
+59.82147166666667
+],
+"type": "Point"
+},
+"id": 209624000,
+"properties": {
+"beam": 16,
+"callsign": "5BGK6",
+"cog": 336.1,
+"destination": "SEOXE",
+"draught": 5.9,
+"eta": "12-04 12:00",
+"flag": "CY",
+"heading": 259,
+"imo": 9951850,
+"kind": "vessel",
+"length": 90,
+"mmsi": 209624000,
+"msg_type": "PositionReport",
+"name": "AQUAMAR",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:15Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 5,
+"to_port": 11,
+"to_starboard": 5,
+"to_stern": 85,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.455396666666665,
+59.50528666666666
+],
+"type": "Point"
+},
+"id": 311995000,
+"properties": {
+"beam": 25,
+"callsign": "C6UR3",
+"cog": 242,
+"destination": "ROSTOCK",
+"draught": 6.7,
+"eta": "12-04 03:30",
+"flag": "BS",
+"heading": 242,
+"imo": 9316282,
+"kind": "vessel",
+"length": 148,
+"mmsi": 311995000,
+"msg_type": "PositionReport",
+"name": "ELBE HIGHWAY",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 17.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 22,
+"to_port": 10,
+"to_starboard": 15,
+"to_stern": 126,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.797451666666667,
+59.530586666666665
+],
+"type": "Point"
+},
+"id": 273396150,
+"properties": {
+"beam": 13,
+"callsign": "UAOX",
+"cog": 256.9,
+"destination": "RUKGD",
+"draught": 5.5,
+"eta": "12-04 06:00",
+"flag": "RU",
+"heading": 258,
+"imo": 9279422,
+"kind": "vessel",
+"length": 83,
+"mmsi": 273396150,
+"msg_type": "PositionReport",
+"name": "KAPITAN KOKOVIN",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 6.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 75,
+"to_port": 7,
+"to_starboard": 6,
+"to_stern": 8,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.927851666666665,
+59.503
+],
+"type": "Point"
+},
+"id": 257115000,
+"properties": {
+"beam": 13,
+"callsign": "LAWO7",
+"cog": 65,
+"destination": "FIFOR",
+"draught": 4.5,
+"eta": "12-03 07:00",
+"flag": "NO",
+"heading": 67,
+"imo": 9006306,
+"kind": "vessel",
+"length": 88,
+"mmsi": 257115000,
+"msg_type": "PositionReport",
+"name": "SULA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 6.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 79,
+"to_port": 5,
+"to_starboard": 8,
+"to_stern": 9,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.955016666666666,
+59.79945
+],
+"type": "Point"
+},
+"id": 244519000,
+"properties": {
+"beam": 25,
+"callsign": "PHKD",
+"cog": 144.5,
+"destination": "DELBC",
+"draught": 7.6,
+"eta": "12-04 06:00",
+"flag": "NL",
+"heading": 145,
+"imo": 9307372,
+"kind": "vessel",
+"length": 205,
+"mmsi": 244519000,
+"msg_type": "PositionReport",
+"name": "GENCA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:23Z",
+"sog": 9.9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 142,
+"to_port": 20,
+"to_starboard": 5,
+"to_stern": 63,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.2184,
+59.490561666666665
+],
+"type": "Point"
+},
+"id": 230662000,
+"properties": {
+"beam": 14,
+"callsign": "OJRN",
+"cog": 53.5,
+"destination": "FIINK",
+"draught": 6.1,
+"eta": "12-03 08:00",
+"flag": "FI",
+"heading": 55,
+"imo": 9769116,
+"kind": "vessel",
+"length": 103,
+"mmsi": 230662000,
+"msg_type": "PositionReport",
+"name": "MIRVA VG",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 8.8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 90,
+"to_port": 6,
+"to_starboard": 8,
+"to_stern": 13,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.22011666666667,
+59.70605166666667
+],
+"type": "Point"
+},
+"id": 230697000,
+"properties": {
+"beam": 35,
+"callsign": "OJTP",
+"cog": 92.2,
+"destination": "FIHEL",
+"draught": 6.5,
+"eta": "12-03 04:00",
+"flag": "FI",
+"heading": 90,
+"imo": 9856842,
+"kind": "vessel",
+"length": 238,
+"mmsi": 230697000,
+"msg_type": "PositionReport",
+"name": "FINNECO II",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 13.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 118,
+"to_port": 3,
+"to_starboard": 32,
+"to_stern": 120,
+"type": 71
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.88620166666667,
+59.55121166666667
+],
+"type": "Point"
+},
+"id": 311001769,
+"properties": {
+"beam": 11,
+"callsign": "C6IT8",
+"cog": 251.5,
+"destination": "DKAAL",
+"draught": 3.6,
+"eta": "12-06 01:00",
+"flag": "BS",
+"heading": 248,
+"imo": 9060675,
+"kind": "vessel",
+"length": 82,
+"mmsi": 311001769,
+"msg_type": "PositionReport",
+"name": "WILSON ELBE",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:23Z",
+"sog": 7.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 68,
+"to_port": 5,
+"to_starboard": 6,
+"to_stern": 14,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.109146666666668,
+59.315955
+],
+"type": "Point"
+},
+"id": 305981000,
+"properties": {
+"beam": 15,
+"callsign": "V2GL4",
+"cog": 61.7,
+"destination": "EEPLS",
+"draught": 3.8,
+"eta": "12-03 01:00",
+"flag": "AG",
+"heading": 61,
+"imo": 9325130,
+"kind": "vessel",
+"length": 90,
+"mmsi": 305981000,
+"msg_type": "PositionReport",
+"name": "LISA LEHMANN",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 7.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 81,
+"to_port": 11,
+"to_starboard": 4,
+"to_stern": 9,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.839076666666664,
+59.67593
+],
+"type": "Point"
+},
+"id": 256882000,
+"properties": {
+"beam": 30,
+"callsign": "9HA6015",
+"cog": 257.1,
+"destination": "LVRIX",
+"draught": 8.7,
+"eta": "12-03 15:00",
+"flag": "MT",
+"heading": 257,
+"imo": 9961300,
+"kind": "vessel",
+"length": 205,
+"mmsi": 256882000,
+"msg_type": "PositionReport",
+"name": "CMA CGM RUNDALE",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 15,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 18,
+"to_port": 15,
+"to_starboard": 15,
+"to_stern": 187,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.084405,
+59.49698
+],
+"type": "Point"
+},
+"id": 352001597,
+"properties": {
+"beam": 32,
+"callsign": "3E3663",
+"cog": 71.3,
+"destination": "UST-LUGA",
+"draught": 12.8,
+"eta": "12-03 14:00",
+"flag": "PA",
+"heading": 72,
+"imo": 9603714,
+"kind": "vessel",
+"length": 189,
+"mmsi": 352001597,
+"msg_type": "PositionReport",
+"name": "BROAD YUAN",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:23Z",
+"sog": 9.8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 160,
+"to_port": 8,
+"to_starboard": 24,
+"to_stern": 29,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.465836666666668,
+59.64988
+],
+"type": "Point"
+},
+"id": 257998000,
+"properties": {
+"beam": 50,
+"callsign": "LAMU8",
+"cog": 253.1,
+"destination": "MARINER",
+"draught": 9,
+"eta": "12-06 17:00",
+"flag": "NO",
+"heading": 252,
+"imo": 9472529,
+"kind": "vessel",
+"length": 285,
+"mmsi": 257998000,
+"msg_type": "PositionReport",
+"name": "BODIL KNUTSEN",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 13.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 236,
+"to_port": 23,
+"to_starboard": 27,
+"to_stern": 49,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.153336666666668,
+59.587945
+],
+"type": "Point"
+},
+"id": 212302000,
+"properties": {
+"beam": 23,
+"callsign": "5BDG4",
+"cog": 253,
+"destination": "PLGDY",
+"draught": 7.9,
+"eta": "12-03 20:45",
+"flag": "CY",
+"heading": 252,
+"imo": 9430193,
+"kind": "vessel",
+"length": 151,
+"mmsi": 212302000,
+"msg_type": "PositionReport",
+"name": "HERCULES J",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:32Z",
+"sog": 15.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 139,
+"to_port": 12,
+"to_starboard": 11,
+"to_stern": 12,
+"type": 71
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.318241666666665,
+59.628775000000005
+],
+"type": "Point"
+},
+"id": 215622000,
+"properties": {
+"beam": 32,
+"callsign": "9HA5214",
+"cog": 252.3,
+"destination": "GOTHENBURG",
+"draught": 7,
+"eta": "12-01 23:00",
+"flag": "MT",
+"heading": 252,
+"imo": 9331919,
+"kind": "vessel",
+"length": 190,
+"mmsi": 215622000,
+"msg_type": "PositionReport",
+"name": "TAXIDIARA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:23Z",
+"sog": 10.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 162,
+"to_port": 19,
+"to_starboard": 13,
+"to_stern": 28,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.670866666666665,
+59.67265
+],
+"type": "Point"
+},
+"id": 538006652,
+"properties": {
+"beam": 32,
+"callsign": "V7PP3",
+"cog": 253,
+"destination": "EG PSD",
+"draught": 14.5,
+"eta": "12-19 10:00",
+"flag": "MH",
+"heading": 255,
+"imo": 9460916,
+"kind": "vessel",
+"length": 229,
+"mmsi": 538006652,
+"msg_type": "PositionReport",
+"name": "ETTY DREAM",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:24Z",
+"sog": 9.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 200,
+"to_port": 15,
+"to_starboard": 17,
+"to_stern": 29,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.647696666666665,
+59.46454666666667
+],
+"type": "Point"
+},
+"id": 246830000,
+"properties": {
+"beam": 22,
+"callsign": "PCMV",
+"cog": 173.1,
+"destination": "EEVEB",
+"draught": 6.1,
+"eta": "11-29 21:05",
+"flag": "NL",
+"heading": 359,
+"imo": 9466348,
+"kind": "vessel",
+"length": 143,
+"mmsi": 246830000,
+"msg_type": "PositionReport",
+"name": "ALAMOSBORG",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:24Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 127,
+"to_port": 10,
+"to_starboard": 12,
+"to_stern": 16,
+"type": 79
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.648506666666666,
+59.46574
+],
+"type": "Point"
+},
+"id": 341477002,
+"properties": {
+"beam": 11,
+"callsign": "V4GA7",
+"cog": 56.1,
+"destination": "TAMPA",
+"flag": "KN",
+"heading": 303,
+"imo": 7700594,
+"kind": "vessel",
+"length": 63,
+"mmsi": 341477002,
+"msg_type": "PositionReport",
+"name": "MARCELA ROSE",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:06Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 56,
+"to_port": 6,
+"to_starboard": 5,
+"to_stern": 7,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.569865,
+59.73539666666667
+],
+"type": "Point"
+},
+"id": 273343170,
+"properties": {
+"beam": 20,
+"callsign": "UBSL9",
+"cog": 76.8,
+"destination": "RU LED",
+"draught": 6.8,
+"eta": "12-03 12:00",
+"flag": "RU",
+"heading": 77,
+"imo": 9296999,
+"kind": "vessel",
+"length": 132,
+"mmsi": 273343170,
+"msg_type": "PositionReport",
+"name": "FESCO NAVARIN",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 11.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 122,
+"to_port": 6,
+"to_starboard": 14,
+"to_stern": 10,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.94499666666667,
+59.49502
+],
+"type": "Point"
+},
+"id": 230714000,
+"properties": {
+"beam": 13,
+"callsign": "OJUZ",
+"cog": 217.6,
+"destination": "EEMUG",
+"draught": 5,
+"eta": "12-02 18:00",
+"flag": "FI",
+"heading": 42,
+"imo": 9000833,
+"kind": "vessel",
+"length": 83,
+"mmsi": 230714000,
+"msg_type": "PositionReport",
+"name": "ANNIKA",
+"nav_status": 5,
+"seen": "2026-12-02T22:13:59Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 68,
+"to_port": 7,
+"to_starboard": 6,
+"to_stern": 15,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.709991666666667,
+59.46037166666667
+],
+"type": "Point"
+},
+"id": 259859000,
+"properties": {
+"beam": 11,
+"callsign": "LNJR",
+"cog": 330.9,
+"destination": "ETLL",
+"draught": 3,
+"eta": "04-21 06:30",
+"flag": "NO",
+"imo": 8411231,
+"kind": "vessel",
+"length": 63,
+"mmsi": 259859000,
+"msg_type": "PositionReport",
+"name": "HALTBAKK COMABAR",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:09Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 43,
+"to_port": 8,
+"to_starboard": 3,
+"to_stern": 20,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.649755000000003,
+59.46531166666667
+],
+"type": "Point"
+},
+"id": 245066000,
+"properties": {
+"beam": 18,
+"callsign": "PEAO",
+"cog": 23.9,
+"destination": "EETLL",
+"draught": 6.3,
+"eta": "11-30 20:00",
+"flag": "NL",
+"heading": 303,
+"imo": 1036824,
+"kind": "vessel",
+"length": 113,
+"mmsi": 245066000,
+"msg_type": "PositionReport",
+"name": "FRISIAN FUTURE",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:00Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 9,
+"to_port": 10,
+"to_starboard": 8,
+"to_stern": 104,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.653946666666666,
+59.46122666666667
+],
+"type": "Point"
+},
+"id": 246845000,
+"properties": {
+"beam": 15,
+"callsign": "PCNK",
+"cog": 326.9,
+"destination": "EE VEB",
+"draught": 3.9,
+"eta": "11-30 22:00",
+"flag": "NL",
+"heading": 304,
+"imo": 9518268,
+"kind": "vessel",
+"length": 100,
+"mmsi": 246845000,
+"msg_type": "PositionReport",
+"name": "GAASTBORG",
+"nav_status": 5,
+"seen": "2026-12-02T22:13:55Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 89,
+"to_port": 8,
+"to_starboard": 7,
+"to_stern": 11,
+"type": 79
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.08342,
+59.33235666666667
+],
+"type": "Point"
+},
+"id": 255915626,
+"properties": {
+"beam": 16,
+"callsign": "CQ2084",
+"cog": 102.7,
+"destination": "EE PLA",
+"draught": 4.5,
+"eta": "12-02 11:00",
+"flag": "PT",
+"heading": 103,
+"imo": 9973274,
+"kind": "vessel",
+"length": 99,
+"mmsi": 255915626,
+"msg_type": "PositionReport",
+"name": "SAAREMAA",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:41Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 90,
+"to_port": 12,
+"to_starboard": 4,
+"to_stern": 9,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.776596666666666,
+59.828471666666665
+],
+"type": "Point"
+},
+"id": 273216620,
+"properties": {
+"beam": 17,
+"callsign": "UBKK",
+"cog": 259.3,
+"destination": "RU_KGD",
+"draught": 4.9,
+"eta": "12-05 09:00",
+"flag": "RU",
+"heading": 256,
+"imo": 9889198,
+"kind": "vessel",
+"length": 141,
+"mmsi": 273216620,
+"msg_type": "PositionReport",
+"name": "ALEKSANDR SOKOLOV",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 119,
+"to_port": 10,
+"to_starboard": 7,
+"to_stern": 22,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.947766666666666,
+59.49666166666667
+],
+"type": "Point"
+},
+"id": 305476000,
+"properties": {
+"beam": 13,
+"callsign": "V2EM3",
+"cog": 308.2,
+"destination": "EEMUG",
+"draught": 5.8,
+"eta": "12-01 22:00",
+"flag": "AG",
+"heading": 41,
+"imo": 9155884,
+"kind": "vessel",
+"length": 90,
+"mmsi": 305476000,
+"msg_type": "ShipStaticData",
+"name": "KARION",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:30Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 76,
+"to_port": 9,
+"to_starboard": 4,
+"to_stern": 14,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.708511666666666,
+59.45797
+],
+"type": "Point"
+},
+"id": 276260000,
+"properties": {
+"beam": 11,
+"callsign": "ES2388",
+"cog": 358.2,
+"destination": "GOLF",
+"draught": 4,
+"eta": "07-01 22:00",
+"flag": "EE",
+"heading": 253,
+"imo": 8853946,
+"kind": "vessel",
+"length": 60,
+"mmsi": 276260000,
+"msg_type": "PositionReport",
+"name": "NAFTA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 42,
+"to_port": 5,
+"to_starboard": 6,
+"to_stern": 18,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.99566666666667,
+59.50491666666667
+],
+"type": "Point"
+},
+"id": 636016431,
+"properties": {
+"beam": 32,
+"callsign": "A8RL2",
+"cog": 47.8,
+"destination": "EEMUG",
+"draught": 10.5,
+"eta": "11-26 23:00",
+"flag": "LR",
+"heading": 137,
+"imo": 9227340,
+"kind": "vessel",
+"length": 281,
+"mmsi": 636016431,
+"msg_type": "ShipStaticData",
+"name": "MSC VAISHNAVI R.",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:29Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 232,
+"to_port": 13,
+"to_starboard": 19,
+"to_stern": 49,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.817130000000002,
+59.498826666666666
+],
+"type": "Point"
+},
+"id": 276306000,
+"properties": {
+"beam": 8,
+"callsign": "ESGB",
+"cog": 20,
+"destination": "MIIDURANNA SADAM",
+"draught": 3,
+"flag": "EE",
+"heading": 134,
+"imo": 8929109,
+"kind": "vessel",
+"length": 29,
+"mmsi": 276306000,
+"msg_type": "ShipStaticData",
+"name": "IKLA",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:55Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 18,
+"to_port": 3,
+"to_starboard": 5,
+"to_stern": 11,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.703341666666667,
+59.457265
+],
+"type": "Point"
+},
+"id": 210100000,
+"properties": {
+"beam": 13,
+"callsign": "5BAG7",
+"cog": 12.8,
+"destination": "EE TLL",
+"draught": 3.4,
+"eta": "10-31 06:30",
+"flag": "CY",
+"heading": 203,
+"imo": 9195717,
+"kind": "vessel",
+"length": 89,
+"mmsi": 210100000,
+"msg_type": "ShipStaticData",
+"name": "RIX FJORD",
+"nav_status": 5,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 74,
+"to_port": 7,
+"to_starboard": 6,
+"to_stern": 15,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.454931666666667,
+59.79357166666667
+],
+"type": "Point"
+},
+"id": 352001365,
+"properties": {
+"beam": 24,
+"callsign": "3E2123",
+"cog": 256.3,
+"destination": "PIETARSAARI",
+"draught": 6.7,
+"eta": "12-04 12:00",
+"flag": "PA",
+"heading": 258,
+"imo": 9888144,
+"kind": "vessel",
+"length": 158,
+"mmsi": 352001365,
+"msg_type": "PositionReport",
+"name": "EVA DIAMOND",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 11.8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 129,
+"to_port": 8,
+"to_starboard": 16,
+"to_stern": 29,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.701761666666666,
+59.455475
+],
+"type": "Point"
+},
+"id": 230015000,
+"properties": {
+"beam": 13,
+"callsign": "OJPX",
+"cog": 244.4,
+"destination": "EEPAS",
+"draught": 3.2,
+"eta": "11-07 14:00",
+"flag": "FI",
+"heading": 59,
+"imo": 8609606,
+"kind": "vessel",
+"length": 88,
+"mmsi": 230015000,
+"msg_type": "PositionReport",
+"name": "PRIMA DONNA",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:38Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 74,
+"to_port": 10,
+"to_starboard": 3,
+"to_stern": 14,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.71291,
+59.46202166666667
+],
+"type": "Point"
+},
+"id": 209325000,
+"properties": {
+"beam": 12,
+"callsign": "P3LL5",
+"cog": 182.9,
+"destination": "TALLINN",
+"draught": 3.2,
+"eta": "09-18 17:00",
+"flag": "CY",
+"heading": 222,
+"imo": 9065948,
+"kind": "vessel",
+"length": 87,
+"mmsi": 209325000,
+"msg_type": "PositionReport",
+"name": "RIX RIVER",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:28Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 77,
+"to_port": 5,
+"to_starboard": 7,
+"to_stern": 10,
+"type": 79
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.595993333333336,
+59.81053166666666
+],
+"type": "Point"
+},
+"id": 255890000,
+"properties": {
+"beam": 18,
+"callsign": "CQWR",
+"cog": 256.8,
+"destination": "SEOER",
+"draught": 6.6,
+"eta": "12-04 06:00",
+"flag": "PT",
+"heading": 255,
+"imo": 9939785,
+"kind": "vessel",
+"length": 120,
+"mmsi": 255890000,
+"msg_type": "PositionReport",
+"name": "LISELOTTE ESSBERGER",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:27Z",
+"sog": 9.8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 93,
+"to_port": 2,
+"to_starboard": 16,
+"to_stern": 27,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.649686666666664,
+59.463186666666665
+],
+"type": "Point"
+},
+"id": 563033400,
+"properties": {
+"beam": 32,
+"callsign": "9V3205",
+"cog": 158.6,
+"destination": "EEVEB",
+"draught": 6.9,
+"eta": "11-28 21:30",
+"flag": "SG",
+"heading": 30,
+"imo": 9781073,
+"kind": "vessel",
+"length": 200,
+"mmsi": 563033400,
+"msg_type": "PositionReport",
+"name": "SORSI",
+"nav_status": 5,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 176,
+"to_port": 20,
+"to_starboard": 12,
+"to_stern": 24,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.66048,
+59.45860166666667
+],
+"type": "Point"
+},
+"id": 246556000,
+"properties": {
+"beam": 22,
+"callsign": "PHHD",
+"cog": 213,
+"destination": "EETLL",
+"draught": 6,
+"eta": "04-10 08:10",
+"flag": "NL",
+"heading": 213,
+"imo": 9333539,
+"kind": "vessel",
+"length": 141,
+"mmsi": 246556000,
+"msg_type": "PositionReport",
+"name": "ARNEBORG",
+"nav_status": 5,
+"seen": "2026-12-02T22:16:01Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 127,
+"to_port": 10,
+"to_starboard": 12,
+"to_stern": 14,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.043871666666668,
+59.353696666666664
+],
+"type": "Point"
+},
+"id": 209974000,
+"properties": {
+"beam": 15,
+"callsign": "5BMR5",
+"cog": 201.6,
+"destination": "EEPLA",
+"draught": 5.9,
+"eta": "11-30 14:00",
+"flag": "CY",
+"heading": 151,
+"imo": 9017410,
+"kind": "vessel",
+"length": 90,
+"mmsi": 209974000,
+"msg_type": "PositionReport",
+"name": "RIX BAY",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:49Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 75,
+"to_port": 6,
+"to_starboard": 9,
+"to_stern": 15,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.815929999999998,
+59.58161666666667
+],
+"type": "Point"
+},
+"id": 374357000,
+"properties": {
+"beam": 17,
+"callsign": "3FHC8",
+"cog": 133.7,
+"destination": "EEMUG",
+"draught": 3.7,
+"eta": "11-30 06:00",
+"flag": "PA",
+"heading": 203,
+"imo": 9173446,
+"kind": "vessel",
+"length": 99,
+"mmsi": 374357000,
+"msg_type": "PositionReport",
+"name": "ARINA",
+"nav_status": 1,
+"seen": "2026-12-02T22:13:40Z",
+"sog": 0.4,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 80,
+"to_port": 8,
+"to_starboard": 9,
+"to_stern": 19,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.95565,
+59.494616666666666
+],
+"type": "Point"
+},
+"id": 314871000,
+"properties": {
+"beam": 32,
+"callsign": "8P2229",
+"cog": 216.6,
+"destination": "EEMUG",
+"draught": 7.9,
+"eta": "11-29 19:05",
+"flag": "BB",
+"heading": 312,
+"imo": 9748241,
+"kind": "vessel",
+"length": 200,
+"mmsi": 314871000,
+"msg_type": "PositionReport",
+"name": "FLAT",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:38Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 170,
+"to_port": 10,
+"to_starboard": 22,
+"to_stern": 30,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.075454999999998,
+59.775951666666664
+],
+"type": "Point"
+},
+"id": 246878000,
+"properties": {
+"beam": 22,
+"callsign": "PCQG",
+"cog": 24.9,
+"destination": "FIINK",
+"draught": 6.5,
+"eta": "12-02 23:00",
+"flag": "NL",
+"heading": 25,
+"imo": 9617698,
+"kind": "vessel",
+"length": 155,
+"mmsi": 246878000,
+"msg_type": "PositionReport",
+"name": "CORAL ENERGY",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 10.9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 135,
+"to_port": 10,
+"to_starboard": 12,
+"to_stern": 20,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.707151666666668,
+59.457745
+],
+"type": "Point"
+},
+"id": 276538000,
+"properties": {
+"beam": 7,
+"callsign": "ES2099",
+"cog": 0,
+"destination": "PALJASSAARE",
+"draught": 3,
+"eta": "11-15 20:00",
+"flag": "EE",
+"imo": 8846711,
+"kind": "vessel",
+"length": 30,
+"mmsi": 276538000,
+"msg_type": "PositionReport",
+"name": "LOTOS",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 15,
+"to_port": 4,
+"to_starboard": 3,
+"to_stern": 15,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.99315,
+59.840799999999994
+],
+"type": "Point"
+},
+"id": 309832000,
+"properties": {
+"beam": 27,
+"callsign": "C6VP9",
+"cog": 324,
+"destination": "FOR ORDERS",
+"draught": 7.4,
+"eta": "11-22 12:00",
+"flag": "BS",
+"heading": 258,
+"imo": 9335123,
+"kind": "vessel",
+"length": 184,
+"mmsi": 309832000,
+"msg_type": "PositionReport",
+"name": "MILOU",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:37Z",
+"sog": 0.8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 150,
+"to_port": 10,
+"to_starboard": 17,
+"to_stern": 34,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.923721666666665,
+59.85776666666666
+],
+"type": "Point"
+},
+"id": 511101642,
+"properties": {
+"beam": 18,
+"callsign": "T8A5103",
+"cog": 281.8,
+"destination": "BALTIC SEA",
+"draught": 5,
+"eta": "12-01 23:00",
+"flag": "PW",
+"heading": 227,
+"imo": 9359569,
+"kind": "vessel",
+"length": 99,
+"mmsi": 511101642,
+"msg_type": "ShipStaticData",
+"name": "SAMANYOLU",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:18Z",
+"sog": 0.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 77,
+"to_port": 10,
+"to_starboard": 8,
+"to_stern": 22,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.94658666666667,
+59.83361
+],
+"type": "Point"
+},
+"id": 371628000,
+"properties": {
+"beam": 27,
+"callsign": "3EDN3",
+"cog": 309.3,
+"destination": "VYSOTSK\\RU",
+"draught": 3.9,
+"eta": "12-01 12:00",
+"flag": "PA",
+"heading": 266,
+"imo": 9316945,
+"kind": "vessel",
+"length": 171,
+"mmsi": 371628000,
+"msg_type": "PositionReport",
+"name": "VENUS H",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:51Z",
+"sog": 0.8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 151,
+"to_port": 17,
+"to_starboard": 10,
+"to_stern": 20,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.895408333333332,
+59.82441666666667
+],
+"type": "Point"
+},
+"id": 636093372,
+"properties": {
+"beam": 32,
+"callsign": "5LQQ6",
+"cog": 298.4,
+"destination": "RUULU",
+"draught": 7.1,
+"eta": "12-02 01:00",
+"flag": "LR",
+"heading": 258,
+"imo": 1030806,
+"kind": "vessel",
+"length": 229,
+"mmsi": 636093372,
+"msg_type": "PositionReport",
+"name": "RAPHAEL",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:01Z",
+"sog": 0.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 198,
+"to_port": 21,
+"to_starboard": 11,
+"to_stern": 31,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.991885,
+59.854641666666666
+],
+"type": "Point"
+},
+"id": 273273370,
+"properties": {
+"beam": 42,
+"callsign": "UADF7",
+"cog": 321,
+"destination": "BALTIC PORT FORODER",
+"draught": 9,
+"eta": "11-30 12:00",
+"flag": "RU",
+"heading": 233,
+"imo": 9418482,
+"kind": "vessel",
+"length": 244,
+"mmsi": 273273370,
+"msg_type": "ShipStaticData",
+"name": "MERIDIAN",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:53Z",
+"sog": 0.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 205,
+"to_port": 21,
+"to_starboard": 21,
+"to_stern": 39,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.967266666666667,
+59.849666666666664
+],
+"type": "Point"
+},
+"id": 352005552,
+"properties": {
+"beam": 38,
+"callsign": "3E8798",
+"cog": 6,
+"destination": "UST LUGA",
+"draught": 8.5,
+"eta": "12-02 15:00",
+"flag": "PA",
+"heading": 224,
+"imo": 9310434,
+"kind": "vessel",
+"length": 230,
+"mmsi": 352005552,
+"msg_type": "ShipStaticData",
+"name": "TEN YUAN",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:07Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 195,
+"to_port": 24,
+"to_starboard": 14,
+"to_stern": 35,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.791276666666665,
+59.82539
+],
+"type": "Point"
+},
+"id": 256630000,
+"properties": {
+"beam": 32,
+"callsign": "9HA3968",
+"cog": 263.5,
+"destination": "UST LUGA,RUSSIA",
+"draught": 6.5,
+"eta": "12-03 04:00",
+"flag": "MT",
+"heading": 259,
+"imo": 9296236,
+"kind": "vessel",
+"length": 225,
+"mmsi": 256630000,
+"msg_type": "PositionReport",
+"name": "GLYKOFILOUSSA",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:47Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 195,
+"to_port": 11,
+"to_starboard": 21,
+"to_stern": 30,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.001375,
+59.50177833333333
+],
+"type": "Point"
+},
+"id": 305912000,
+"properties": {
+"beam": 14,
+"callsign": "V2QW3",
+"cog": 127.6,
+"destination": "EEMUG",
+"draught": 5.6,
+"eta": "12-02 05:00",
+"flag": "AG",
+"heading": 320,
+"imo": 9341770,
+"kind": "vessel",
+"length": 90,
+"mmsi": 305912000,
+"msg_type": "PositionReport",
+"name": "KARESSA",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:34Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 80,
+"to_port": 4,
+"to_starboard": 10,
+"to_stern": 10,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.915374999999997,
+59.97063166666667
+],
+"type": "Point"
+},
+"id": 228492700,
+"properties": {
+"beam": 27,
+"callsign": "FOZC",
+"cog": 230.5,
+"destination": "DENOK",
+"draught": 8.1,
+"eta": "12-05 06:00",
+"flag": "FR",
+"heading": 232,
+"imo": 1020643,
+"kind": "vessel",
+"length": 148,
+"mmsi": 228492700,
+"msg_type": "PositionReport",
+"name": "ECO MISTRAL",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 12.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 11,
+"to_port": 9,
+"to_starboard": 18,
+"to_stern": 137,
+"type": 71
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.99412166666667,
+59.945681666666665
+],
+"type": "Point"
+},
+"id": 461000249,
+"properties": {
+"beam": 44,
+"callsign": "A4DT8",
+"cog": 254,
+"destination": "EGPSD",
+"draught": 9.8,
+"eta": "12-18 19:00",
+"flag": "OM",
+"heading": 255,
+"imo": 9339337,
+"kind": "vessel",
+"length": 249,
+"mmsi": 461000249,
+"msg_type": "PositionReport",
+"name": "LAVENDER",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:23Z",
+"sog": 11.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 215,
+"to_port": 29,
+"to_starboard": 15,
+"to_stern": 34,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.900996666666668,
+59.84532166666667
+],
+"type": "Point"
+},
+"id": 311001724,
+"properties": {
+"beam": 32,
+"callsign": "C6IO4",
+"cog": 320,
+"destination": "BALTIC FOR ORDERS",
+"draught": 7,
+"eta": "11-27 15:00",
+"flag": "BS",
+"heading": 225,
+"imo": 9428384,
+"kind": "vessel",
+"length": 183,
+"mmsi": 311001724,
+"msg_type": "ShipStaticData",
+"name": "GUNMETAL JAG",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:24Z",
+"sog": 0.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 150,
+"to_port": 17,
+"to_starboard": 15,
+"to_stern": 33,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.855898333333336,
+59.84328166666667
+],
+"type": "Point"
+},
+"id": 314204000,
+"properties": {
+"beam": 42,
+"callsign": "8PSM",
+"cog": 305.3,
+"destination": "TBA",
+"draught": 9,
+"eta": "11-27 15:00",
+"flag": "BB",
+"heading": 247,
+"imo": 9231468,
+"kind": "vessel",
+"length": 245,
+"mmsi": 314204000,
+"msg_type": "PositionReport",
+"name": "GOLD TIDE",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:02Z",
+"sog": 0.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 203,
+"to_port": 10,
+"to_starboard": 32,
+"to_stern": 42,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.876931666666668,
+59.85691166666666
+],
+"type": "Point"
+},
+"id": 636025571,
+"properties": {
+"beam": 32,
+"callsign": "5LYC6",
+"cog": 0.2,
+"destination": "BALTIC FOR ORDERS",
+"draught": 10.7,
+"eta": "11-10 09:30",
+"flag": "LR",
+"heading": 236,
+"imo": 9399868,
+"kind": "vessel",
+"length": 183,
+"mmsi": 636025571,
+"msg_type": "PositionReport",
+"name": "JAXSON",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:52Z",
+"sog": 0.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 155,
+"to_port": 23,
+"to_starboard": 9,
+"to_stern": 28,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.992881666666666,
+59.81823166666666
+],
+"type": "Point"
+},
+"id": 538006523,
+"properties": {
+"beam": 32,
+"callsign": "V7OA7",
+"cog": 317,
+"destination": "RUVYS",
+"draught": 7.1,
+"eta": "12-01 17:00",
+"flag": "MH",
+"heading": 246,
+"imo": 9310628,
+"kind": "vessel",
+"length": 229,
+"mmsi": 538006523,
+"msg_type": "ShipStaticData",
+"name": "SUMMIT SUCCESS",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:32Z",
+"sog": 0.8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 201,
+"to_port": 12,
+"to_starboard": 20,
+"to_stern": 28,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.997668333333333,
+59.87139666666667
+],
+"type": "Point"
+},
+"id": 636023138,
+"properties": {
+"beam": 24,
+"callsign": "5LMD8",
+"cog": 8,
+"destination": "UST LUGA",
+"draught": 5.5,
+"eta": "11-14 04:00",
+"flag": "LR",
+"heading": 216,
+"imo": 9509255,
+"kind": "vessel",
+"length": 160,
+"mmsi": 636023138,
+"msg_type": "PositionReport",
+"name": "NH ELIF",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:18Z",
+"sog": 0.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 130,
+"to_port": 9,
+"to_starboard": 15,
+"to_stern": 30,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.842941666666665,
+59.878935
+],
+"type": "Point"
+},
+"id": 563271700,
+"properties": {
+"beam": 32,
+"callsign": "9VER7",
+"cog": 74.3,
+"destination": "RU LED",
+"draught": 7.7,
+"eta": "12-03 12:00",
+"flag": "SG",
+"heading": 76,
+"imo": 9692258,
+"kind": "vessel",
+"length": 183,
+"mmsi": 563271700,
+"msg_type": "PositionReport",
+"name": "AQUILA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 12,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 148,
+"to_port": 24,
+"to_starboard": 8,
+"to_stern": 35,
+"type": 82
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.573056666666666,
+59.900725
+],
+"type": "Point"
+},
+"id": 273214860,
+"properties": {
+"beam": 27,
+"callsign": "UGVB",
+"cog": 256.6,
+"destination": "RU KGD",
+"draught": 6,
+"eta": "12-01 13:07",
+"flag": "RU",
+"heading": 256,
+"imo": 9872341,
+"kind": "vessel",
+"length": 200,
+"mmsi": 273214860,
+"msg_type": "PositionReport",
+"name": "MARSHAL ROKOSSOVSKY",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:29Z",
+"sog": 11.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 14,
+"to_port": 23,
+"to_starboard": 4,
+"to_stern": 186,
+"type": 79
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.967626666666668,
+59.864871666666666
+],
+"type": "Point"
+},
+"id": 636014609,
+"properties": {
+"beam": 32,
+"callsign": "A8VG8",
+"cog": 319.3,
+"destination": "EETLL TALLINN",
+"draught": 8.5,
+"eta": "12-03 03:00",
+"flag": "LR",
+"heading": 250,
+"imo": 9425318,
+"kind": "vessel",
+"length": 183,
+"mmsi": 636014609,
+"msg_type": "ShipStaticData",
+"name": "CLEAN RAIDER",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:15Z",
+"sog": 0.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 150,
+"to_port": 23,
+"to_starboard": 9,
+"to_stern": 33,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.484558333333332,
+59.99131166666667
+],
+"type": "Point"
+},
+"id": 266454000,
+"properties": {
+"beam": 17,
+"callsign": "SGCJ",
+"cog": 286.5,
+"destination": "FI SKV",
+"draught": 5.4,
+"eta": "12-02 12:30",
+"flag": "SE",
+"heading": 243,
+"imo": 9442914,
+"kind": "vessel",
+"length": 123,
+"mmsi": 266454000,
+"msg_type": "PositionReport",
+"name": "DONIA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 0.9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 94,
+"to_port": 6,
+"to_starboard": 11,
+"to_stern": 29,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.821841666666668,
+59.842681666666664
+],
+"type": "Point"
+},
+"id": 273125530,
+"properties": {
+"beam": 44,
+"callsign": "UAZG7",
+"cog": 138.3,
+"destination": "BALTIC FOR ORDERS",
+"draught": 8,
+"eta": "11-30 19:00",
+"flag": "RU",
+"heading": 225,
+"imo": 9402471,
+"kind": "vessel",
+"length": 250,
+"mmsi": 273125530,
+"msg_type": "PositionReport",
+"name": "NEFRIT",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:30Z",
+"sog": 0.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 208,
+"to_port": 27,
+"to_starboard": 17,
+"to_stern": 42,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.782021666666665,
+59.83963166666667
+],
+"type": "Point"
+},
+"id": 477885300,
+"properties": {
+"beam": 32,
+"callsign": "VRVF8",
+"cog": 314.3,
+"destination": "TO ORDER",
+"draught": 7.7,
+"eta": "12-01 22:00",
+"flag": "HK",
+"heading": 251,
+"imo": 9952373,
+"kind": "vessel",
+"length": 229,
+"mmsi": 477885300,
+"msg_type": "PositionReport",
+"name": "AAI EVOLUTION",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:31Z",
+"sog": 0.9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 198,
+"to_port": 21,
+"to_starboard": 11,
+"to_stern": 31,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.712001666666666,
+59.83729666666667
+],
+"type": "Point"
+},
+"id": 314362000,
+"properties": {
+"beam": 48,
+"callsign": "8PAC7",
+"cog": 142.7,
+"destination": "OFF TALLIN",
+"draught": 9.2,
+"eta": "12-03 05:00",
+"flag": "BB",
+"heading": 208,
+"imo": 9274525,
+"kind": "vessel",
+"length": 277,
+"mmsi": 314362000,
+"msg_type": "ShipStaticData",
+"name": "SEA PARROT",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:47Z",
+"sog": 0.9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 239,
+"to_port": 17,
+"to_starboard": 31,
+"to_stern": 38,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.840651666666666,
+59.82166666666667
+],
+"type": "Point"
+},
+"id": 352001571,
+"properties": {
+"beam": 32,
+"callsign": "3E3477",
+"cog": 155,
+"destination": "UST LUGA",
+"draught": 7.1,
+"eta": "11-28 09:00",
+"flag": "PA",
+"heading": 255,
+"imo": 9287780,
+"kind": "vessel",
+"length": 225,
+"mmsi": 352001571,
+"msg_type": "PositionReport",
+"name": "ETERNAL BRIGHT",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:03Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 195,
+"to_port": 21,
+"to_starboard": 11,
+"to_stern": 30,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.16387166666667,
+59.986466666666665
+],
+"type": "Point"
+},
+"id": 352006698,
+"properties": {
+"beam": 22,
+"callsign": "3E8024",
+"cog": 257.6,
+"destination": "NLRTM????0",
+"draught": 9,
+"eta": "12-07 09:00",
+"flag": "PA",
+"heading": 255,
+"imo": 9315032,
+"kind": "vessel",
+"length": 134,
+"mmsi": 352006698,
+"msg_type": "PositionReport",
+"name": "BALTIC SHARK",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 11.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 127,
+"to_port": 15,
+"to_starboard": 7,
+"to_stern": 7,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.174255000000002,
+59.978071666666665
+],
+"type": "Point"
+},
+"id": 636022387,
+"properties": {
+"beam": 26,
+"callsign": "5LIN7",
+"cog": 256.7,
+"destination": "DK SKA/SKAGEN",
+"draught": 9.2,
+"eta": "12-05 20:00",
+"flag": "LR",
+"heading": 255,
+"imo": 9327097,
+"kind": "vessel",
+"length": 168,
+"mmsi": 636022387,
+"msg_type": "PositionReport",
+"name": "OLYMPIC SPIRIT",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 10.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 132,
+"to_port": 10,
+"to_starboard": 16,
+"to_stern": 36,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.07902,
+59.863011666666665
+],
+"type": "Point"
+},
+"id": 613467601,
+"properties": {
+"beam": 33,
+"callsign": "TJM6W",
+"cog": 313.4,
+"destination": "FOR ORDER",
+"draught": 7,
+"eta": "12-11 18:00",
+"flag": "CM",
+"heading": 236,
+"imo": 9332028,
+"kind": "vessel",
+"length": 183,
+"mmsi": 613467601,
+"msg_type": "PositionReport",
+"name": "GRIF",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:13Z",
+"sog": 0.4,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 149,
+"to_port": 19,
+"to_starboard": 14,
+"to_stern": 34,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.051056666666668,
+59.84106166666666
+],
+"type": "Point"
+},
+"id": 636021331,
+"properties": {
+"beam": 32,
+"callsign": "5LDL2",
+"cog": 139,
+"destination": "RUULU",
+"draught": 6,
+"eta": "12-02 22:10",
+"flag": "LR",
+"heading": 253,
+"imo": 9515096,
+"kind": "vessel",
+"length": 200,
+"mmsi": 636021331,
+"msg_type": "ShipStaticData",
+"name": "ELIM BOUNCE",
+"nav_status": 1,
+"seen": "2026-12-02T22:12:39Z",
+"sog": 0.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 173,
+"to_port": 20,
+"to_starboard": 12,
+"to_stern": 27,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.034879999999998,
+59.862071666666665
+],
+"type": "Point"
+},
+"id": 636025034,
+"properties": {
+"beam": 32,
+"callsign": "5LVM4",
+"cog": 310.8,
+"destination": "UST LUGA",
+"draught": 7.2,
+"eta": "12-02 12:00",
+"flag": "LR",
+"heading": 241,
+"imo": 9575228,
+"kind": "vessel",
+"length": 199,
+"mmsi": 636025034,
+"msg_type": "PositionReport",
+"name": "STAR SOUTHPORT",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:46Z",
+"sog": 0.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 170,
+"to_port": 20,
+"to_starboard": 12,
+"to_stern": 29,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.070018333333334,
+59.90447666666667
+],
+"type": "Point"
+},
+"id": 667001997,
+"properties": {
+"beam": 42,
+"callsign": "9LU2800",
+"cog": 147.2,
+"destination": "EETLL",
+"draught": 8.1,
+"eta": "11-29 10:00",
+"flag": "SL",
+"heading": 235,
+"imo": 9308857,
+"kind": "vessel",
+"length": 244,
+"mmsi": 667001997,
+"msg_type": "PositionReport",
+"name": "RYMO",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:33Z",
+"sog": 0.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 205,
+"to_port": 21,
+"to_starboard": 21,
+"to_stern": 39,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.012231666666665,
+59.83232666666667
+],
+"type": "Point"
+},
+"id": 636025354,
+"properties": {
+"beam": 32,
+"callsign": "5LXA6",
+"cog": 315.9,
+"destination": "FOR ORDER",
+"draught": 7,
+"eta": "11-30 09:00",
+"flag": "LR",
+"heading": 214,
+"imo": 9273351,
+"kind": "vessel",
+"length": 180,
+"mmsi": 636025354,
+"msg_type": "PositionReport",
+"name": "ETERNAL",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:05Z",
+"sog": 0.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 147,
+"to_port": 20,
+"to_starboard": 12,
+"to_stern": 33,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.06854,
+59.854505
+],
+"type": "Point"
+},
+"id": 636023934,
+"properties": {
+"beam": 32,
+"callsign": "5LQD4",
+"cog": 106.5,
+"destination": "RU ULU",
+"draught": 6.6,
+"eta": "12-01 16:00",
+"flag": "LR",
+"heading": 197,
+"imo": 9408293,
+"kind": "vessel",
+"length": 190,
+"mmsi": 636023934,
+"msg_type": "PositionReport",
+"name": "G PIONEER",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:45Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 164,
+"to_port": 10,
+"to_starboard": 22,
+"to_stern": 26,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.133656666666663,
+59.89508
+],
+"type": "Point"
+},
+"id": 636024675,
+"properties": {
+"beam": 32,
+"callsign": "5LTT7",
+"cog": 143.7,
+"destination": "RUULU",
+"draught": 7,
+"eta": "11-26 10:00",
+"flag": "LR",
+"heading": 227,
+"imo": 9621780,
+"kind": "vessel",
+"length": 189,
+"mmsi": 636024675,
+"msg_type": "PositionReport",
+"name": "STAR PEGASUS",
+"nav_status": 1,
+"seen": "2026-12-02T22:13:39Z",
+"sog": 1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 161,
+"to_port": 18,
+"to_starboard": 14,
+"to_stern": 28,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.091271666666668,
+59.88654666666666
+],
+"type": "Point"
+},
+"id": 352004884,
+"properties": {
+"beam": 28,
+"callsign": "3E7111",
+"cog": 318.1,
+"destination": "FOR ORDERS",
+"draught": 7.3,
+"eta": "11-27 10:30",
+"flag": "PA",
+"heading": 251,
+"imo": 9787340,
+"kind": "vessel",
+"length": 180,
+"mmsi": 352004884,
+"msg_type": "ShipStaticData",
+"name": "BEBEK",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:27Z",
+"sog": 0.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 147,
+"to_port": 22,
+"to_starboard": 6,
+"to_stern": 33,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.448506666666667,
+59.95746166666667
+],
+"type": "Point"
+},
+"id": 275545000,
+"properties": {
+"beam": 16,
+"callsign": "YLSR",
+"cog": 73.8,
+"destination": "RULED????0",
+"draught": 5.1,
+"eta": "12-03 08:00",
+"flag": "LV",
+"heading": 75,
+"imo": 9201865,
+"kind": "vessel",
+"length": 100,
+"mmsi": 275545000,
+"msg_type": "PositionReport",
+"name": "SERENADA?0",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:25Z",
+"sog": 11.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 91,
+"to_port": 11,
+"to_starboard": 5,
+"to_stern": 9,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.345433333333336,
+59.95314666666666
+],
+"type": "Point"
+},
+"id": 273459550,
+"properties": {
+"beam": 17,
+"callsign": "UBIS4",
+"cog": 76.8,
+"destination": "RU LED",
+"draught": 3.6,
+"eta": "05-12 09:35",
+"flag": "RU",
+"heading": 76,
+"imo": 9873113,
+"kind": "vessel",
+"length": 141,
+"mmsi": 273459550,
+"msg_type": "PositionReport",
+"name": "IDEL 3",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:22Z",
+"sog": 9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 120,
+"to_port": 4,
+"to_starboard": 13,
+"to_stern": 21,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.169345,
+59.734836666666666
+],
+"type": "Point"
+},
+"id": 244901000,
+"properties": {
+"beam": 13,
+"callsign": "PFBD",
+"cog": 99.6,
+"destination": "EEKND",
+"draught": 3.8,
+"eta": "12-03 02:00",
+"flag": "NL",
+"heading": 100,
+"imo": 9196204,
+"kind": "vessel",
+"length": 89,
+"mmsi": 244901000,
+"msg_type": "PositionReport",
+"name": "SYDBORG",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:27Z",
+"sog": 11.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 80,
+"to_port": 7,
+"to_starboard": 6,
+"to_stern": 9,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.740150000000003,
+59.42158166666666
+],
+"type": "Point"
+},
+"id": 230724000,
+"properties": {
+"beam": 15,
+"callsign": "OJWA",
+"cog": 281.2,
+"destination": "EESLM",
+"draught": 4.2,
+"eta": "12-02 05:00",
+"flag": "FI",
+"imo": 1074034,
+"kind": "vessel",
+"length": 105,
+"mmsi": 230724000,
+"msg_type": "ShipStaticData",
+"name": "SOFIA VG",
+"nav_status": 5,
+"seen": "2026-12-02T22:10:17Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 95,
+"to_port": 4,
+"to_starboard": 11,
+"to_stern": 10,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.734806666666667,
+59.418753333333335
+],
+"type": "Point"
+},
+"id": 255806444,
+"properties": {
+"beam": 17,
+"callsign": "CQEO9",
+"cog": 358.5,
+"destination": "EESLM????0",
+"draught": 5.5,
+"eta": "12-02 07:00",
+"flag": "PT",
+"heading": 273,
+"imo": 9191943,
+"kind": "vessel",
+"length": 99,
+"mmsi": 255806444,
+"msg_type": "PositionReport",
+"name": "VARMLAND?0",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:59Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 89,
+"to_port": 9,
+"to_starboard": 8,
+"to_stern": 10,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.646045,
+59.90900666666666
+],
+"type": "Point"
+},
+"id": 311000973,
+"properties": {
+"beam": 22,
+"callsign": "C6EQ7",
+"destination": "RU ULU",
+"draught": 6.8,
+"eta": "11-15 16:00",
+"flag": "BS",
+"heading": 230,
+"imo": 9181144,
+"kind": "vessel",
+"length": 150,
+"mmsi": 311000973,
+"msg_type": "ShipStaticData",
+"name": "BALTIC HEATHER",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:32Z",
+"sog": 1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 118,
+"to_port": 15,
+"to_starboard": 7,
+"to_stern": 32,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.453515,
+59.98984666666667
+],
+"type": "Point"
+},
+"id": 667001451,
+"properties": {
+"beam": 42,
+"callsign": "9LU2254",
+"cog": 334.1,
+"destination": "UST_LUGA",
+"draught": 8,
+"eta": "12-02 03:00",
+"flag": "SL",
+"heading": 350,
+"imo": 9308821,
+"kind": "vessel",
+"length": 244,
+"mmsi": 667001451,
+"msg_type": "PositionReport",
+"name": "BERRA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 4.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 213,
+"to_port": 17,
+"to_starboard": 25,
+"to_stern": 31,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.64284,
+59.92865666666667
+],
+"type": "Point"
+},
+"id": 636019539,
+"properties": {
+"beam": 32,
+"callsign": "D5UY7",
+"destination": "UST LUGA",
+"draught": 6.7,
+"eta": "11-26 15:00",
+"flag": "LR",
+"heading": 184,
+"imo": 9278686,
+"kind": "vessel",
+"length": 179,
+"mmsi": 636019539,
+"msg_type": "ShipStaticData",
+"name": "E PIONEER",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:08Z",
+"sog": 0.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 147,
+"to_port": 18,
+"to_starboard": 14,
+"to_stern": 32,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.660595,
+59.976504999999996
+],
+"type": "Point"
+},
+"id": 538012112,
+"properties": {
+"beam": 42,
+"callsign": "V7A3986",
+"cog": 118.5,
+"destination": "RUULU????0",
+"draught": 8.2,
+"eta": "12-02 12:00",
+"flag": "MH",
+"heading": 118,
+"imo": 9313486,
+"kind": "vessel",
+"length": 240,
+"mmsi": 538012112,
+"msg_type": "PositionReport",
+"name": "NYXORA???0",
+"nav_status": 0,
+"seen": "2026-12-02T22:14:13Z",
+"sog": 1.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 203,
+"to_port": 23,
+"to_starboard": 19,
+"to_stern": 37,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.411906666666667,
+59.86684666666667
+],
+"type": "Point"
+},
+"id": 256371000,
+"properties": {
+"beam": 44,
+"callsign": "9HA5814",
+"cog": 155.5,
+"destination": "RUULU",
+"draught": 8.2,
+"eta": "12-02 15:00",
+"flag": "MT",
+"heading": 192,
+"imo": 9960980,
+"kind": "vessel",
+"length": 250,
+"mmsi": 256371000,
+"msg_type": "ShipStaticData",
+"name": "NOUNOU",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:42Z",
+"sog": 31.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 204,
+"to_port": 26,
+"to_starboard": 18,
+"to_stern": 46,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.612381666666668,
+59.92372
+],
+"type": "Point"
+},
+"id": 314175000,
+"properties": {
+"beam": 32,
+"callsign": "8PRJ",
+"cog": 8,
+"destination": "RUULU",
+"draught": 10.3,
+"eta": "11-23 00:01",
+"flag": "BB",
+"heading": 212,
+"imo": 9253820,
+"kind": "vessel",
+"length": 205,
+"mmsi": 314175000,
+"msg_type": "PositionReport",
+"name": "PACIFIC MOON",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:47Z",
+"sog": 0.4,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 179,
+"to_port": 19,
+"to_starboard": 13,
+"to_stern": 26,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.662331666666667,
+59.916775
+],
+"type": "Point"
+},
+"id": 538012078,
+"properties": {
+"beam": 41,
+"callsign": "V7A3937",
+"destination": "RUULU",
+"draught": 8,
+"eta": "11-20 12:00",
+"flag": "MH",
+"heading": 186,
+"imo": 9297321,
+"kind": "vessel",
+"length": 244,
+"mmsi": 538012078,
+"msg_type": "PositionReport",
+"name": "NYSEA",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:56Z",
+"sog": 0.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 204,
+"to_port": 17,
+"to_starboard": 24,
+"to_stern": 40,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.435271666666665,
+59.85196666666666
+],
+"type": "Point"
+},
+"id": 273127330,
+"properties": {
+"beam": 42,
+"callsign": "UAWG6",
+"cog": 195.5,
+"destination": "RUULU",
+"draught": 8,
+"eta": "11-26 16:00",
+"flag": "RU",
+"heading": 195,
+"imo": 9332834,
+"kind": "vessel",
+"length": 243,
+"mmsi": 273127330,
+"msg_type": "ShipStaticData",
+"name": "SPESSARTIN",
+"nav_status": 0,
+"seen": "2026-12-02T22:03:14Z",
+"sog": 9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 203,
+"to_port": 30,
+"to_starboard": 12,
+"to_stern": 40,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.735031666666664,
+59.940828333333336
+],
+"type": "Point"
+},
+"id": 314837000,
+"properties": {
+"beam": 19,
+"callsign": "8PXO3",
+"cog": 182.9,
+"destination": "RU ULU",
+"draught": 4.7,
+"eta": "11-28 21:00",
+"flag": "BB",
+"heading": 188,
+"imo": 9590773,
+"kind": "vessel",
+"length": 134,
+"mmsi": 314837000,
+"msg_type": "PositionReport",
+"name": "ALUNA",
+"nav_status": 0,
+"seen": "2026-12-02T22:12:52Z",
+"sog": 4.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 113,
+"to_port": 4,
+"to_starboard": 15,
+"to_stern": 21,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.624945,
+59.93230666666667
+],
+"type": "Point"
+},
+"id": 273253130,
+"properties": {
+"beam": 46,
+"callsign": "UAAA7",
+"cog": 208.3,
+"destination": "RUULU",
+"draught": 13.5,
+"eta": "11-30 17:00",
+"flag": "RU",
+"heading": 208,
+"imo": 9610808,
+"kind": "vessel",
+"length": 250,
+"mmsi": 273253130,
+"msg_type": "PositionReport",
+"name": "ANATOLY KOLODKIN",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 207,
+"to_port": 23,
+"to_starboard": 23,
+"to_stern": 43,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.474641666666667,
+59.87945166666667
+],
+"type": "Point"
+},
+"id": 538002629,
+"properties": {
+"beam": 32,
+"callsign": "V7KJ8",
+"cog": 227.4,
+"destination": "RU ULU???0",
+"draught": 8.6,
+"eta": "12-02 15:00",
+"flag": "MH",
+"heading": 233,
+"imo": 9361225,
+"kind": "vessel",
+"length": 229,
+"mmsi": 538002629,
+"msg_type": "PositionReport",
+"name": "BAOSHAN SUCCESS",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 7.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 200,
+"to_port": 10,
+"to_starboard": 22,
+"to_stern": 29,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+20.975064999999997,
+60.68602
+],
+"type": "Point"
+},
+"id": 246125000,
+"properties": {
+"beam": 14,
+"callsign": "PHDG",
+"cog": 352.6,
+"destination": "UUSIKAUPUKI",
+"draught": 5.1,
+"eta": "11-02 00:30",
+"flag": "NL",
+"heading": 281,
+"imo": 9313876,
+"kind": "vessel",
+"length": 89,
+"mmsi": 246125000,
+"msg_type": "PositionReport",
+"name": "STEENBANK",
+"nav_status": 1,
+"seen": "2026-12-02T22:13:47Z",
+"sog": 0.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 76,
+"to_port": 10,
+"to_starboard": 4,
+"to_stern": 13,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+20.267495,
+60.06702
+],
+"type": "Point"
+},
+"id": 230046600,
+"properties": {
+"beam": 8,
+"callsign": "OH7931",
+"destination": "KUMLINGE",
+"eta": "09-30 12:00",
+"flag": "FI",
+"heading": 301,
+"kind": "vessel",
+"length": 22,
+"mmsi": 230046600,
+"msg_type": "PositionReport",
+"name": "SUBSEA VIII",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:48Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 19,
+"to_port": 4,
+"to_starboard": 4,
+"to_stern": 3,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+20.948576666666668,
+60.683805
+],
+"type": "Point"
+},
+"id": 246996000,
+"properties": {
+"beam": 14,
+"callsign": "PDVO",
+"cog": 310.7,
+"destination": "FIUKI",
+"draught": 6.7,
+"eta": "12-02 06:00",
+"flag": "NL",
+"heading": 272,
+"imo": 9419278,
+"kind": "vessel",
+"length": 111,
+"mmsi": 246996000,
+"msg_type": "PositionReport",
+"name": "CATHY JO",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:40Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 99,
+"to_port": 3,
+"to_starboard": 11,
+"to_stern": 12,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+20.710410000000003,
+60.21530666666667
+],
+"type": "Point"
+},
+"id": 230129940,
+"properties": {
+"beam": 8,
+"callsign": "OH4503",
+"destination": "SEGLINGELINJEN",
+"draught": 3.2,
+"eta": "01-19 17:00",
+"flag": "FI",
+"kind": "vessel",
+"length": 32,
+"mmsi": 230129940,
+"msg_type": "PositionReport",
+"name": "SEGLINGE",
+"nav_status": 3,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 16,
+"to_port": 2,
+"to_starboard": 6,
+"to_stern": 16,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+20.443136666666664,
+60.16979666666667
+],
+"type": "Point"
+},
+"id": 230938660,
+"properties": {
+"beam": 7,
+"callsign": "OGEP",
+"cog": 194.4,
+"destination": "GODBY",
+"draught": 2.8,
+"eta": "12-03 02:46",
+"flag": "FI",
+"heading": 195,
+"imo": 5135977,
+"kind": "vessel",
+"length": 50,
+"mmsi": 230938660,
+"msg_type": "PositionReport",
+"name": "LEONIE",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:14Z",
+"sog": 7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 39,
+"to_port": 4,
+"to_starboard": 3,
+"to_stern": 11,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+21.520858333333333,
+60.40994
+],
+"type": "Point"
+},
+"id": 245897000,
+"properties": {
+"beam": 26,
+"callsign": "PBNN",
+"cog": 329.1,
+"destination": "RAUMA",
+"draught": 7.2,
+"eta": "12-03 04:45",
+"flag": "NL",
+"heading": 329,
+"imo": 9345398,
+"kind": "vessel",
+"length": 205,
+"mmsi": 245897000,
+"msg_type": "PositionReport",
+"name": "PLYCA",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 17.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 144,
+"to_port": 26,
+"to_starboard": 0,
+"to_stern": 61,
+"type": 71
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+21.55643,
+60.17460666666667
+],
+"type": "Point"
+},
+"id": 230107940,
+"properties": {
+"beam": 4,
+"callsign": "OHA5367",
+"cog": 295.6,
+"destination": "VERKAN",
+"draught": 1.2,
+"eta": "08-27 13:15",
+"flag": "FI",
+"kind": "vessel",
+"length": 16,
+"mmsi": 230107940,
+"msg_type": "ShipStaticData",
+"name": "FINEXPRESS",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:34Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 14,
+"to_port": 2,
+"to_starboard": 2,
+"to_stern": 2,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.018471666666667,
+60.121541666666666
+],
+"type": "Point"
+},
+"id": 230941810,
+"properties": {
+"beam": 8,
+"callsign": "OH2384",
+"cog": 149.7,
+"destination": "UUSIKAUPUNKI",
+"draught": 1.8,
+"flag": "FI",
+"heading": 220,
+"kind": "vessel",
+"length": 22,
+"mmsi": 230941810,
+"msg_type": "PositionReport",
+"name": "KALA 6",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 19,
+"to_port": 4,
+"to_starboard": 4,
+"to_stern": 3,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.106706666666664,
+60.23053166666667
+],
+"type": "Point"
+},
+"id": 266435000,
+"properties": {
+"beam": 16,
+"callsign": "SBZJ",
+"cog": 346.6,
+"destination": "FIOUL",
+"draught": 6.8,
+"eta": "12-04 09:00",
+"flag": "SE",
+"heading": 346,
+"imo": 9781516,
+"kind": "vessel",
+"length": 100,
+"mmsi": 266435000,
+"msg_type": "PositionReport",
+"name": "FURUVIK",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:27Z",
+"sog": 11.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 82,
+"to_port": 13,
+"to_starboard": 3,
+"to_stern": 18,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.219055,
+60.44161999999999
+],
+"type": "Point"
+},
+"id": 230693000,
+"properties": {
+"beam": 13,
+"callsign": "OJTT",
+"cog": 160,
+"destination": "FITKU",
+"draught": 5.2,
+"eta": "12-02 15:00",
+"flag": "FI",
+"heading": 177,
+"imo": 9195652,
+"kind": "vessel",
+"length": 88,
+"mmsi": 230693000,
+"msg_type": "PositionReport",
+"name": "PRIMA LADY",
+"nav_status": 5,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 79,
+"to_port": 6,
+"to_starboard": 7,
+"to_stern": 9,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.049866666666667,
+60.31666666666667
+],
+"type": "Point"
+},
+"id": 230722000,
+"properties": {
+"beam": 26,
+"callsign": "OJVJ",
+"cog": 204,
+"destination": "FILAN<>FINLI",
+"draught": 6.3,
+"eta": "12-03 03:00",
+"flag": "FI",
+"heading": 204,
+"imo": 8401444,
+"kind": "vessel",
+"length": 158,
+"mmsi": 230722000,
+"msg_type": "PositionReport",
+"name": "FJARDVAGEN",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:25Z",
+"sog": 13.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 93,
+"to_port": 14,
+"to_starboard": 12,
+"to_stern": 65,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.152671666666667,
+60.44288166666667
+],
+"type": "Point"
+},
+"id": 230991740,
+"properties": {
+"beam": 7,
+"callsign": "OJRR",
+"cog": 73.5,
+"destination": "PANSIQ",
+"draught": 2.4,
+"flag": "FI",
+"heading": 7,
+"kind": "vessel",
+"length": 25,
+"mmsi": 230991740,
+"msg_type": "PositionReport",
+"name": "SAAGA",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:55Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 19,
+"to_port": 4,
+"to_starboard": 3,
+"to_stern": 6,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.061535,
+60.180946666666664
+],
+"type": "Point"
+},
+"id": 230175220,
+"properties": {
+"beam": 6,
+"callsign": "OJUM",
+"cog": 307.4,
+"destination": "SANDONTIE TURKU",
+"draught": 3,
+"eta": "11-29 20:00",
+"flag": "FI",
+"imo": 8882973,
+"kind": "vessel",
+"length": 21,
+"mmsi": 230175220,
+"msg_type": "ShipStaticData",
+"name": "REFLEX",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:56Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 4,
+"to_port": 3,
+"to_starboard": 3,
+"to_stern": 17,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.21296166666667,
+60.43830666666667
+],
+"type": "Point"
+},
+"id": 255806359,
+"properties": {
+"beam": 26,
+"callsign": "CQEE4",
+"cog": 345.5,
+"destination": "FI TKU",
+"draught": 7.2,
+"eta": "12-02 04:30",
+"flag": "PT",
+"heading": 198,
+"imo": 9897133,
+"kind": "vessel",
+"length": 150,
+"mmsi": 255806359,
+"msg_type": "PositionReport",
+"name": "UHL FLAIR",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:57Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 16,
+"to_port": 19,
+"to_starboard": 7,
+"to_stern": 134,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.217171666666665,
+60.44322666666667
+],
+"type": "Point"
+},
+"id": 265704520,
+"properties": {
+"beam": 11,
+"callsign": "SDMO",
+"cog": 356.9,
+"destination": "FITKU",
+"draught": 3.1,
+"eta": "02-28 18:00",
+"flag": "SE",
+"heading": 8,
+"imo": 7382691,
+"kind": "vessel",
+"length": 50,
+"mmsi": 265704520,
+"msg_type": "PositionReport",
+"name": "SEAGAS",
+"nav_status": 5,
+"seen": "2026-12-02T22:16:13Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 39,
+"to_port": 4,
+"to_starboard": 7,
+"to_stern": 11,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+22.216801666666665,
+60.43217166666667
+],
+"type": "Point"
+},
+"id": 230234000,
+"properties": {
+"beam": 8,
+"callsign": "OF3100",
+"cog": 211.4,
+"destination": "TURKU",
+"draught": 2.8,
+"eta": "11-29 03:00",
+"flag": "FI",
+"heading": 324,
+"imo": 7636341,
+"kind": "vessel",
+"length": 43,
+"mmsi": 230234000,
+"msg_type": "PositionReport",
+"name": "TELEPAATTI",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:27Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 27,
+"to_port": 4,
+"to_starboard": 4,
+"to_stern": 16,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+23.918971666666668,
+60.01459666666666
+],
+"type": "Point"
+},
+"id": 205553000,
+"properties": {
+"beam": 44,
+"callsign": "ONFZ",
+"destination": "FIINK",
+"draught": 9.7,
+"eta": "09-24 02:30",
+"flag": "BE",
+"heading": 112,
+"imo": 9444649,
+"kind": "vessel",
+"length": 291,
+"mmsi": 205553000,
+"msg_type": "PositionReport",
+"name": "EXEMPLAR",
+"nav_status": 5,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 229,
+"to_port": 22,
+"to_starboard": 22,
+"to_stern": 62,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.375951666666666,
+60.08389666666667
+],
+"type": "Point"
+},
+"id": 230673000,
+"properties": {
+"beam": 13,
+"callsign": "OJSH",
+"cog": 342,
+"destination": "FIKNT",
+"draught": 5.6,
+"eta": "12-01 14:00",
+"flag": "FI",
+"heading": 231,
+"imo": 9194282,
+"kind": "vessel",
+"length": 88,
+"mmsi": 230673000,
+"msg_type": "PositionReport",
+"name": "PRIMA QUEEN",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:12Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 73,
+"to_port": 2,
+"to_starboard": 11,
+"to_stern": 15,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.98006666666667,
+60.167395000000006
+],
+"type": "Point"
+},
+"id": 230112370,
+"properties": {
+"beam": 8,
+"callsign": "OG 8397",
+"cog": 352,
+"destination": "HELSINKI",
+"draught": 1.5,
+"eta": "01-01",
+"flag": "FI",
+"heading": 225,
+"kind": "vessel",
+"length": 23,
+"mmsi": 230112370,
+"msg_type": "PositionReport",
+"name": "HESSU",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:22Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 21,
+"to_port": 4,
+"to_starboard": 4,
+"to_stern": 2,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+24.922455,
+60.160705
+],
+"type": "Point"
+},
+"id": 230955000,
+"properties": {
+"beam": 7,
+"callsign": "OIOC",
+"cog": 5.4,
+"destination": "HELSINKI",
+"draught": 3.5,
+"flag": "FI",
+"heading": 176,
+"imo": 5419232,
+"kind": "vessel",
+"length": 27,
+"mmsi": 230955000,
+"msg_type": "PositionReport",
+"name": "CARMEL",
+"nav_status": 5,
+"seen": "2026-12-02T22:13:38Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 18,
+"to_port": 2,
+"to_starboard": 5,
+"to_stern": 9,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.55445,
+60.307865
+],
+"type": "Point"
+},
+"id": 255946000,
+"properties": {
+"beam": 23,
+"callsign": "CQXT",
+"cog": 220.3,
+"destination": "FISKV",
+"draught": 8.9,
+"eta": "12-03 18:00",
+"flag": "PT",
+"heading": 204,
+"imo": 9322712,
+"kind": "vessel",
+"length": 144,
+"mmsi": 255946000,
+"msg_type": "PositionReport",
+"name": "STEN NEPTUN",
+"nav_status": 5,
+"seen": "2026-12-02T22:16:08Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 110,
+"to_port": 12,
+"to_starboard": 11,
+"to_stern": 34,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.509831666666667,
+60.01343166666666
+],
+"type": "Point"
+},
+"id": 219249000,
+"properties": {
+"beam": 32,
+"callsign": "OYZD2",
+"cog": 154,
+"destination": "FIPRV",
+"draught": 8.6,
+"eta": "12-02 03:00",
+"flag": "DK",
+"heading": 254,
+"imo": 9443152,
+"kind": "vessel",
+"length": 183,
+"mmsi": 219249000,
+"msg_type": "PositionReport",
+"name": "TORM NEW ZEALAND",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:31Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 148,
+"to_port": 16,
+"to_starboard": 16,
+"to_stern": 35,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.537481666666668,
+60.26703166666667
+],
+"type": "Point"
+},
+"id": 219222000,
+"properties": {
+"beam": 20,
+"callsign": "OYXI2",
+"cog": 115,
+"destination": "FI SKV",
+"draught": 6.1,
+"eta": "11-30 20:00",
+"flag": "DK",
+"heading": 214,
+"imo": 9432866,
+"kind": "vessel",
+"length": 130,
+"mmsi": 219222000,
+"msg_type": "ShipStaticData",
+"name": "KATTEGAT",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:05Z",
+"sog": 0.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 104,
+"to_port": 19,
+"to_starboard": 1,
+"to_stern": 26,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.49678,
+60.024919999999995
+],
+"type": "Point"
+},
+"id": 257550000,
+"properties": {
+"beam": 20,
+"callsign": "LAJU6",
+"cog": 301.5,
+"destination": "FIHMN > FISKV",
+"draught": 6.1,
+"eta": "12-03 07:00",
+"flag": "NO",
+"heading": 255,
+"imo": 9854466,
+"kind": "vessel",
+"length": 129,
+"mmsi": 257550000,
+"msg_type": "PositionReport",
+"name": "SALTSTRAUM",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:02Z",
+"sog": 0.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 105,
+"to_port": 3,
+"to_starboard": 17,
+"to_stern": 24,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.551910000000003,
+60.305485
+],
+"type": "Point"
+},
+"id": 230707000,
+"properties": {
+"beam": 23,
+"callsign": "OJUO",
+"cog": 308.7,
+"destination": "FISKV-NLRTM VIA NOK",
+"draught": 9.5,
+"eta": "12-08 09:00",
+"flag": "FI",
+"heading": 197,
+"imo": 9818278,
+"kind": "vessel",
+"length": 150,
+"mmsi": 230707000,
+"msg_type": "PositionReport",
+"name": "HALTI",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:36Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 120,
+"to_port": 15,
+"to_starboard": 8,
+"to_stern": 30,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.623346666666666,
+60.20614666666667
+],
+"type": "Point"
+},
+"id": 230992650,
+"properties": {
+"beam": 10,
+"callsign": "OIRM",
+"cog": 0.1,
+"destination": "FAIRWAY WORKS",
+"draught": 1.8,
+"eta": "10-08 13:00",
+"flag": "FI",
+"heading": 187,
+"kind": "vessel",
+"length": 28,
+"mmsi": 230992650,
+"msg_type": "ShipStaticData",
+"name": "URSUS",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:19Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 20,
+"to_port": 5,
+"to_starboard": 5,
+"to_stern": 8,
+"type": 73
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.552676666666667,
+60.30941166666666
+],
+"type": "Point"
+},
+"id": 258858000,
+"properties": {
+"beam": 20,
+"callsign": "LAKN6",
+"cog": 180.3,
+"destination": "FISKV",
+"draught": 6.2,
+"eta": "12-01 05:00",
+"flag": "NO",
+"heading": 180,
+"imo": 9391000,
+"kind": "vessel",
+"length": 129,
+"mmsi": 258858000,
+"msg_type": "PositionReport",
+"name": "RYSTRAUM",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:57Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 103,
+"to_port": 15,
+"to_starboard": 5,
+"to_stern": 26,
+"type": 89
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.188636666666664,
+60.21457833333333
+],
+"type": "Point"
+},
+"id": 212006000,
+"properties": {
+"beam": 25,
+"callsign": "5BKY2",
+"cog": 314,
+"destination": "FIHEL",
+"draught": 7.5,
+"eta": "12-02 11:00",
+"flag": "CY",
+"heading": 140,
+"imo": 9359260,
+"kind": "vessel",
+"length": 170,
+"mmsi": 212006000,
+"msg_type": "PositionReport",
+"name": "JUDITH",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:41Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 153,
+"to_port": 5,
+"to_starboard": 20,
+"to_stern": 17,
+"type": 71
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.193994999999997,
+60.214435
+],
+"type": "Point"
+},
+"id": 255917275,
+"properties": {
+"beam": 25,
+"callsign": "CQ2904",
+"cog": 52.8,
+"destination": "HELSINKI",
+"draught": 8.3,
+"eta": "12-02 19:00",
+"flag": "PT",
+"heading": 140,
+"imo": 9387425,
+"kind": "vessel",
+"length": 170,
+"mmsi": 255917275,
+"msg_type": "ShipStaticData",
+"name": "ELBOCEAN",
+"nav_status": 5,
+"seen": "2026-12-02T22:16:03Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 154,
+"to_port": 1,
+"to_starboard": 24,
+"to_stern": 16,
+"type": 71
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.55206666666667,
+60.31451166666667
+],
+"type": "Point"
+},
+"id": 230151360,
+"properties": {
+"beam": 6,
+"callsign": "OH9009",
+"cog": 267,
+"destination": "  ML R  O",
+"draught": 1,
+"flag": "FI",
+"heading": 153,
+"kind": "vessel",
+"length": 15,
+"mmsi": 230151360,
+"msg_type": "PositionReport",
+"name": "ARAMIS",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:25Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 10,
+"to_port": 3,
+"to_starboard": 3,
+"to_stern": 5,
+"type": 79
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.579405,
+60.33615666666667
+],
+"type": "Point"
+},
+"id": 230046990,
+"properties": {
+"beam": 6,
+"callsign": "OH2372",
+"cog": 348.3,
+"destination": "FAIRWAYWORKS",
+"flag": "FI",
+"kind": "vessel",
+"length": 20,
+"mmsi": 230046990,
+"msg_type": "PositionReport",
+"name": "MT5300",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 16,
+"to_port": 3,
+"to_starboard": 3,
+"to_stern": 4,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.19199166666667,
+60.212635
+],
+"type": "Point"
+},
+"id": 209659000,
+"properties": {
+"beam": 27,
+"callsign": "5BGU5",
+"cog": 195.9,
+"destination": "FIHEL",
+"draught": 9.3,
+"eta": "12-02 17:00",
+"flag": "CY",
+"heading": 141,
+"imo": 9814014,
+"kind": "vessel",
+"length": 170,
+"mmsi": 209659000,
+"msg_type": "PositionReport",
+"name": "CONTAINERSHIPSAURORA",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:23Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 152,
+"to_port": 13,
+"to_starboard": 14,
+"to_stern": 18,
+"type": 72
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+25.18625666666667,
+60.215865
+],
+"type": "Point"
+},
+"id": 255806452,
+"properties": {
+"beam": 24,
+"callsign": "CQEP9",
+"cog": 232.8,
+"destination": "FIHEL",
+"draught": 7,
+"eta": "11-01 21:00",
+"flag": "PT",
+"heading": 139,
+"imo": 9474383,
+"kind": "vessel",
+"length": 158,
+"mmsi": 255806452,
+"msg_type": "PositionReport",
+"name": "NORDIC ISTRIA",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:31Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 140,
+"to_port": 4,
+"to_starboard": 20,
+"to_stern": 18,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.2575,
+60.41177166666667
+],
+"type": "Point"
+},
+"id": 305468000,
+"properties": {
+"beam": 13,
+"callsign": "V2RG9",
+"cog": 5.6,
+"destination": "FI LOV",
+"draught": 5.2,
+"eta": "12-02 18:00",
+"flag": "AG",
+"heading": 175,
+"imo": 9125695,
+"kind": "vessel",
+"length": 90,
+"mmsi": 305468000,
+"msg_type": "PositionReport",
+"name": "KERLI",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:49Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 79,
+"to_port": 3,
+"to_starboard": 10,
+"to_stern": 11,
+"type": 79
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.908981666666666,
+60.421731666666666
+],
+"type": "Point"
+},
+"id": 219136000,
+"properties": {
+"beam": 36,
+"callsign": "OWXJ2",
+"cog": 168.7,
+"destination": "FIKTK - DEBRV",
+"draught": 11.6,
+"eta": "12-08 00:30",
+"flag": "DK",
+"heading": 320,
+"imo": 9778533,
+"kind": "vessel",
+"length": 200,
+"mmsi": 219136000,
+"msg_type": "PositionReport",
+"name": "VILNIA MAERSK",
+"nav_status": 5,
+"seen": "2026-12-02T22:13:48Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 161,
+"to_port": 18,
+"to_starboard": 18,
+"to_stern": 39,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.500215,
+60.14805166666667
+],
+"type": "Point"
+},
+"id": 311002348,
+"properties": {
+"beam": 32,
+"callsign": "C6LT4",
+"cog": 294.5,
+"destination": "TOPPING OFF ACHORAGE",
+"draught": 11,
+"eta": "11-13 12:00",
+"flag": "BS",
+"heading": 291,
+"imo": 9316672,
+"kind": "vessel",
+"length": 225,
+"mmsi": 311002348,
+"msg_type": "ShipStaticData",
+"name": "JC NATURE",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:28Z",
+"sog": 0.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 194,
+"to_port": 22,
+"to_starboard": 10,
+"to_stern": 31,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.91182,
+60.420165
+],
+"type": "Point"
+},
+"id": 255705000,
+"properties": {
+"beam": 26,
+"callsign": "CQGB",
+"cog": 268.2,
+"destination": "FIKTK VIA KIEL",
+"draught": 7.5,
+"eta": "12-02 02:00",
+"flag": "PT",
+"heading": 318,
+"imo": 9306225,
+"kind": "vessel",
+"length": 168,
+"mmsi": 255705000,
+"msg_type": "PositionReport",
+"name": "AVA D",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:24Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 148,
+"to_port": 23,
+"to_starboard": 3,
+"to_stern": 20,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.91438,
+60.41856166666666
+],
+"type": "Point"
+},
+"id": 255806081,
+"properties": {
+"beam": 27,
+"callsign": "CQIV7",
+"cog": 143.5,
+"destination": "KOTKA",
+"draught": 8.5,
+"eta": "12-02 18:00",
+"flag": "PT",
+"heading": 319,
+"imo": 9242651,
+"kind": "vessel",
+"length": 179,
+"mmsi": 255806081,
+"msg_type": "PositionReport",
+"name": "MSC AMY",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:21Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 160,
+"to_port": 15,
+"to_starboard": 12,
+"to_stern": 19,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.948311666666665,
+60.48403666666666
+],
+"type": "Point"
+},
+"id": 246521000,
+"properties": {
+"beam": 26,
+"callsign": "PHFL",
+"cog": 198.6,
+"destination": "FIKTK",
+"draught": 7,
+"eta": "12-02 19:00",
+"flag": "NL",
+"heading": 335,
+"imo": 9307358,
+"kind": "vessel",
+"length": 205,
+"mmsi": 246521000,
+"msg_type": "ShipStaticData",
+"name": "TIMCA",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:37Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 143,
+"to_port": 21,
+"to_starboard": 5,
+"to_stern": 62,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.25805666666667,
+60.41045166666667
+],
+"type": "Point"
+},
+"id": 210669000,
+"properties": {
+"beam": 32,
+"callsign": "5BXN6",
+"cog": 267,
+"destination": "LOVIISA",
+"draught": 6.8,
+"eta": "11-29 12:00",
+"flag": "CY",
+"heading": 133,
+"imo": 1090284,
+"kind": "vessel",
+"length": 180,
+"mmsi": 210669000,
+"msg_type": "PositionReport",
+"name": "UMEA",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:45Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 154,
+"to_port": 9,
+"to_starboard": 23,
+"to_stern": 26,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.520651666666666,
+60.15313166666667
+],
+"type": "Point"
+},
+"id": 305014400,
+"properties": {
+"beam": 22,
+"callsign": "V2C2014",
+"cog": 131.7,
+"destination": "FLKTK",
+"draught": 5.4,
+"eta": "12-01 12:00",
+"flag": "AG",
+"heading": 229,
+"imo": 9248552,
+"kind": "vessel",
+"length": 142,
+"mmsi": 305014400,
+"msg_type": "PositionReport",
+"name": "AURUM",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:05Z",
+"sog": 0.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 112,
+"to_port": 13,
+"to_starboard": 9,
+"to_stern": 30,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.934641666666668,
+60.47252666666667
+],
+"type": "Point"
+},
+"id": 255806244,
+"properties": {
+"beam": 18,
+"callsign": "CQAQ2",
+"cog": 143.5,
+"destination": "FIKTK",
+"draught": 8.3,
+"eta": "12-02 07:30",
+"flag": "PT",
+"heading": 108,
+"imo": 9505613,
+"kind": "vessel",
+"length": 107,
+"mmsi": 255806244,
+"msg_type": "PositionReport",
+"name": "OPPLAND",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:16Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 92,
+"to_port": 13,
+"to_starboard": 5,
+"to_stern": 15,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.833876666666665,
+60.380019999999995
+],
+"type": "Point"
+},
+"id": 255802660,
+"properties": {
+"beam": 16,
+"callsign": "CQPL",
+"cog": 121.7,
+"destination": "FIHMN????0",
+"draught": 5.3,
+"eta": "12-02 07:00",
+"flag": "PT",
+"heading": 185,
+"imo": 9247314,
+"kind": "vessel",
+"length": 100,
+"mmsi": 255802660,
+"msg_type": "PositionReport",
+"name": "ESTLAND??0",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:46Z",
+"sog": 0.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 85,
+"to_port": 10,
+"to_starboard": 6,
+"to_stern": 15,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.566411666666667,
+60.02451666666666
+],
+"type": "Point"
+},
+"id": 636025814,
+"properties": {
+"beam": 44,
+"callsign": "5LZG9",
+"cog": 255.4,
+"destination": "RUULU",
+"draught": 14.3,
+"eta": "12-02 17:37",
+"flag": "LR",
+"heading": 255,
+"imo": 1025021,
+"kind": "vessel",
+"length": 250,
+"mmsi": 636025814,
+"msg_type": "PositionReport",
+"name": "HALKI I",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:26Z",
+"sog": 11.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 204,
+"to_port": 26,
+"to_starboard": 18,
+"to_stern": 46,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.651229999999998,
+60.35344166666666
+],
+"type": "Point"
+},
+"id": 246667000,
+"properties": {
+"beam": 13,
+"callsign": "PBXW",
+"cog": 225.4,
+"destination": "KARLSTAD",
+"draught": 5.2,
+"eta": "12-08 05:00",
+"flag": "NL",
+"heading": 223,
+"imo": 9489558,
+"kind": "vessel",
+"length": 83,
+"mmsi": 246667000,
+"msg_type": "PositionReport",
+"name": "ADAMAS",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 8,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 71,
+"to_port": 5,
+"to_starboard": 8,
+"to_stern": 12,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.919555,
+60.42720166666666
+],
+"type": "Point"
+},
+"id": 305848000,
+"properties": {
+"beam": 16,
+"callsign": "V2RA9",
+"cog": 318.3,
+"destination": "FI KTK???0",
+"draught": 8.1,
+"eta": "12-02 19:30",
+"flag": "AG",
+"heading": 306,
+"imo": 9229116,
+"kind": "vessel",
+"length": 132,
+"mmsi": 305848000,
+"msg_type": "PositionReport",
+"name": "ARISTO???0",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 116,
+"to_port": 11,
+"to_starboard": 5,
+"to_stern": 16,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+26.716796666666667,
+60.014424999999996
+],
+"type": "Point"
+},
+"id": 273129320,
+"properties": {
+"beam": 42,
+"callsign": "UAKG2",
+"cog": 279.3,
+"destination": "EGPSD????0",
+"draught": 15,
+"eta": "12-19 03:00",
+"flag": "RU",
+"heading": 278,
+"imo": 9323986,
+"kind": "vessel",
+"length": 239,
+"mmsi": 273129320,
+"msg_type": "PositionReport",
+"name": "GELIOTROP0",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:30Z",
+"sog": 10.4,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 119,
+"to_port": 21,
+"to_starboard": 21,
+"to_stern": 120,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.877869999999998,
+60.166106666666664
+],
+"type": "Point"
+},
+"id": 273298390,
+"properties": {
+"beam": 27,
+"callsign": "UBZW5",
+"cog": 102.8,
+"destination": "RU KGD <=> RU ULU",
+"draught": 5.6,
+"eta": "11-29 20:00",
+"flag": "RU",
+"heading": 109,
+"imo": 9878929,
+"kind": "vessel",
+"length": 200,
+"mmsi": 273298390,
+"msg_type": "PositionReport",
+"name": "GEN. CHERNYAKHOVSKY",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:23Z",
+"sog": 9.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 13,
+"to_port": 24,
+"to_starboard": 3,
+"to_stern": 187,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.05244,
+60.02459666666667
+],
+"type": "Point"
+},
+"id": 273127930,
+"properties": {
+"beam": 29,
+"callsign": "UAHH4",
+"cog": 121.2,
+"destination": "BALTIC FOR ORDERS",
+"draught": 8.6,
+"eta": "11-13 12:00",
+"flag": "RU",
+"imo": 9251456,
+"kind": "vessel",
+"length": 174,
+"mmsi": 273127930,
+"msg_type": "ShipStaticData",
+"name": "BOLTARIS",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:02Z",
+"sog": 0.6,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 145,
+"to_port": 15,
+"to_starboard": 14,
+"to_stern": 29,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.171744999999998,
+60.53477833333333
+],
+"type": "Point"
+},
+"id": 212360000,
+"properties": {
+"beam": 14,
+"callsign": "C4WH2",
+"cog": 281.4,
+"destination": "FIHMN",
+"draught": 6.4,
+"eta": "12-01 06:00",
+"flag": "CY",
+"heading": 166,
+"imo": 9180401,
+"kind": "vessel",
+"length": 96,
+"mmsi": 212360000,
+"msg_type": "PositionReport",
+"name": "CEMSOL",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:43Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 80,
+"to_port": 4,
+"to_starboard": 10,
+"to_stern": 16,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.165891666666667,
+60.528106666666666
+],
+"type": "Point"
+},
+"id": 563273400,
+"properties": {
+"beam": 30,
+"callsign": "9V9537",
+"cog": 27.8,
+"destination": "FIHMN",
+"draught": 6.4,
+"eta": "11-25 06:30",
+"flag": "SG",
+"heading": 167,
+"imo": 9990715,
+"kind": "vessel",
+"length": 183,
+"mmsi": 563273400,
+"msg_type": "PositionReport",
+"name": "KATJA BULKER",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:47Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 154,
+"to_port": 21,
+"to_starboard": 9,
+"to_stern": 29,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.822911666666666,
+60.177303333333334
+],
+"type": "Point"
+},
+"id": 538012276,
+"properties": {
+"beam": 28,
+"callsign": "V7B2619",
+"cog": 99.3,
+"destination": "RU ULU???0",
+"draught": 6.1,
+"eta": "12-03 02:00",
+"flag": "MH",
+"heading": 103,
+"imo": 9611589,
+"kind": "vessel",
+"length": 177,
+"mmsi": 538012276,
+"msg_type": "PositionReport",
+"name": "HS HAN???0",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:31Z",
+"sog": 11.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 149,
+"to_port": 20,
+"to_starboard": 8,
+"to_stern": 28,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.224636666666665,
+60.013603333333336
+],
+"type": "Point"
+},
+"id": 538009926,
+"properties": {
+"beam": 29,
+"callsign": "V7A5351",
+"cog": 58.8,
+"destination": "RU ULU",
+"draught": 7.2,
+"eta": "12-03 03:00",
+"flag": "MH",
+"heading": 60,
+"imo": 9933468,
+"kind": "vessel",
+"length": 180,
+"mmsi": 538009926,
+"msg_type": "PositionReport",
+"name": "ECO SORCERER",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:28Z",
+"sog": 12.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 147,
+"to_port": 7,
+"to_starboard": 22,
+"to_stern": 33,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.089206666666666,
+60.038106666666664
+],
+"type": "Point"
+},
+"id": 667001242,
+"properties": {
+"beam": 42,
+"callsign": "9LU2045",
+"cog": 114.1,
+"destination": "RUULU",
+"draught": 8.3,
+"eta": "11-30 11:00",
+"flag": "SL",
+"heading": 214,
+"imo": 9255672,
+"kind": "vessel",
+"length": 244,
+"mmsi": 667001242,
+"msg_type": "PositionReport",
+"name": "LEBRE",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:07Z",
+"sog": 0.5,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 204,
+"to_port": 19,
+"to_starboard": 23,
+"to_stern": 40,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.17088,
+60.53408666666667
+],
+"type": "Point"
+},
+"id": 305821000,
+"properties": {
+"beam": 14,
+"callsign": "V2RH5",
+"cog": 254.7,
+"destination": "HAMINA",
+"draught": 3.9,
+"eta": "12-02 17:40",
+"flag": "AG",
+"heading": 353,
+"imo": 9467184,
+"kind": "vessel",
+"length": 95,
+"mmsi": 305821000,
+"msg_type": "PositionReport",
+"name": "HUMBER RUNNER",
+"nav_status": 5,
+"seen": "2026-12-02T22:13:43Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 81,
+"to_port": 4,
+"to_starboard": 10,
+"to_stern": 14,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.984975000000002,
+60.315695
+],
+"type": "Point"
+},
+"id": 240447000,
+"properties": {
+"beam": 43,
+"callsign": "SYGJ",
+"destination": "RU VYS",
+"draught": 8.5,
+"eta": "12-01 20:30",
+"flag": "GR",
+"heading": 238,
+"imo": 9298650,
+"kind": "vessel",
+"length": 248,
+"mmsi": 240447000,
+"msg_type": "PositionReport",
+"name": "AMALTHEA",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:35Z",
+"sog": 0.9,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 210,
+"to_port": 17,
+"to_starboard": 26,
+"to_stern": 38,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.177311666666665,
+60.54322
+],
+"type": "Point"
+},
+"id": 305342000,
+"properties": {
+"beam": 16,
+"callsign": "V2DU8",
+"cog": 269.9,
+"destination": "FIHMN",
+"draught": 4.3,
+"eta": "12-02 06:00",
+"flag": "AG",
+"heading": 348,
+"imo": 9434761,
+"kind": "vessel",
+"length": 116,
+"mmsi": 305342000,
+"msg_type": "PositionReport",
+"name": "KAARI",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:45Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 99,
+"to_port": 9,
+"to_starboard": 7,
+"to_stern": 17,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.171091666666666,
+60.523775
+],
+"type": "Point"
+},
+"id": 255805882,
+"properties": {
+"beam": 18,
+"callsign": "CQYC",
+"cog": 47.1,
+"destination": "LV SAL",
+"draught": 4.2,
+"eta": "12-04 06:00",
+"flag": "PT",
+"heading": 340,
+"imo": 9053828,
+"kind": "vessel",
+"length": 107,
+"mmsi": 255805882,
+"msg_type": "PositionReport",
+"name": "BEATA",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:39Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 90,
+"to_port": 7,
+"to_starboard": 11,
+"to_stern": 17,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.16729666666667,
+60.523516666666666
+],
+"type": "Point"
+},
+"id": 249588000,
+"properties": {
+"beam": 32,
+"callsign": "9HA6321",
+"cog": 204,
+"destination": "FIHMN",
+"draught": 6.5,
+"eta": "11-26 06:00",
+"flag": "MT",
+"heading": 348,
+"imo": 9606118,
+"kind": "vessel",
+"length": 198,
+"mmsi": 249588000,
+"msg_type": "ShipStaticData",
+"name": "PUNTA",
+"nav_status": 5,
+"seen": "2026-12-02T22:15:45Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 178,
+"to_port": 16,
+"to_starboard": 16,
+"to_stern": 20,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.17012,
+60.525286666666666
+],
+"type": "Point"
+},
+"id": 244463000,
+"properties": {
+"beam": 15,
+"callsign": "PBUR",
+"cog": 343.2,
+"destination": "NEWPORT",
+"draught": 5.4,
+"eta": "12-10 08:00",
+"flag": "NL",
+"heading": 343,
+"imo": 9749099,
+"kind": "vessel",
+"length": 90,
+"mmsi": 244463000,
+"msg_type": "PositionReport",
+"name": "NORDIC GLORIA",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:59Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 75,
+"to_port": 3,
+"to_starboard": 12,
+"to_stern": 15,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+27.178571666666667,
+60.53049
+],
+"type": "Point"
+},
+"id": 244562000,
+"properties": {
+"beam": 14,
+"callsign": "PBAX",
+"cog": 301.9,
+"destination": "FIHMN",
+"draught": 6.3,
+"eta": "11-29 18:00",
+"flag": "NL",
+"heading": 295,
+"imo": 9357509,
+"kind": "vessel",
+"length": 110,
+"mmsi": 244562000,
+"msg_type": "PositionReport",
+"name": "NEERBORG",
+"nav_status": 5,
+"seen": "2026-12-02T22:14:05Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 99,
+"to_port": 3,
+"to_starboard": 11,
+"to_stern": 11,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.37125,
+60.57342666666667
+],
+"type": "Point"
+},
+"id": 538010578,
+"properties": {
+"beam": 32,
+"callsign": "V7A6247",
+"cog": 117,
+"destination": "VYSOTSK",
+"draught": 9.7,
+"eta": "12-02 22:00",
+"flag": "MH",
+"heading": 182,
+"imo": 9281578,
+"kind": "vessel",
+"length": 183,
+"mmsi": 538010578,
+"msg_type": "ShipStaticData",
+"name": "HENDA",
+"nav_status": 1,
+"seen": "2026-12-02T22:12:30Z",
+"sog": 1.4,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 164,
+"to_port": 20,
+"to_starboard": 12,
+"to_stern": 19,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.463316666666667,
+60.02744499999999
+],
+"type": "Point"
+},
+"id": 311000855,
+"properties": {
+"beam": 23,
+"callsign": "C6EC4",
+"destination": "RUULU",
+"draught": 6.4,
+"eta": "11-25 18:00",
+"flag": "BS",
+"heading": 184,
+"imo": 9159115,
+"kind": "vessel",
+"length": 152,
+"mmsi": 311000855,
+"msg_type": "PositionReport",
+"name": "CROWN SAPPHIRE",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:27Z",
+"sog": 0.7,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 118,
+"to_port": 13,
+"to_starboard": 10,
+"to_stern": 34,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.511726666666668,
+60.032916666666665
+],
+"type": "Point"
+},
+"id": 273123540,
+"properties": {
+"beam": 44,
+"callsign": "UAPH2",
+"cog": 228.6,
+"destination": "UST LUGA?0",
+"draught": 14,
+"eta": "12-03 00:30",
+"flag": "RU",
+"heading": 225,
+"imo": 9472634,
+"kind": "vessel",
+"length": 249,
+"mmsi": 273123540,
+"msg_type": "PositionReport",
+"name": "GESSONIT?0",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:24Z",
+"sog": 2.3,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 208,
+"to_port": 16,
+"to_starboard": 28,
+"to_stern": 41,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.32217166666667,
+60.09309666666666
+],
+"type": "Point"
+},
+"id": 354290000,
+"properties": {
+"beam": 42,
+"callsign": "3FIV5",
+"cog": 134.3,
+"destination": "PRIMORSK_RUSSIA",
+"draught": 7,
+"eta": "12-03 03:00",
+"flag": "PA",
+"heading": 140,
+"imo": 9296195,
+"kind": "vessel",
+"length": 247,
+"mmsi": 354290000,
+"msg_type": "PositionReport",
+"name": "PAROS",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:18Z",
+"sog": 9.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 208,
+"to_port": 25,
+"to_starboard": 17,
+"to_stern": 39,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.012905,
+60.33558
+],
+"type": "Point"
+},
+"id": 511101845,
+"properties": {
+"beam": 44,
+"callsign": "T8A5350",
+"cog": 274.1,
+"destination": "RUVYS",
+"draught": 13.5,
+"eta": "11-23 12:00",
+"flag": "PW",
+"heading": 216,
+"imo": 9430313,
+"kind": "vessel",
+"length": 251,
+"mmsi": 511101845,
+"msg_type": "PositionReport",
+"name": "EVREN",
+"nav_status": 1,
+"seen": "2026-12-02T22:16:04Z",
+"sog": 0.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 208,
+"to_port": 26,
+"to_starboard": 18,
+"to_stern": 43,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.472436666666667,
+60.016870000000004
+],
+"type": "Point"
+},
+"id": 538005194,
+"properties": {
+"beam": 32,
+"callsign": "V7BT4",
+"cog": 125.7,
+"destination": "RUULU",
+"draught": 15.4,
+"eta": "02-08 09:00",
+"flag": "MH",
+"heading": 198,
+"imo": 9304576,
+"kind": "vessel",
+"length": 225,
+"mmsi": 538005194,
+"msg_type": "PositionReport",
+"name": "SFERA",
+"nav_status": 1,
+"seen": "2026-12-02T22:14:06Z",
+"sog": 0,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 193,
+"to_port": 21,
+"to_starboard": 11,
+"to_stern": 32,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.660885,
+60.005916666666664
+],
+"type": "Point"
+},
+"id": 273125420,
+"properties": {
+"beam": 42,
+"callsign": "UALG3",
+"cog": 76.6,
+"destination": "FOR ORDERS",
+"draught": 8.1,
+"eta": "12-02 12:00",
+"flag": "RU",
+"heading": 136,
+"imo": 9378620,
+"kind": "vessel",
+"length": 244,
+"mmsi": 273125420,
+"msg_type": "PositionReport",
+"name": "REGLAMENT0",
+"nav_status": 0,
+"seen": "2026-12-02T22:16:15Z",
+"sog": 2.2,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 204,
+"to_port": 20,
+"to_starboard": 22,
+"to_stern": 40,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+28.447741666666666,
+60.01772166666667
+],
+"type": "Point"
+},
+"id": 311000992,
+"properties": {
+"beam": 23,
+"callsign": "C6ES9",
+"destination": "UST LUGA",
+"draught": 6.9,
+"eta": "11-28 07:00",
+"flag": "BS",
+"heading": 228,
+"imo": 8802090,
+"kind": "vessel",
+"length": 156,
+"mmsi": 311000992,
+"msg_type": "PositionReport",
+"name": "BALTIC SUMMER",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:27Z",
+"sog": 0.4,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 126,
+"to_port": 10,
+"to_starboard": 13,
+"to_stern": 30,
+"type": 79
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+29.36128,
+60.103451666666665
+],
+"type": "Point"
+},
+"id": 356726000,
+"properties": {
+"beam": 32,
+"callsign": "HOVE",
+"cog": 301,
+"destination": "RU  LED",
+"draught": 6.5,
+"eta": "11-30 13:54",
+"flag": "PA",
+"heading": 227,
+"imo": 9267405,
+"kind": "vessel",
+"length": 190,
+"mmsi": 356726000,
+"msg_type": "PositionReport",
+"name": "JI LI",
+"nav_status": 1,
+"seen": "2026-12-02T22:11:34Z",
+"sog": 1.1,
+"source": "digitraffic",
+"station": "digitraffic",
+"to_bow": 161,
+"to_port": 6,
+"to_starboard": 26,
+"to_stern": 29,
+"type": 70
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+10.639524999999999,
+57.621685
+],
+"type": "Point"
+},
+"id": 256220000,
+"properties": {
+"beam": 32,
+"callsign": "9HA5748",
+"cog": 4.3,
+"destination": "SKAW FOR ORDERS",
+"draught": 8.9,
+"eta": "12-02 08:00",
+"flag": "MT",
+"heading": 306,
+"imo": 9952610,
+"kind": "vessel",
+"length": 183,
+"mmsi": 256220000,
+"msg_type": "ShipStaticData",
+"name": "MARINA M",
+"nav_status": 1,
+"seen": "2026-12-02T22:12:36Z",
+"sog": 0,
+"source": "barentswatch",
+"station": "barentswatch/terra",
+"to_bow": 147,
+"to_port": 12,
+"to_starboard": 20,
+"to_stern": 36,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+10.677785,
+57.685775
+],
+"type": "Point"
+},
+"id": 257960000,
+"properties": {
+"beam": 46,
+"callsign": "LAOM8",
+"cog": 196.9,
+"destination": "NL RTM>DK SKA",
+"draught": 9,
+"eta": "11-28 06:06",
+"flag": "NO",
+"heading": 294,
+"imo": 9905928,
+"kind": "vessel",
+"length": 277,
+"mmsi": 257960000,
+"msg_type": "ShipStaticData",
+"name": "SINDRE KNUTSEN",
+"nav_status": 1,
+"seen": "2026-12-02T22:15:01Z",
+"sog": 0,
+"source": "barentswatch",
+"station": "barentswatch/terra",
+"to_bow": 216,
+"to_port": 43,
+"to_starboard": 3,
+"to_stern": 61,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+11.233611666666667,
+58.196596666666665
+],
+"type": "Point"
+},
+"id": 255916541,
+"properties": {
+"beam": 23,
+"callsign": "CQ2790",
+"cog": 133.5,
+"destination": "SE BRO",
+"draught": 9.4,
+"eta": "11-30 12:00",
+"flag": "PT",
+"heading": 178,
+"imo": 1026659,
+"kind": "vessel",
+"length": 150,
+"mmsi": 255916541,
+"msg_type": "ShipStaticData",
+"name": "ATHENIAN FAITH",
+"nav_status": 1,
+"seen": "2026-12-02T22:08:42Z",
+"sog": 0,
+"source": "barentswatch",
+"station": "barentswatch/terra",
+"to_bow": 123,
+"to_port": 2,
+"to_starboard": 21,
+"to_stern": 27,
+"type": 80
+},
+"type": "Feature"
+},
+{
+"geometry": {
+"coordinates": [
+11.058326666666666,
+58.18142
+],
+"type": "Point"
+},
+"id": 311046300,
+"properties": {
+"beam": 42,
+"callsign": "C6YV2",
+"cog": 26.1,
+"destination": "XX XXX>SE BRO",
+"draught": 12.5,
+"eta": "12-01 13:00",
+"flag": "BS",
+"heading": 154,
+"imo": 9499876,
+"kind": "vessel",
+"length": 247,
+"mmsi": 311046300,
+"msg_type": "ShipStaticData",
+"name": "FORTALEZA KNUTSEN",
+"nav_status": 0,
+"seen": "2026-12-02T22:15:16Z",
+"sog": 0,
+"source": "barentswatch",
+"station": "barentswatch/terra",
+"to_bow": 207,
+"to_port": 2,
+"to_starboard": 40,
+"to_stern": 40,
+"type": 89
+},
+"type": "Feature"
+}
+]
+}

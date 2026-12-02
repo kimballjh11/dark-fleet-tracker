@@ -8,3 +8,4 @@ dist/
 .DS_Store
 *.pem
 .pnpm-store/
+fixtures/private/
