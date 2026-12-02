@@ -11,3 +11,5 @@
 10. Barrels use length bands: OFAC tonnage exists for only 44 of 829 tankers.
 11. Store tanker positions only, plus per-cell traffic counts for the coverage filter.
 12. Ports from Natural Earth until the World Port Index is reachable.
+13. Supabase publishable/secret keys are used, not the legacy anon/service_role keys (legacy retire early 2027). Variable names unchanged.
+14. Sanction listings get their own table (several lists per vessel); ingest_state.last_error is hidden from the public role.
