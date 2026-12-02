@@ -1,0 +1,10 @@
+.tools/
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+dist/
+.DS_Store
+*.pem
+.pnpm-store/
