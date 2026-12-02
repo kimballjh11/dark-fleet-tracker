@@ -16,3 +16,5 @@
 15. Polling uses the anonymous Open Waters tier from pg_cron/pg_net, so no token is stored in Supabase.
 16. Retention: 90 days for listed or elevated vessels, 7 days for other tankers, 30 days for cell counts.
 17. GFW supplies identity history, gaps and loitering for vessels matched by IMO. Ship to ship detection uses live zones only.
+18. Owner chose to use Open Waters past tracks although they can contain aisstream positions that cannot be separated. Credit all sources. Live rows tagged aisstream are still dropped.
+19. Launch core first: map, ranked list, vessel pages, methodology, status, about, README (recommended; owner did not object).
