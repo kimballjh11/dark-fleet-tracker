@@ -21,4 +21,4 @@
 20. Position jumps and live gaps are diagnostics only (see DETECTORS.md calibration).
 21. UK, EU, Canada, Switzerland and UN listings added with dates from OpenSanctions; EU needs two sources.
 22. Identity changes are ignored on ships with under 24 months of identity records (shipyard-to-owner false positives).
-23. detect.ts never deletes stored events unless run with --prune, which needs owner approval.
+23. detect.ts never deletes stored events unless run with --prune, which needs owner approval. Owner approved 2026-12-02 for the daily job: delisted sanctions rows and stale events.

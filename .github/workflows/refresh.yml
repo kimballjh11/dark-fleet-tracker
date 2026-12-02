@@ -22,7 +22,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: mkdir -p fixtures/private/tracks
       - run: bash scripts/download_reference.sh "$RUNNER_TEMP/ref" fixtures/private
-      - run: pnpm exec tsx scripts/load_reference_data.ts
+      - run: pnpm exec tsx scripts/load_reference_data.ts --prune
       - run: node scripts/fetch_gfw.mjs
       - run: node scripts/backfill_tracks.mjs
-      - run: pnpm exec tsx scripts/detect.ts --write
+      - run: pnpm exec tsx scripts/detect.ts --write --prune
