@@ -29,12 +29,13 @@ for (const f of readdirSync(`${P}/tracks`).filter((x) => x.endsWith(".json"))) {
   tracks.push({ mmsi: d.mmsi, imo: d.imo, pts }); fine.push({ mmsi: d.mmsi, imo: d.imo, pts: b }); longPts.set(d.mmsi, pts);
 }
 const ids = (existsSync(`${P}/gfw_identity.json`) ? json("gfw_identity.json") : {}) as Record<string, (Identity & { id: string })[]>;
-const gfwGaps = (existsSync(`${P}/gfw_gaps.json`) ? json("gfw_gaps.json") : []) as { imo?: string; id: string; start: string; end: string; pos: { lat: number; lon: number } }[];
+const gfwGaps = (existsSync(`${P}/gfw_gaps.json`) ? json("gfw_gaps.json") : []) as { imo?: string; id: string; start: string; end: string; gap?: { offPosition?: { lat: number; lon: number } | null } }[];
 
 const gaps = detectGaps(tracks), sts = detectSts(fine, ports), spoof = detectSpoof(fine);
 const ev: Record<string, unknown>[] = [], iso = (t: number): string => new Date(t).toISOString(), geo = (p: { lat: number; lon: number }): string => `SRID=4326;POINT(${p.lon} ${p.lat})`;
 const push = (v: V | undefined, o: Record<string, unknown>): void => { if (v) ev.push({ counterparty_vessel_id: null, end_ts: null, geog: null, ...o, vessel_id: v.id }); };
-for (const g of gfwGaps) if (g.imo && g.pos) { const hrs = (Date.parse(g.end) - Date.parse(g.start)) / 36e5; push(byImo.get(g.imo), { type: "gap", start_ts: g.start, end_ts: g.end, geog: geo(g.pos), details: { hours: +hrs.toFixed(1) }, confidence: 0.7, source: "gfw", dedupe_key: `gfwgap:${g.id}` }); }
+// GFW's event position is the midpoint of the off and on points, which can fall on land. Plot where the ship was last heard.
+for (const g of gfwGaps) if (g.imo) { const hrs = (Date.parse(g.end) - Date.parse(g.start)) / 36e5; push(byImo.get(g.imo), { type: "gap", start_ts: g.start, end_ts: g.end, geog: g.gap?.offPosition ? geo(g.gap.offPosition) : null, details: { hours: +hrs.toFixed(1) }, confidence: 0.7, source: "gfw", dedupe_key: `gfwgap:${g.id}` }); }
 for (const s of sts) for (const [x, y] of [[s.a, s.b], [s.b, s.a]] as const) push(byMmsi.get(x), { type: "sts", counterparty_vessel_id: byMmsi.get(y)?.id ?? null, start_ts: iso(s.start), end_ts: iso(s.end), geog: geo(s), details: { min_nm: +s.minNm.toFixed(2), hours: +((s.end - s.start) / 36e5).toFixed(1) }, confidence: 0.4, source: "openwaters_track", dedupe_key: `sts:${x}:${y}:${s.start}` });
 
 const n = (type: string, id: number, src?: string): Record<string, unknown>[] => ev.filter((e) => e["type"] === type && e["vessel_id"] === id && (!src || e["source"] === src) && Date.parse(String(e["start_ts"])) > now - 90 * 864e5);
