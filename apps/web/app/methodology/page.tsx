@@ -25,7 +25,7 @@ const ROWS: [string, string, string, string][] = [
   ["No port calls", "Longest stretch without a port call while transmitting, per 30 days, capped at 180 days", "Global Fishing Watch", pts("no_port")],
   ["Port state detentions", "Each detention in 5 years (up to 3)", "Tokyo, Black Sea and Abuja MoU via OpenSanctions", pts("detentions")],
   ["Close meetings", "Each meeting alongside another large tanker at low speed away from berths in the past 90 days; more if the other ship is listed (cap 24)", "Open Waters AIS, live zones only", "6 / +14 (fixed)"],
-  ["Draught change at sea", "Reported draught changes of 1.5 m or more far from port (cap 12). Starts once the owner applies database migration 5.", "Open Waters AIS", "6 (fixed)"],
+  ["Draught change at sea", "Reported draught changes of 1.5 m or more far from port (cap 12). Recorded since December 14, 2026, so events appear once ships have a few days of reports.", "Open Waters AIS", "6 (fixed)"],
   ["Third-party watchlists", "Named as shadow fleet / as a vessel of interest in the War & Sanctions catalogue / banned from Paris MoU ports", "Defence Intelligence of Ukraine; Paris MoU; via OpenSanctions", "25 / 10 / 10 (fixed)"],
 ];
 

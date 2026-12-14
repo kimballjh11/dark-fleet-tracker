@@ -49,4 +49,4 @@ Token works. Box queries, 2026-09-01 to 2026-12-02 (first 200 events of each ins
 - **OpenSanctions `paris_mou_banned`**: 148 ships with ban dates. **`tokyo_mou_detention`, `black_sea_mou_detention`, `abuja_mou_detention`**: 10,233 detentions with dates. Build years from these and the catalogue: 8,277 ships.
 - **Paris MoU 2025 white, grey and black list** (published July 1, 2026): flag tiers in `packages/core/src/reference.ts`.
 - **IMO false-flag reporting** (press briefing Nov 25, 2026; country list via Trade Finance Global, Mar 30, 2026): false-flag-prone and no-international-registry flags in `reference.ts`.
-- **Open Waters draught and destination**: present on 98 percent of fixture rows; captured once migration 5 is applied.
+- **Open Waters draught and destination**: present on 98 percent of fixture rows; captured since 2026-12-14 (migration 5).

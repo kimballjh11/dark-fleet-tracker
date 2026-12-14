@@ -10,8 +10,8 @@ async function call(key: string, method: string, path: string, body?: unknown) {
   return { status: r.status, code: json && !Array.isArray(json) ? json.code : undefined, rows: Array.isArray(json) ? json.length : undefined };
 }
 const pub = ["vessels", "sanction_listings", "events", "risk_scores", "dossiers", "briefs"];
-const priv = ["positions", "cell_traffic", "ports", "vessel_identity_history"];
-const key: Record<string, string> = { risk_scores: "vessel_id", dossiers: "vessel_id", briefs: "week_start", positions: "mmsi", cell_traffic: "cell", ingest_state: "source" };
+const priv = ["positions", "cell_traffic", "ports", "vessel_identity_history", "voyage_reports"];
+const key: Record<string, string> = { risk_scores: "vessel_id", dossiers: "vessel_id", briefs: "week_start", positions: "mmsi", voyage_reports: "mmsi", cell_traffic: "cell", ingest_state: "source" };
 let bad = 0;
 const check = (name: string, ok: boolean, got: unknown) => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name, JSON.stringify(got)); };
 const denied = (r: { code?: string | undefined }) => r.code === "42501";
@@ -36,4 +36,6 @@ try {
 const left = await call(S, "GET", `vessels?imo=eq.${PROBE}&select=id`); check("no probe left", left.rows === 0, left);
 const fn = await call(A, "POST", "rpc/rls_auto_enable", {}); check("anon cannot call rls_auto_enable", fn.status >= 400, fn);
 const ing = await call(A, "POST", "rpc/retention", {}); check("anon cannot reach ingest functions", ing.status === 404, ing);
+for (const f of ["voyage_changes", "map_vessels", "event_points"]) { const r = await call(A, "POST", `rpc/${f}`, {}); check(`anon cannot call ${f}`, r.status >= 400, r); }
+const vc = await call(S, "POST", "rpc/voyage_changes", { p_days: 1 }); check("service calls voyage_changes", vc.status === 200, vc);
 console.log(bad ? `${bad} FAILED` : "ALL PASSED"); process.exit(bad ? 1 : 0);

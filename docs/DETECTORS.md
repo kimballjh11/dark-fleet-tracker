@@ -7,7 +7,7 @@ Thresholds are in `packages/core/src/detect.ts` (constants `T` and `DRAUGHT`) an
 | AIS gap | GFW gap events marked likely intentional, past 12 months, plotted where the ship was last heard | Global Fishing Watch | 0.7 |
 | Loitering in a hotspot | GFW loitering of 12 hours or more inside a hotspot (self-excluded), past 12 months, ships in a band only | Global Fishing Watch | 0.5 |
 | Close meeting (rule 2) | Two tankers of 150 m or more under 0.12 nm apart, both at 2 kn or less, for 2 hours or more, over 3 nm from any port or oil terminal, in the last 7 days of live positions. Tagged hotspot, near a port (15 nm) or open sea, with the other ship and whether it is listed | Open Waters AIS | 0.4 |
-| Draught change at sea | Draught change of 1.5 m or more within 72 hours, both reports 20 nm or more from any port, no port visit between. Needs migration 5 | Open Waters AIS | 0.4 |
+| Draught change at sea | Draught change of 1.5 m or more within 72 hours, both reports 20 nm or more from any port, no port visit between. Reports recorded since 2026-12-14 (migration 5) | Open Waters AIS | 0.4 |
 | Identity change | Flag or name changes in 12 months (ships with 24 months or more of records), dated to the latest change | Global Fishing Watch | 0.5 |
 | Sanctions listing | IMO match to a named list, with date | OFAC, OpenSanctions | 1 |
 

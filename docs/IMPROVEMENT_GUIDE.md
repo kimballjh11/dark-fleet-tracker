@@ -22,7 +22,7 @@ Four changes fix that:
 | Scores are stale and incomplete | `risk_scores.computed_at` = 2026-12-06 for all rows; 1,889 of 2,866 tankers scored; 233 tankers are on a list but only 180 show as Listed. | Fixed by the item above, plus a freshness alarm on the status page. |
 | GFW identity fetch is slow | 32 minutes, one request at a time. | Four parallel workers: about 5 minutes. |
 | `--prune` deletes events the detector simply could not see | Close meetings are detected from 7 days of positions, so any meeting older than 7 days is pruned the next day. | Prune only inside each detector's own look-back window. |
-| Live database password in `.env.local` is rejected | Pooler `aws-1-ca-central-1` answers "password authentication failed". | Owner action: paste migration 5 into the Supabase SQL editor, or reset the password and update `.env.local`. |
+| Live database password in `.env.local` is rejected | Pooler `aws-1-ca-central-1` answers "password authentication failed". | Owner action: paste migration 5 into the Supabase SQL editor, or reset the password and update `.env.local`. Done December 14 through the SQL editor; the password is still rejected. |
 | Local Postgres stopped working after the folder moved | Binaries had `~/Downloads/...` compiled in. | Reinstalled into `.tools/pg` with micromamba (done). |
 | First visit after a quiet spell shows week-old data | Next.js serves the cached response, then revalidates. | Short revalidation on the map API plus a visible "data as of" stamp. |
 
@@ -186,7 +186,7 @@ Keep the near-black base, the panel colors, the band colors (red-orange Listed, 
 
 ## 10. Implementation status (this pass)
 
-Built and run on December 14, 2026. Two local commits; nothing pushed.
+Built and run on December 14, 2026. Pushed to GitHub the same day at the owner's request.
 
 ### 10.1 Built
 | Area | What changed | Where |
@@ -195,7 +195,7 @@ Built and run on December 14, 2026. Two local commits; nothing pushed.
 | Scoring | 18 fitted features measured as of any date; non-negative logistic regression fitted on pre-listing records; fixed points for watchlists, meetings and draught; activity rule for both bands; no listed floor | `features.ts`, `model.ts`, `scoring.ts`, `scripts/fit_weights.ts`, `weights.json` |
 | Hotspots | 39 data-derived loitering hotspots with regional names and six months of satellite radar counts | `hubs.ts`, `hubs.json` |
 | Daily job | Reads 7 days of slow positions from Supabase (no track backfill), new close-meeting rule tagged by place, GFW gaps and hotspot loitering as events, identity events dated to the latest change, scores stored as version 2 with reasons and facts, pruning only inside each window | `scripts/detect.ts`, `.github/workflows/refresh.yml`, `scripts/download_reference.sh` |
-| Draught | Migration 5 and detector written and tested locally; dormant until the migration is applied | `supabase/migrations/20261214000005_voyage.sql`, `detectDraughtChanges` |
+| Draught | Migration 5 applied to the live database on December 14; draught and destination changes are recorded from then on, so the detector finds events once ships have a few days of reports | `supabase/migrations/20261214000005_voyage.sql`, `detectDraughtChanges` |
 | Interface | Every item in section 9: tabs with counts, reason chips, preview card with Escape and deep links (`/?v=IMO`), hover ring, search, legend as layer switch, hotspots, one time control, dossier vessel page with specific caveats, score bars, evidence tables, port calls and a real map, `/vessels` table, plain status page, data-as-of stamps. Checked at desktop and 390 px phone width | `apps/web` |
 | Tests | 121 tests pass (was 86): features, scoring, explanations (no accusatory words), model, GFW parsers, hotspots and self-exclusion, EWKB decoding, draught rule, migration 5 ingest and access | `packages/core/test` |
 
@@ -227,8 +227,8 @@ The highest scorers are mostly 200 to 290 m tankers built 2002 to 2008, under Pa
 * Fixed points (watchlists, meetings, draught) are judgment, recorded in DECISIONS.md.
 
 ### 10.5 Owner actions
-1. **Apply migration 5**: paste `supabase/migrations/20261214000005_voyage.sql` into the Supabase SQL editor, or reset the database password and update `.env.local`. The password in `.env.local` is rejected. Until then, draught detection stays off.
+1. **Apply migration 5.** Done December 14: run in the Supabase SQL editor. The live functions it replaces matched the repo before it ran, and `scripts/verify_remote_rls.ts` (which now covers the new table and functions) passes. The password in `.env.local` is still rejected; reset it only if you want scripts to reach the database directly.
 2. **Decide on the Ukrainian catalogue** (DECISIONS 29): it is published by a party to the war. It is labelled as such, adds points, and is never shown as a listing. Drop it by removing `ua_war_sanctions` from `scripts/download_reference.sh` and refitting if you prefer.
-3. **Push when ready.** The daily job on GitHub still runs the old scripts and times out; the fix takes effect only after a push. If an old run ever finishes, it would overwrite the new scores with the old format until the next new run (the site shows "detail appears after the next daily run" for those).
-4. Optional: delete the superseded `scripts/fetch_gfw.mjs` and `scripts/backfill_tracks.mjs`.
+3. **Push.** Done December 14. The daily job on GitHub now runs the new scripts.
+4. **Delete the superseded scripts.** Done December 14: `scripts/fetch_gfw.mjs` and `scripts/backfill_tracks.mjs` are removed (still in git history).
 5. Refit weights by hand every few months (`pnpm exec tsx scripts/fit_weights.ts` after `scripts/fetch_gfw.ts --since` 30 months back). The daily job never refits.
