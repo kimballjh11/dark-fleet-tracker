@@ -36,18 +36,31 @@ export default function Page() {
     <p>This site answers two questions about tankers: is the ship on a sanctions list, and does its record look like the records of tankers that were later sanctioned? The first is a fact with a date. The second is a prompt to look closer, never a finding.</p>
 
     <h2>The four bands</h2>
-    <ul>
-      <li><strong className="band listed">◆ Listed</strong>: the IMO number is on at least one of the OFAC, UK, EU, Canadian, Swiss or UN lists. A fact, with its date.</li>
-      <li><strong className="band elevated">▲ Elevated indicators</strong>: not listed, with a score of {W.bands.elevated} or more. That is as high as the typical sanctioned tanker scored on the day before its first listing.</li>
-      <li><strong className="band watch">● Watch</strong>: not listed, with a score of {W.bands.watch} or more, the level three in four sanctioned tankers reached before listing.</li>
-      <li><strong className="band normal">Normal</strong>: everything else. A low score is not a clean bill of health.</li>
+    <ul className="bands">
+      <li className="listed"><strong className="band listed">◆ Listed</strong><p>The IMO number is on at least one of the OFAC, UK, EU, Canadian, Swiss or UN lists. A fact, with its date.</p></li>
+      <li className="elevated"><strong className="band elevated">▲ Elevated indicators</strong><p>Not listed, with a score of {W.bands.elevated} or more. That is as high as the typical sanctioned tanker scored on the day before its first listing.</p></li>
+      <li className="watch"><strong className="band watch">● Watch</strong><p>Not listed, with a score of {W.bands.watch} or more, the level three in four sanctioned tankers reached before listing.</p></li>
+      <li className="normal"><strong className="band normal">Normal</strong><p>Everything else. A low score is not a clean bill of health.</p></li>
     </ul>
     <p>Both unlisted bands also need at least 10 points from observed activity, such as voyages, loitering, identity changes or meetings. Age, flag and detentions describe a ship&apos;s profile; on their own they never put a ship in a band.</p>
 
     <h2>How the score is built</h2>
-    <p>Earlier versions added points mainly for things that happen after a listing, so the map mostly showed ships already sanctioned. The score now learns from the months <em>before</em> a listing. We rebuilt each of {V.positives} tankers first listed between mid-2025 and late 2026 as it looked the day before its first listing, using only data from the 12 months before that day, and hotspots drawn only from listings and loitering known by then. We compared them with {V.negatives.toLocaleString("en")} unlisted tankers measured on the same dates, leaving out the {V.negatives_left_out_watchlisted} unlisted ships named on third-party watchlists, because those lists overlap with sanctions decisions. A logistic regression, whose weights cannot go below zero, sets the points for each indicator. Being listed adds nothing to the score.</p>
-    <p>Three kinds of points are set by judgment rather than fitted, and say so: watchlists (they overlap with sanctions decisions, so fitting them would be circular), close meetings and draught changes (our live data does not reach back far enough). Few tankers called in Iran, Venezuela or North Korea before listing, so voyages from those ports get at least the weight of voyages from Russia.</p>
-    <div className="wrap"><table><thead><tr><th scope="col">Indicator</th><th scope="col">What counts</th><th scope="col">Source</th><th scope="col">Points</th></tr></thead><tbody>{ROWS.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td className="mono">{r[3]}</td></tr>)}</tbody></table></div>
+    <p>Earlier versions added points mainly for things that happen after a listing, so the map mostly showed ships already sanctioned. The score now learns from the months <em>before</em> a listing.</p>
+    <ol className="steps">
+      <li><strong>Rebuild</strong><p>We rebuilt each of {V.positives} tankers first listed between mid-2025 and late 2026 as it looked the day before its first listing, using only data from the 12 months before that day, and hotspots drawn only from listings and loitering known by then.</p></li>
+      <li><strong>Compare</strong><p>We compared them with {V.negatives.toLocaleString("en")} unlisted tankers measured on the same dates, leaving out the {V.negatives_left_out_watchlisted} unlisted ships named on third-party watchlists, because those lists overlap with sanctions decisions.</p></li>
+      <li><strong>Fit</strong><p>A logistic regression, whose weights cannot go below zero, sets the points for each indicator.</p></li>
+    </ol>
+    <p><strong>Being listed adds nothing to the score.</strong></p>
+    <div className="callout">
+      <p><strong>Three kinds of points are set by judgment rather than fitted</strong>, and say so:</p>
+      <ul>
+        <li>Watchlists (they overlap with sanctions decisions, so fitting them would be circular)</li>
+        <li>Close meetings and draught changes (our live data does not reach back far enough)</li>
+      </ul>
+      <p>Few tankers called in Iran, Venezuela or North Korea before listing, so voyages from those ports get at least the weight of voyages from Russia.</p>
+    </div>
+    <div className="wrap bleed"><table className="score"><thead><tr><th scope="col">Indicator</th><th scope="col">What counts</th><th scope="col">Source</th><th scope="col" className="pts">Points</th></tr></thead><tbody>{ROWS.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td className="mono pts">{r[3]}</td></tr>)}</tbody></table></div>
     <p className="note">Points per unit, fitted {W.generated_at.slice(0, 10)}. Scores are capped at 100. A zero means the indicator did not help tell future listings apart in our data: AIS gaps, for example, were as common among unlisted tankers as among tankers about to be listed.</p>
 
     <h2>How well it works</h2>
