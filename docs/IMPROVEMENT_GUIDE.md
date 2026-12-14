@@ -229,6 +229,6 @@ The highest scorers are mostly 200 to 290 m tankers built 2002 to 2008, under Pa
 ### 10.5 Owner actions
 1. **Apply migration 5.** Done December 14: run in the Supabase SQL editor. The live functions it replaces matched the repo before it ran, and `scripts/verify_remote_rls.ts` (which now covers the new table and functions) passes. The password in `.env.local` is still rejected; reset it only if you want scripts to reach the database directly.
 2. **Decide on the Ukrainian catalogue** (DECISIONS 29): it is published by a party to the war. It is labelled as such, adds points, and is never shown as a listing. Drop it by removing `ua_war_sanctions` from `scripts/download_reference.sh` and refitting if you prefer.
-3. **Push.** Done December 14. The daily job on GitHub now runs the new scripts.
+3. **Push.** Done December 14. The daily job on GitHub now runs the new scripts; its first run passed in 12 minutes (the old job was cancelled at 90 minutes every day from December 7).
 4. **Delete the superseded scripts.** Done December 14: `scripts/fetch_gfw.mjs` and `scripts/backfill_tracks.mjs` are removed (still in git history).
 5. Refit weights by hand every few months (`pnpm exec tsx scripts/fit_weights.ts` after `scripts/fetch_gfw.ts --since` 30 months back). The daily job never refits.
