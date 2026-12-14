@@ -70,7 +70,9 @@ export function features(v: VesselInput, asOf: number, hubs?: (lat: number, lon:
   const reg = [...(v.identity?.registry ?? [])].sort((a, b) => (b.to ?? "").localeCompare(a.to ?? ""))[0];
   const registryFlag = iso2(reg?.flag);
   const id = identityChanges(segs.filter((s) => Date.parse(s.from) < asOf), asOf);
-  const recentIdentities = segs.filter((s) => inWindow(s.from, from, asOf)).map((s) => ({ from: s.from, name: s.name, flag: iso2(s.flag), mmsi: s.mmsi }));
+  // Identities that began in the window, plus the one before them, so a change shows what it changed from.
+  const began = segs.filter((s) => Date.parse(s.from) < asOf), first = began.findIndex((s) => Date.parse(s.from) >= from);
+  const recentIdentities = (first < 0 ? [] : began.slice(Math.max(0, first - 1))).map((s) => ({ from: s.from, name: s.name, flag: iso2(s.flag), mmsi: s.mmsi }));
   const shared = sharedImo(segs, asOf);
 
   const ports = ev.filter((e) => e.type === "port_visit" && inWindow(e.start, from, asOf) && (e.confidence ?? 0) >= F.minPortConfidence).sort((a, b) => a.start.localeCompare(b.start));

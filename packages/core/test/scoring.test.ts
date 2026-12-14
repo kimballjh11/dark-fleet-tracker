@@ -122,6 +122,7 @@ describe("score", () => {
     expect(st.v).toBe(2);
     expect(st.reasons[0]?.label).toBe("Third-party watchlists");
     expect(st.facts.watch[0]).not.toHaveProperty("imo");
+    expect(st.chips).toEqual(["Paris MoU ban"]);
   });
   it("writes every explanation without accusatory words", () => {
     const r = features({ imo: "9300000", flag: "GM", events: [port("a", 50, "RUS"), port("b", 40, "IRN"), port("c", 30, "IND")] }, NOW);

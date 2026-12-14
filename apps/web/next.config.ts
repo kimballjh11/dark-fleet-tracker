@@ -1,3 +1,4 @@
 import type { NextConfig } from "next";
-const config: NextConfig = { poweredByHeader: false, async headers() { return [{ source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }, { key: "X-Frame-Options", value: "DENY" }] }]; } };
+// agentRules and agentUpgrade off: next dev would otherwise write an AGENTS.md file into the app folder.
+const config: NextConfig = { poweredByHeader: false, agentRules: false, experimental: { agentUpgrade: false }, async headers() { return [{ source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }, { key: "X-Frame-Options", value: "DENY" }] }]; } };
 export default config;

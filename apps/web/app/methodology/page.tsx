@@ -1,18 +1,76 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import hubsFile from "../../../../packages/core/src/hubs.json";
+import fitted from "../../../../packages/core/src/weights.json";
 export const metadata: Metadata = { title: "Methodology" };
+
+interface Fitted {
+  generated_at: string; scale: number; weights: Record<string, number>; bands: { elevated: number; watch: number };
+  validation: { positives: number; negatives: number; cv_auc: number; time_split: { test_from: string; test_positives: number; auc: number; flagged_watch_or_above_before_listing: string };
+    today: { listed: number; unlisted: number; unlisted_elevated: number; unlisted_watch: number }; watchlist_check: { base_rate: number; top50: number; top100: number; top200: number };
+    pre_listing_scores: { listed_median: number; listed_p25: number; unlisted_median: number; unlisted_p90: number } };
+}
+const W = fitted as unknown as Fitted, V = W.validation, hubs = (hubsFile as unknown as { hubs: { sar: unknown }[] }).hubs;
+const pts = (...f: string[]): string => f.map((k) => Math.round((W.weights[k] ?? 0) * W.scale * 10) / 10).join(" / ");
+const pct = (x: number): string => `${Math.round(x * 100)}%`;
+const ROWS: [string, string, string, string][] = [
+  ["Age", "15 years or older / 20 years or older. Published build year where known, otherwise estimated from the IMO number.", "OpenSanctions maritime data; IMO number", pts("age15", "age20")],
+  ["Flag", "Flag often claimed falsely or from a state with no international registry / Paris MoU black list / Russian flag on an ocean-going tanker / Paris MoU grey list", "IMO, Paris MoU 2025 list, Global Fishing Watch", pts("flag_false", "flag_black", "flag_ru", "flag_grey")],
+  ["Identity changes", "Each flag change / each name change in 12 months (up to 3) / one IMO number used by two transmitters at once", "Global Fishing Watch identity", pts("flag_changes", "name_changes", "shared_imo")],
+  ["Voyages from Russian ports", "A call at a Russian port whose next call is in another country. Points grow with the logarithm of the count, capped at 12.", "Global Fishing Watch port visits", pts("exports_ru")],
+  ["Voyages from Iran, Venezuela or North Korea", "The same, for ports in these countries. Set no lower than Russian voyages (judgment, see below).", "Global Fishing Watch port visits", pts("exports_sanctioned")],
+  ["AIS gaps", "Gaps of 12 hours or more that Global Fishing Watch marks as likely intentional: count / total days", "Global Fishing Watch", pts("gaps", "gap_days")],
+  ["Loitering in hotspots", "Days loitering inside a hotspot (logarithm)", "Global Fishing Watch loitering", pts("hub_days")],
+  ["Other offshore loitering", "Days loitering 20 km or more from shore, outside hotspots (logarithm)", "Global Fishing Watch loitering", pts("offshore_days")],
+  ["No port calls", "Longest stretch without a port call while transmitting, per 30 days, capped at 180 days", "Global Fishing Watch", pts("no_port")],
+  ["Port state detentions", "Each detention in 5 years (up to 3)", "Tokyo, Black Sea and Abuja MoU via OpenSanctions", pts("detentions")],
+  ["Close meetings", "Each meeting alongside another large tanker at low speed away from berths in the past 90 days; more if the other ship is listed (cap 24)", "Open Waters AIS, live zones only", "6 / +14 (fixed)"],
+  ["Draught change at sea", "Reported draught changes of 1.5 m or more far from port (cap 12). Starts once the owner applies database migration 5.", "Open Waters AIS", "6 (fixed)"],
+  ["Third-party watchlists", "Named as shadow fleet / as a vessel of interest in the War & Sanctions catalogue / banned from Paris MoU ports", "Defence Intelligence of Ukraine; Paris MoU; via OpenSanctions", "25 / 10 / 10 (fixed)"],
+];
+
 export default function Page() {
   return <div className="page"><h1>Methodology</h1>
-    <p>This site answers two questions about tankers in seven monitored zones: is the ship on a sanctions list, and does its record show changes or silences that are unusual? The first is a fact with a date. The second is a prompt to look closer.</p>
-    <h2>What the score measures</h2>
-    <p>The behavior score runs from 0 to 100. It adds points for gaps in AIS recorded by Global Fishing Watch, slow close meetings between tankers away from ports, and changes of flag, name or radio identity in the past 12 months. Being listed adds nothing to it. A ship scoring 60 or more is marked Elevated indicators, and 30 or more is marked Watch.</p>
+    <p>This site answers two questions about tankers: is the ship on a sanctions list, and does its record look like the records of tankers that were later sanctioned? The first is a fact with a date. The second is a prompt to look closer, never a finding.</p>
+
+    <h2>The four bands</h2>
+    <ul>
+      <li><strong className="band listed">◆ Listed</strong>: the IMO number is on at least one of the OFAC, UK, EU, Canadian, Swiss or UN lists. A fact, with its date.</li>
+      <li><strong className="band elevated">▲ Elevated indicators</strong>: not listed, with a score of {W.bands.elevated} or more. That is as high as the typical sanctioned tanker scored on the day before its first listing.</li>
+      <li><strong className="band watch">● Watch</strong>: not listed, with a score of {W.bands.watch} or more, the level three in four sanctioned tankers reached before listing.</li>
+      <li><strong className="band normal">Normal</strong>: everything else. A low score is not a clean bill of health.</li>
+    </ul>
+    <p>Both unlisted bands also need at least 10 points from observed activity, such as voyages, loitering, identity changes or meetings. Age, flag and detentions describe a ship&apos;s profile; on their own they never put a ship in a band.</p>
+
+    <h2>How the score is built</h2>
+    <p>Earlier versions added points mainly for things that happen after a listing, so the map mostly showed ships already sanctioned. The score now learns from the months <em>before</em> a listing. We rebuilt each of {V.positives} tankers first listed between mid-2025 and late 2026 as it looked the day before its first listing, using only data from the 12 months before that day. We compared them with {V.negatives.toLocaleString("en")} unlisted tankers measured on the same dates, leaving out unlisted ships named on third-party watchlists. A logistic regression, whose weights cannot go below zero, sets the points for each indicator. Being listed adds nothing to the score.</p>
+    <p>Three kinds of points are set by judgment rather than fitted, and say so: watchlists (they overlap with sanctions decisions, so fitting them would be circular), close meetings and draught changes (our live data does not reach back far enough). Few tankers called in Iran, Venezuela or North Korea before listing, so voyages from those ports get at least the weight of voyages from Russia.</p>
+    <div className="wrap"><table><thead><tr><th scope="col">Indicator</th><th scope="col">What counts</th><th scope="col">Source</th><th scope="col">Points</th></tr></thead><tbody>{ROWS.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td className="mono">{r[3]}</td></tr>)}</tbody></table></div>
+    <p className="note">Points per unit, fitted {W.generated_at.slice(0, 10)}. Scores are capped at 100. A zero means the indicator did not help tell future listings apart in our data: AIS gaps, for example, were as common among unlisted tankers as among tankers about to be listed.</p>
+
     <h2>How well it works</h2>
-    <p>On December 2, 2026 we compared 60 listed tankers with 711 unlisted ones, using behavior alone. A random listed tanker scored higher than a random unlisted tanker 74 percent of the time, counting ties as half; chance is 50 percent.</p>
-    <div className="wrap"><table><thead><tr><th scope="col">Result</th><th scope="col">Listed</th><th scope="col">Unlisted</th></tr></thead><tbody>
-      <tr><td>Mean behavior score</td><td className="mono">13.3</td><td className="mono">1.4</td></tr><tr><td>Any identity change in 12 months</td><td className="mono">31 of 60</td><td className="mono">46 of 711</td></tr><tr><td>Score of 30 or more</td><td className="mono">11 of 60</td><td className="mono">4 of 711</td></tr><tr><td>Score of 60 or more</td><td className="mono">0 of 60</td><td className="mono">0 of 711</td></tr></tbody></table></div>
-    <p>Most listed tankers score low, so a low score is not a clean bill of health. Almost all of the separation comes from identity changes, and some of those happened because a ship was listed. We chose the components, and excluded ships with under 24 months of identity records, after seeing this same data, so expect weaker results on new ships.</p>
-    <h2>What we tested and left out</h2>
-    <ul><li><strong>Position jumps.</strong> We found 73 that survived a jamming filter. Most clustered near Vladivostok and St Petersburg, and some involved positions well inland. That pattern suggests regional interference, so jumps are not scored or shown.</li><li><strong>Short AIS gaps in live zones.</strong> A filter for receiver coverage removed 8,660 of 8,851. The remaining 191 barely separated listed from unlisted ships, so they are not scored or shown.</li><li><strong>Close meetings.</strong> Four were detected, all at the Primorsk oil terminal, which was missing from our port data. After adding it, none remain.</li><li><strong>Vessel age, positions on land, and one identity in two places</strong> are not implemented.</li></ul>
-    <h2>Coverage limits</h2><p>Live positions come from shore receivers, which reach tens of miles. The Red Sea zones have shown no tankers because no receiver there feeds our source, not because no tankers are there. Global Fishing Watch data runs several days behind and returned no gaps in the Gulf for September to November 2026. Encounter data from Global Fishing Watch is built around fishing, so it is not used.</p>
-    <h2>Sanctions matching</h2><p>Matches use the IMO number only, against OFAC, UK, EU, Canadian, Swiss and UN lists as downloaded on December 2, 2026. EU matches require agreement between two EU sources. A ship can broadcast an IMO number that is not its own. Lists change; check the official source.</p>
-    <h2>Ethics</h2><p>We do not name owners, managers or crews. We do not say that any unlisted ship has done anything wrong. No track download is offered.</p></div>;
+    <div className="wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead><tbody>
+      <tr><td>Cross-validated ranking: how often a tanker about to be listed outranks an unlisted one (50% is chance)</td><td className="mono">{pct(V.cv_auc)}</td></tr>
+      <tr><td>Forecast test: fitted only on earlier listings, scored on the {V.time_split.test_positives} tankers listed from {V.time_split.test_from}</td><td className="mono">{pct(V.time_split.auc)}</td></tr>
+      <tr><td>Of those {V.time_split.test_positives}, how many scored at Watch level or above before they were listed</td><td className="mono">{V.time_split.flagged_watch_or_above_before_listing.replace("/", " of ")}</td></tr>
+      <tr><td>Independent check: share of the 50 / 100 / 200 highest-scoring unlisted tankers named in the War & Sanctions catalogue (not a model input for this test), against {pct(V.watchlist_check.base_rate)} of all unlisted tankers</td><td className="mono">{pct(V.watchlist_check.top50)} / {pct(V.watchlist_check.top100)} / {pct(V.watchlist_check.top200)}</td></tr>
+      <tr><td>Today: unlisted tankers in Elevated indicators / Watch, of {V.today.unlisted.toLocaleString("en")}</td><td className="mono">{V.today.unlisted_elevated} / {V.today.unlisted_watch}</td></tr>
+    </tbody></table></div>
+    <p>The score learns what sanctioning governments chose to target, and recent listings focus on tankers in Russian oil trade. It is therefore better at finding ships like those than at finding every kind of evasion. It will miss ships that keep a clean profile, and it will flag some old tankers in lawful trade. The forecast test shows that about one in four tankers listed recently would not have been flagged in advance.</p>
+
+    <h2>Loitering hotspots</h2>
+    <p>A hotspot is an area of 0.25 degree squares where at least four different sanctioned tankers loitered (Global Fishing Watch loitering events) in the past 24 months, joined with neighbouring squares. There are {hubs.length}. A ship&apos;s own loitering never makes an area a hotspot for that ship. Each hotspot shows satellite radar detections from Global Fishing Watch for the last six months, and the share that matched no AIS broadcast. Hotspots describe places, not ships: many lawful ships wait in the same areas.</p>
+
+    <h2>Close meetings</h2>
+    <p>Two tankers of 150 m or more within about 200 m of each other, both under 2 knots, for at least 2 hours, and more than 3 nautical miles from any port or oil terminal. This only works inside the live zones, where we receive positions every 10 minutes. Meetings are tagged by place: in a hotspot, near a port, or in open sea.</p>
+
+    <h2>Coverage limits</h2>
+    <p>Live positions come from shore receivers that reach tens of miles. The Red Sea zones have no tankers because no receiver there feeds our source. Global Fishing Watch events run several days behind, and its port visits depend on AIS: a ship that switches AIS off in port leaves no visit. Build years are estimated from the IMO number for most ships, usually within two years.</p>
+
+    <h2>Sanctions matching</h2>
+    <p>Matches use the IMO number only, against OFAC, UK, EU, Canadian, Swiss and UN lists, downloaded daily. A ship can broadcast an IMO number that is not its own. Lists change; check the official source. Third-party watchlists and port detentions are never shown as listings.</p>
+
+    <h2>Ethics</h2>
+    <p>We do not name owners, managers or crews. We do not say that any unlisted ship has done anything wrong, and every vessel page states what its evidence does not prove. No track download is offered. The code that writes every sentence on this site is a fixed template; no language model writes text. <Link href="/about">Sources and credits</Link>.</p>
+  </div>;
 }

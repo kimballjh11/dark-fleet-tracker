@@ -26,7 +26,7 @@ export const GROUPS = {
   exports_ru: { label: "Voyages from Russian ports", features: ["exports_ru"] },
   exports_sanctioned: { label: "Voyages from Iran, Venezuela or North Korea", features: ["exports_sanctioned"] },
   gaps: { label: "AIS gaps", features: ["gaps", "gap_days"] },
-  hub: { label: "Loitering at transfer hubs", features: ["hub_days"] },
+  hub: { label: "Loitering in hotspots", features: ["hub_days"] },
   offshore: { label: "Loitering offshore", features: ["offshore_days"] },
   no_port: { label: "Long stretches without a port call", features: ["no_port"] },
   detentions: { label: "Port state detentions", features: ["detentions"] },
@@ -74,7 +74,7 @@ export function explain(key: Group, f: Facts, live: Live): { text: string; chip:
       return { text: `Sailed from ${where} to a port in another country ${plural(n, "time")} in the past 12 months${last ? ` (latest call there: ${portName(last.port)}, ${day(last.start)})` : ""}.`, chip: `Voyages from ${where}` };
     }
     case "gaps": return { text: `Went dark ${plural(f.gaps, "time")} in the past 12 months, ${r1(f.gapDays)} days in total, in gaps Global Fishing Watch flags as likely intentional.`, chip: `Dark ×${f.gaps}` };
-    case "hub": return { text: `Spent ${r1(f.hubDays)} days loitering at ${f.hubs.map((h) => h.name).slice(0, 2).join(" and ")}, ${f.hubs.length > 1 ? "areas" : "an area"} where several sanctioned tankers have waited.`, chip: `Hub loitering ${Math.round(f.hubDays)} d` };
+    case "hub": return { text: `Spent ${r1(f.hubDays)} days loitering at ${f.hubs.map((h) => h.name).slice(0, 2).join(" and ")}, ${f.hubs.length > 1 ? "areas" : "an area"} where several sanctioned tankers have waited.`, chip: `Hotspot loitering ${Math.round(f.hubDays)} d` };
     case "offshore": return { text: `Spent ${r1(f.offshoreDays)} days loitering at sea, 20 km or more from shore.`, chip: `Offshore loitering ${Math.round(f.offshoreDays)} d` };
     case "no_port": return { text: `Went ${f.longestNoPortDays} days without a recorded port call while transmitting AIS.`, chip: `${f.longestNoPortDays} d without port` };
     case "detentions": { const d = f.detentions[0]; return { text: `Detained after port state safety inspections ${plural(f.detentions.length, "time")} in 5 years${d ? ` (latest ${d.regime}, ${d.date})` : ""}.`, chip: `Detained ×${f.detentions.length}` }; }
@@ -111,14 +111,17 @@ export function scoreVessel(r: FeatureResult, listed: boolean, live: Live = { st
 
 /** What the daily job stores in risk_scores.components. Version 2; version 1 rows held only per-component numbers. */
 export interface StoredScore {
-  v: 2; score: number; activity: number; band: Scored["band"]; points: Scored["points"]; reasons: (Reason & { label: string })[];
+  v: 2; score: number; activity: number; band: Scored["band"]; points: Scored["points"]; reasons: (Reason & { label: string; profile: boolean })[];
+  /** Up to three short labels for lists, observed activity first. */
+  chips: string[];
   live: Live; facts: Omit<Facts, "watch"> & { watch: Omit<WatchEntry, "imo">[] }; fitted_on: string | null;
 }
 export function toStored(r: FeatureResult, s: Scored, live: Live, w: Weights = WEIGHTS): StoredScore {
   const f = r.facts;
   return {
     v: 2, score: s.score, activity: s.activity, band: s.band, points: s.points, live, fitted_on: w.generated_at?.slice(0, 10) ?? null,
-    reasons: s.reasons.map((x) => ({ ...x, label: GROUP_LABEL[x.key] })),
+    reasons: s.reasons.map((x) => ({ ...x, label: GROUP_LABEL[x.key], profile: PROFILE_GROUPS.includes(x.key) })),
+    chips: [...s.reasons.filter((x) => !PROFILE_GROUPS.includes(x.key)), ...s.reasons.filter((x) => PROFILE_GROUPS.includes(x.key))].slice(0, 3).map((x) => x.chip),
     facts: {
       ...f, recentIdentities: f.recentIdentities.slice(-8), recentCalls: f.recentCalls.slice(0, 8), hubs: f.hubs.slice(0, 3),
       detentions: f.detentions.slice(0, 5), watch: f.watch.map((e) => ({ source: e.source, category: e.category, since: e.since, url: e.url })),
