@@ -36,6 +36,8 @@ try {
 const left = await call(S, "GET", `vessels?imo=eq.${PROBE}&select=id`); check("no probe left", left.rows === 0, left);
 const fn = await call(A, "POST", "rpc/rls_auto_enable", {}); check("anon cannot call rls_auto_enable", fn.status >= 400, fn);
 const ing = await call(A, "POST", "rpc/retention", {}); check("anon cannot reach ingest functions", ing.status === 404, ing);
-for (const f of ["voyage_changes", "map_vessels", "event_points"]) { const r = await call(A, "POST", `rpc/${f}`, {}); check(`anon cannot call ${f}`, r.status >= 400, r); }
+// Server-only functions. Each gets valid arguments, so only "permission denied" passes, not "no such function".
+const rpcs: [string, Record<string, number>][] = [["voyage_changes", { p_days: 1 }], ["map_vessels", { p_hours: 1 }], ["vessel_track", { p_mmsi: 0, p_days: 1 }], ["event_points", { p_days: 1 }]];
+for (const [f, args] of rpcs) { const r = await call(A, "POST", `rpc/${f}`, args); check(`anon cannot call ${f}`, denied(r), r); }
 const vc = await call(S, "POST", "rpc/voyage_changes", { p_days: 1 }); check("service calls voyage_changes", vc.status === 200, vc);
 console.log(bad ? `${bad} FAILED` : "ALL PASSED"); process.exit(bad ? 1 : 0);

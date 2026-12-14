@@ -10,6 +10,8 @@ export interface Hub {
   id: string; name: string; country: string | null;
   lat: number; lon: number; bbox: [number, number, number, number];
   cells: string[]; listed: string[]; loiterEvents: number;
+  /** Cells that qualify with exactly the minimum number of listed ships, with those ships: without any one of them the cell would not qualify. */
+  marginal?: Record<string, string[]>;
   sar?: { months: string[]; matched: number; unmatched: number } | null;
 }
 export const HUBS_FILE = generated as unknown as { generated_at: string | null; method: string; hubs: Hub[] };
@@ -19,11 +21,14 @@ export const cellKey = (lat: number, lon: number, deg: number = HUB.cellDeg): st
 const cellHub = new Map<string, Hub>();
 for (const h of HUBS) for (const c of h.cells) cellHub.set(c, h);
 
-/** The hub containing a point, if any. With `forImo`, a hub only counts if it qualifies without that ship's own loitering. */
+/**
+ * The hub containing a point, if any. With `forImo`, the point's own cell must qualify without that ship's loitering,
+ * so a ship never creates its own signal, even inside a large merged hub.
+ */
 export function hubAt(lat: number, lon: number, forImo?: string, hubs: ReadonlyMap<string, Hub> = cellHub): Hub | undefined {
-  const h = hubs.get(cellKey(lat, lon));
+  const k = cellKey(lat, lon), h = hubs.get(k);
   if (!h) return undefined;
-  if (forImo && h.listed.includes(forImo) && h.listed.length - 1 < HUB.minListedShips) return undefined;
+  if (forImo && h.marginal?.[k]?.includes(forImo)) return undefined;
   return h;
 }
 export const hubIndex = (hubs: readonly Hub[]): Map<string, Hub> => { const m = new Map<string, Hub>(); for (const h of hubs) for (const c of h.cells) m.set(c, h); return m; };
@@ -51,7 +56,8 @@ export function deriveHubs(points: readonly LoiterPoint[], listed: ReadonlySet<s
     const rows = group.map((k) => k.split("_").map(Number) as [number, number]);
     const s = Math.min(...rows.map((r) => r[0])) * deg, w = Math.min(...rows.map((r) => r[1])) * deg, n = (Math.max(...rows.map((r) => r[0])) + 1) * deg, e = (Math.max(...rows.map((r) => r[1])) + 1) * deg;
     const shipsHere = new Set(group.flatMap((k) => [...(ships.get(k) ?? [])]));
-    out.push({ lat: +((s + n) / 2).toFixed(3), lon: +((w + e) / 2).toFixed(3), bbox: [+s.toFixed(3), +w.toFixed(3), +n.toFixed(3), +e.toFixed(3)], cells: group.sort(), listed: [...shipsHere].sort(), loiterEvents: group.reduce((t, k) => t + (events.get(k) ?? 0), 0) });
+    const marginal = Object.fromEntries(group.filter((k) => ships.get(k)?.size === minShips).sort().map((k) => [k, [...(ships.get(k) ?? [])].sort()]));
+    out.push({ lat: +((s + n) / 2).toFixed(3), lon: +((w + e) / 2).toFixed(3), bbox: [+s.toFixed(3), +w.toFixed(3), +n.toFixed(3), +e.toFixed(3)], cells: group.sort(), listed: [...shipsHere].sort(), loiterEvents: group.reduce((t, k) => t + (events.get(k) ?? 0), 0), marginal });
   }
   return out.sort((x, y) => y.listed.length - x.listed.length);
 }

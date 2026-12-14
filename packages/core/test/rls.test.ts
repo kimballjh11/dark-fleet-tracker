@@ -53,7 +53,7 @@ describe.each(["anon", "authenticated"])("%s", (role) => {
     await expect(as(role, `delete from public.${t}`)).rejects.toThrow(/permission denied/);
     await expect(as(role, `truncate public.${t}`)).rejects.toThrow(/permission denied/);
   });
-  it.each(["voyage_changes(30)", "map_vessels(48)", "event_points(90)"])("cannot call %s", async (f) => expect(as(role, `select * from public.${f}`)).rejects.toThrow(/permission denied/));
+  it.each(["voyage_changes(30)", "map_vessels(48)", "vessel_track(1, 90)", "event_points(90)"])("cannot call %s", async (f) => expect(as(role, `select * from public.${f}`)).rejects.toThrow(/permission denied/));
   it("cannot update vessels", async () => expect(as(role, "update public.vessels set name = 'X'")).rejects.toThrow(/permission denied/));
   it("sees freshness but not raw errors", async () => {
     expect((await as(role, "select source, last_success_at, rows_ingested from public.ingest_state")).rowCount).toBe(1);

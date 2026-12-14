@@ -2,12 +2,13 @@
  * Daily detector and scoring run (see docs/DETECTORS.md). Inputs: Global Fishing Watch files from fetch_gfw.ts,
  * watchlists.json from build_watchlists.py, and the last 7 days of live positions from Supabase.
  * --write stores events and scores. --prune also deletes stored events this run no longer finds, but only inside the
- * windows it re-checks, so close meetings older than the position lookback are kept.
+ * windows it re-checks, so close meetings and draught changes older than their lookback are kept.
+ * With --write, the input files must be under 2 days old: stale lists or GFW events would overwrite live scores and prune live events.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import {
-  detectDraughtChanges, detectSts, features, hubAt, loadEnv, nearest, pointFromEwkb, scoreVessel, T, toStored,
-  type Detention, type DraughtEvent, type GfwEvent, type GfwIdentity, type Live, type NamedPoint, type Pos, type StsEvent, type Track, type WatchEntry,
+  detectDraughtChanges, detectSts, DRAUGHT, draughtPairs, features, hubAt, loadEnv, nearest, pointFromEwkb, scoreVessel, T, toStored,
+  type Detention, type DraughtEvent, type GfwEvent, type GfwIdentity, type Live, type NamedPoint, type Pos, type Sighting, type StsEvent, type Track, type WatchEntry,
 } from "../packages/core/src/index.js";
 
 const env = loadEnv(), WRITE = process.argv.includes("--write"), PRUNE = process.argv.includes("--prune"), P = "fixtures/private";
@@ -38,7 +39,14 @@ async function post(path: string, rows: unknown[], prefer: string): Promise<void
     if (!r.ok) throw new Error(`${path.split("?")[0]}: ${r.status} ${await r.text()}`);
   }
 }
-const json = <X>(f: string, fallback: X): X => (existsSync(`${P}/${f}`) ? (JSON.parse(readFileSync(`${P}/${f}`, "utf8")) as X) : fallback);
+const MAKE: Record<string, string> = { "watchlists.json": "bash scripts/download_reference.sh <workdir> fixtures/private", "gfw/identity.json": "scripts/fetch_gfw.ts", "gfw/events.json": "scripts/fetch_gfw.ts" };
+const json = <X>(f: string): X => {
+  const path = `${P}/${f}`;
+  if (!existsSync(path)) throw new Error(`${path} is missing: run ${MAKE[f]} first`);
+  const days = (now - statSync(path).mtimeMs) / DAY;
+  if (WRITE && days > 2) throw new Error(`${path} is ${Math.floor(days)} days old: run ${MAKE[f]} before writing live scores`);
+  return JSON.parse(readFileSync(path, "utf8")) as X;
+};
 const group = <X>(xs: readonly X[], key: (x: X) => string | number): Map<string | number, X[]> => {
   const m = new Map<string | number, X[]>();
   for (const x of xs) { const k = key(x), a = m.get(k); if (a) a.push(x); else m.set(k, [x]); }
@@ -51,9 +59,9 @@ const vessels = await all<V>("vessels?select=id,imo,mmsi,name,flag,length_m&imo=
 const listings = await all<{ imo: string; list_name: string; listed_on: string | null }>("sanction_listings?select=imo,list_name,listed_on&order=id");
 const listed = new Set(listings.map((l) => l.imo)), byImo = new Map(vessels.map((v) => [v.imo, v])), byId = new Map(vessels.map((v) => [v.id, v]));
 const byMmsi = new Map(vessels.filter((v) => v.mmsi).map((v) => [v.mmsi as number, v]));
-const wl = json<{ watch: WatchEntry[]; detentions: Detention[]; built: Record<string, number> }>("watchlists.json", { watch: [], detentions: [], built: {} });
-const ids = json<Record<string, GfwIdentity>>("gfw/identity.json", {});
-const gfw = json<{ since: string | null; until?: string; events: (GfwEvent & { imo: string })[] }>("gfw/events.json", { since: null, events: [] });
+const wl = json<{ watch: WatchEntry[]; detentions: Detention[]; built: Record<string, number> }>("watchlists.json");
+const ids = json<Record<string, GfwIdentity>>("gfw/identity.json");
+const gfw = json<{ since: string | null; until?: string; events: (GfwEvent & { imo: string })[] }>("gfw/events.json");
 if (!gfw.events.length || !Object.keys(ids).length) throw new Error("Global Fishing Watch files are missing or empty: run scripts/fetch_gfw.ts first");
 const evBy = group(gfw.events, (e) => e.imo), watchBy = group(wl.watch, (w) => w.imo), detBy = group(wl.detentions, (d) => d.imo);
 const portVisits = group(gfw.events.filter((e) => e.type === "port_visit"), (e) => e.imo);
@@ -115,13 +123,24 @@ for (const s of meetings) {
   }
 }
 
-// 3. Draught changes at sea. Needs migration 5 (voyage_reports); skipped until the owner applies it.
-const hasVoyage = (await get(`${B}voyage_reports?select=mmsi&limit=1`)).ok;
+// 3. Draught changes at sea, re-checked over the last DRAUGHT.lookbackDays. Needs migration 5 (voyage_reports).
+const hasVoyage = (await get(`${B}voyage_reports?select=mmsi&limit=1`)).ok, draughtFrom = now - DRAUGHT.lookbackDays * DAY;
 let draught: DraughtEvent[] = [];
 if (hasVoyage) {
-  const reports = await all<{ mmsi: number; ts: string; draught: number | null; lat: number; lon: number }>("rpc/voyage_changes", { method: "POST", body: JSON.stringify({ p_days: LIVE_DAYS }) });
-  const called = (mmsi: number, a: number, b: number): boolean => (portVisits.get(byMmsi.get(mmsi)?.imo ?? "") ?? []).some((e) => Date.parse(e.start) < b && Date.parse(e.end) > a - DAY);
-  draught = detectDraughtChanges(reports.filter((r) => byMmsi.has(r.mmsi)).map((r) => ({ mmsi: r.mmsi, ts: Date.parse(r.ts), draught: r.draught, lat: r.lat, lon: r.lon })), nearPort20, called);
+  const reports = (await all<{ mmsi: number; ts: string; draught: number | null; lat: number; lon: number }>("rpc/voyage_changes", { method: "POST", body: JSON.stringify({ p_days: LIVE_DAYS }) }))
+    .filter((r) => byMmsi.has(r.mmsi)).map((r) => ({ mmsi: r.mmsi, ts: Date.parse(r.ts), draught: r.draught, lat: r.lat, lon: r.lon }));
+  // Only changes are stored, so the report before a change can be days old. The ship's live positions in the 97 hours before
+  // the change show where it was while its draught was still the old one, and whether it was near a port.
+  const tracksBefore = new Map<string, Sighting[]>(), pairs = draughtPairs(reports, draughtFrom).filter((x) => !nearPort20(x.b));
+  const span = (DRAUGHT.maxHoursBetween + DRAUGHT.portBufferHours + DRAUGHT.trackStartHours) * HOUR;
+  for (let i = 0; i < pairs.length; i += 8) {
+    await Promise.all(pairs.slice(i, i + 8).map(async ({ mmsi, b }) => {
+      const pts = await all<{ ts: string; geog: string }>(`positions?select=ts,geog&mmsi=eq.${mmsi}&ts=gte.${iso(b.ts - span)}&ts=lt.${iso(b.ts)}&order=ts`);
+      tracksBefore.set(`${mmsi}:${b.ts}`, pts.flatMap((p) => { const q = pointFromEwkb(p.geog); return q ? [{ ts: Date.parse(p.ts), ...q }] : []; }));
+    }));
+  }
+  const called = (mmsi: number, a: number, b: number): boolean => (portVisits.get(byMmsi.get(mmsi)?.imo ?? "") ?? []).some((e) => Date.parse(e.start) < b && Date.parse(e.end) > a);
+  draught = detectDraughtChanges(reports, nearPort20, called, ({ mmsi, b }) => tracksBefore.get(`${mmsi}:${b.ts}`) ?? [], draughtFrom);
   for (const d of draught) push(byMmsi.get(d.mmsi), { type: "draught_change", start_ts: iso(d.ts), geog: geo(d), details: { from_m: d.from, to_m: d.to, change_m: +(d.to - d.from).toFixed(1) }, confidence: 0.4, source: "openwaters", dedupe_key: `draught:${d.mmsi}:${d.ts}` });
 }
 
@@ -171,12 +190,12 @@ writeFileSync(`${P}/detect_report.json`, JSON.stringify(report, null, 1));
 
 if (WRITE) {
   await post("events?on_conflict=dedupe_key", unique, "resolution=merge-duplicates");
-  // Stale: a finding this run re-checked and no longer made. Close meetings and draught changes are re-checked only inside the live lookback.
+  // Stale: a finding this run re-checked and no longer made. Close meetings and draught changes are re-checked only inside their own lookbacks.
   const keys = new Set(unique.map((r) => r.dedupe_key)), old = (e: Stored): boolean => Date.parse(e.start_ts) < from;
   const stale = existing.filter((e) => !keys.has(e.dedupe_key) && (
     e.type === "sanction_match" || e.type === "identity_change" || ((e.type === "gap" || e.type === "loiter") && e.source === "gfw")
     || (e.type === "sts" && (e.details?.rule !== 2 || Date.parse(e.start_ts) >= lookFrom || old(e)))
-    || (e.type === "draught_change" && ((hasVoyage && Date.parse(e.start_ts) >= liveFrom) || old(e)))));
+    || (e.type === "draught_change" && ((hasVoyage && Date.parse(e.start_ts) >= draughtFrom) || old(e)))));
   console.log("stale events", stale.length, count(stale, (e) => e.type));
   if (PRUNE) for (let i = 0; i < stale.length; i += 100) {
     const del = await get(`${B}events?id=in.(${stale.slice(i, i + 100).map((e) => e.id).join(",")})`, { method: "DELETE" });

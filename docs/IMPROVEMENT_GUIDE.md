@@ -128,7 +128,7 @@ Equasis, MarineTraffic, VesselFinder, MyShipTracking, Datalastic, Kpler, Windwar
 | Close meetings (live zones) | Alongside meetings in the past 90 days, with a bonus when the other ship is listed. Fixed points (6, +14, cap 24): positions do not go back far enough to fit |
 | Third-party watchlists | Named in the War & Sanctions catalogue as shadow fleet (25) or as a vessel of interest (10); banned from Paris MoU ports (10). Fixed, never fitted |
 
-**Loitering hotspots** (called transfer hubs in the first draft of this guide; renamed because the data shows waiting, not transfers) are derived from data: 0.25° cells where at least four different sanctioned tankers loitered in the past 24 months, merged with neighbours. A ship's own loitering never counts toward qualifying a hotspot for that ship (no self-leakage). Hotspots are named from a fixed table of regional names where reporting names the area, otherwise after the nearest named GFW anchorage. Points near 0°, 0° ("Null Island", a transponder default) are dropped.
+**Loitering hotspots** (called transfer hubs in the first draft of this guide; renamed because the data shows waiting, not transfers) are derived from data: 0.25° cells where at least four different sanctioned tankers loitered in the past 24 months, merged with neighbours. Self-exclusion is per cell: a cell that qualifies only with a ship's own loitering does not count for that ship (no self-leakage), even inside a large merged hotspot. In training, hotspots are redrawn as of each row's date, so later listings never shape them (decisions 39 and 40). Hotspots are named from a fixed table of regional names where reporting names the area, otherwise after the nearest named GFW anchorage. Points near 0°, 0° ("Null Island", a transponder default) are dropped.
 
 ### 5.3 Bands
 * **Listed**: confirmed IMO match to a named sanctions list, with date. Fact.
@@ -150,7 +150,7 @@ Both unlisted bands also need at least 10 points from observed activity (everyth
 * **Sanctions-exposed port calls**: summarised per vessel in the stored score (latest 8 calls with port and date), shown on the vessel page. No separate event type.
 * **AIS gaps**: 12-month window (was 6), plotted where the ship was last heard.
 * **Shared IMO**: from GFW identity segments.
-* **Draught change at sea** (after migration 5): draught change of 1.5 m or more between two reports more than 20 nm from any port, with no port visit between.
+* **Draught change at sea** (after migration 5; revised by decision 42): draught change of 1.5 m or more reported more than 20 nm from any port. Because only changes are stored, it is compared with the ship's last live position before the change, not the previous report. That sighting must be at most 72 hours earlier, the ship must have been tracked through the 24 hours before it, all of it 20 nm or more from any port, and there must be no port visit in that time.
 
 ## 7. Pipeline changes
 1. Daily job: reference data, then GFW fetch (identity and 12 months of events, parallel), then detectors from Supabase positions, then scores. No track backfill. Target under 30 minutes.
@@ -197,21 +197,21 @@ Built and run on December 14, 2026. Pushed to GitHub the same day at the owner's
 | Daily job | Reads 7 days of slow positions from Supabase (no track backfill), new close-meeting rule tagged by place, GFW gaps and hotspot loitering as events, identity events dated to the latest change, scores stored as version 2 with reasons and facts, pruning only inside each window | `scripts/detect.ts`, `.github/workflows/refresh.yml`, `scripts/download_reference.sh` |
 | Draught | Migration 5 applied to the live database on December 14; draught and destination changes are recorded from then on, so the detector finds events once ships have a few days of reports | `supabase/migrations/20261214000005_voyage.sql`, `detectDraughtChanges` |
 | Interface | Every item in section 9: tabs with counts, reason chips, preview card with Escape and deep links (`/?v=IMO`), hover ring, search, legend as layer switch, hotspots, one time control, dossier vessel page with specific caveats, score bars, evidence tables, port calls and a real map, `/vessels` table, plain status page, data-as-of stamps. Checked at desktop and 390 px phone width | `apps/web` |
-| Tests | 121 tests pass (was 86): features, scoring, explanations (no accusatory words), model, GFW parsers, hotspots and self-exclusion, EWKB decoding, draught rule, migration 5 ingest and access | `packages/core/test` |
+| Tests | 129 tests pass (was 86): features, scoring, explanations (no accusatory words), model, GFW parsers, hotspots and per-cell self-exclusion, EWKB decoding, draught rule, migration 5 ingest and access, server-only functions including `vessel_track` | `packages/core/test` |
 
 ### 10.2 Results
-Fit of December 14, 2026 (83 tankers first listed June 2025 to November 2026, 2,586 unlisted):
+Fit of December 14, 2026, redone that evening after a code review (decisions 39 to 43): 83 tankers first listed June 2025 to November 2026, 2,599 unlisted. The morning fit's validation was partly in-sample (hotspots drawn with later listings, a forecast count from the full fit, and a catalogue check on a fit the catalogue had shaped); its figures are in brackets.
 
 | Measure | Before (Dec 2) | Now |
 | --- | --- | --- |
-| Ranking test (AUC) | 0.738, in-sample, after listing | 0.894 cross-validated, before listing |
-| Forecast test, 28 tankers listed from Feb 24, 2026 | not run | AUC 0.855; 20 of 28 at Watch level or above before listing |
-| Independent check: top 50 unlisted named in the Ukrainian catalogue | not run | 34% (top 100: 25%, top 200: 17%) against a 1.9% base rate |
-| Tankers scored | 1,889 of 2,866 | all 2,874 |
-| Unlisted Elevated / Watch | 0 / 16 | 187 / 200 |
-| Listed tankers that would reach a band if they were unlisted | not measured | 207 of 233 |
+| Ranking test (AUC) | 0.738, in-sample, after listing | 0.895 cross-validated, before listing, hotspots as of each date (0.894) |
+| Forecast test, 28 tankers listed from Feb 24, 2026 | not run | AUC 0.854 (0.855); 18 of 28 at Watch level or above before listing, with cutoffs from earlier listings, the activity rule and no watchlist points (20 of 28); 12.9% of unlisted tankers on the same dates also reached Watch |
+| Outside check: top 50 unlisted named in the Ukrainian catalogue, on a fit that keeps catalogue ships in training as unlisted | not run | 32% (top 100: 25%, top 200: 16.5%) against a 1.9% base rate (34%) |
+| Tankers scored | 1,889 of 2,866 | all 2,882 (dry run with the evening weights) |
+| Unlisted Elevated / Watch | 0 / 16 | 154 / 233 in the dry run (187 / 200) |
+| Listed tankers that would reach a band if they were unlisted | not measured | 209 of 233 (207) |
 
-Points per unit (rounded): age 15+ 18, age 20+ 19, false-flag-prone flag 11, Paris black list 13, Russian flag (ocean-going) 10, flag change 7, name change 5, detention 7, voyages from Russia or from Iran, Venezuela or North Korea 22 per log unit (3 voyages about 31 points), hotspot loitering 5 per log-day. AIS gaps, grey-list flags and flag mismatches fitted at or near zero: they did not separate future listings from other tankers.
+Points per unit (rounded): age 15+ 20, age 20+ 20, false-flag-prone flag 17, Paris black list 17, Russian flag (ocean-going) 16, flag change 7, name change 4, detention 6, voyages from Russia or from Iran, Venezuela or North Korea 23 per log unit (3 voyages about 32 points), hotspot loitering 3 per log-day (5 in the morning fit, before hotspots were redrawn without later listings). AIS gaps, grey-list flags and flag mismatches fitted at or near zero: they did not separate future listings from other tankers. Band cutoffs: Elevated 69, Watch 47 (63 and 45).
 
 Largest hotspots: off eastern Johor, Malaysia (111 sanctioned tankers; 2,151 of 7,047 radar detections unmatched to AIS, June to November 2026), off Nakhodka and Kozmino (79), Yellow Sea off Rongcheng (68), East China Sea off Zhoushan (59), Gulf of Oman off Fujairah (48; 14,524 of 23,326 unmatched).
 
@@ -221,7 +221,7 @@ Daily run of December 14: 5,069 events (3,704 hotspot loitering by ships in a ba
 The highest scorers are mostly 200 to 290 m tankers built 2002 to 2008, under Panama, Barbados, Liberia, Marshall Islands or Palau flags, with three or more voyages out of Russian ports in the year; about a third of the top 50 are named in the Ukrainian catalogue. False-positive patterns seen: tankers in the lawful Sakhalin trade to Japan (Japanese flag), LPG carriers waiting in hotspot areas, and old ships whose main points are age plus loitering. Some names arrive garbled from AIS (for example "VALIDE???0"); they are shown as received.
 
 ### 10.4 Known limits
-* For 312 of the 387 flagged unlisted ships, age is the largest single component. The activity rule keeps age from flagging a ship alone, but age still decides many close calls.
+* For 308 of the 387 flagged unlisted ships (dry run with the evening weights; 312 in the morning), age is the largest single component. The activity rule keeps age from flagging a ship alone, but age still decides many close calls.
 * The model learns what governments chose to list, which recently means Russian trade. Iranian and Venezuelan trade is underrepresented (the judgment floor helps only partly).
 * Close meetings only cover the live zones and the last 7 days of positions; none of the 39 found lies in a hotspot, because the hotspots sit outside receiver range.
 * Fixed points (watchlists, meetings, draught) are judgment, recorded in DECISIONS.md.
@@ -231,4 +231,4 @@ The highest scorers are mostly 200 to 290 m tankers built 2002 to 2008, under Pa
 2. **Ukrainian catalogue** (DECISIONS 29). Decided December 14: keep it in the score with its points. It is published by a party to the war, labelled as such, and never shown as a listing. Of the 50 unlisted tankers it names, 42 are Elevated and 4 Watch; without its points about 12 would move down a band.
 3. **Push.** Done December 14. The daily job on GitHub now runs the new scripts; its first run passed in 12 minutes (the old job was cancelled at 90 minutes every day from December 7).
 4. **Delete the superseded scripts.** Done December 14: `scripts/fetch_gfw.mjs` and `scripts/backfill_tracks.mjs` are removed (still in git history).
-5. Refit weights by hand every few months (`pnpm exec tsx scripts/fit_weights.ts` after `scripts/fetch_gfw.ts --since` 30 months back). The daily job never refits.
+5. Refit weights by hand every few months, following `docs/HANDOFF.md` section 4: refresh the lists, fetch GFW, fit, review, commit, then push. The daily job never refits; it applies the pushed weights on its next run.

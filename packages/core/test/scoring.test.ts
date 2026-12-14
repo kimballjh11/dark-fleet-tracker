@@ -87,6 +87,19 @@ describe("hubs", () => {
     expect(hubAt(10.1, 20.1, "1", idx)).toBeUndefined();
     expect(hubAt(10.1, 20.1, "9", idx)?.id).toBe("x");
   });
+  it("applies self-exclusion per cell, even inside a large merged hub", () => {
+    // Cell A has five listed ships; neighbouring cell B has exactly four, one of them ship 6. The merged hub has six.
+    const many = new Set(["1", "2", "3", "4", "5", "6"]);
+    const a = ["1", "2", "3", "4", "5"].map((imo) => ({ imo, lat: 10.1, lon: 20.1 })), b = ["1", "2", "3", "6"].map((imo) => ({ imo, lat: 10.3, lon: 20.1 }));
+    const [h] = deriveHubs([...a, ...b], many);
+    expect(h?.listed).toHaveLength(6);
+    const idx = hubIndex([{ ...(h as Omit<Hub, "id" | "name" | "country">), id: "x", name: "x", country: null }]);
+    expect(hubAt(10.3, 20.1, "6", idx)).toBeUndefined();
+    expect(hubAt(10.3, 20.1, "1", idx)).toBeUndefined();
+    expect(hubAt(10.1, 20.1, "6", idx)?.id).toBe("x");
+    expect(hubAt(10.1, 20.1, "1", idx)?.id).toBe("x");
+    expect(hubAt(10.3, 20.1, "9", idx)?.id).toBe("x");
+  });
 });
 
 describe("score", () => {

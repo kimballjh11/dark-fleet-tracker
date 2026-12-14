@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectDraughtChanges, detectGaps, detectSpoof, detectSts, identityChanges, nearest, nm, pointFromEwkb, type DraughtReport, type Pos, type Track } from "../src/index.js";
+import { detectDraughtChanges, detectGaps, draughtPairs, detectSpoof, detectSts, identityChanges, nearest, nm, pointFromEwkb, type DraughtReport, type Pos, type Track } from "../src/index.js";
 const H = 3_600_000, M = 60_000;
 const p = (h: number, lat = 10.1, lon = 10.1, sog: number | null = 10): Pos => ({ ts: h * H, lat, lon, sog });
 const t = (mmsi: number, pts: Pos[]): Track => ({ mmsi, imo: null, pts });
@@ -61,15 +61,48 @@ it("finds the nearest named point within range", () => {
   expect(near({ lat: 12, lon: 10 })).toBeNull();
 });
 describe("draught change at sea", () => {
-  const r = (h: number, draught: number, lat = 30): DraughtReport => ({ mmsi: 1, ts: h * 3_600_000, draught, lat, lon: 30 });
+  const H = 3_600_000;
+  const r = (h: number, draught: number, lat = 30): DraughtReport => ({ mmsi: 1, ts: h * H, draught, lat, lon: 30 });
   const port = nearest([{ name: "P", lat: 31, lon: 30 }], 20), never = (): boolean => false;
-  it("fires on 1.5 m within 72 hours, far from port", () => {
-    expect(detectDraughtChanges([r(0, 8), r(24, 12)], port, never)).toHaveLength(1);
-    expect(detectDraughtChanges([r(0, 8), r(24, 9.4)], port, never)).toHaveLength(0);
-    expect(detectDraughtChanges([r(0, 8), r(80, 12)], port, never)).toHaveLength(0);
+  // Live positions every 10 minutes from hour `from` to hour `to`, at latitude `lat` (30.9 is near the port).
+  const track = (from: number, to: number, lat = 30) => Array.from({ length: (to - from) * 6 }, (_, i) => ({ ts: (from + i / 6) * H, lat, lon: 30 }));
+  const atSea = () => track(-30, 200);
+  it("fires on 1.5 m within 72 hours of the last sighting, far from port", () => {
+    expect(detectDraughtChanges([r(0, 8), r(24, 12)], port, never, atSea)).toEqual([expect.objectContaining({ mmsi: 1, from: 8, to: 12 })]);
+    expect(detectDraughtChanges([r(0, 8), r(24, 9.4)], port, never, atSea)).toHaveLength(0);
+    expect(detectDraughtChanges([r(0, 8), r(80, 12)], port, never, () => track(-30, 1))).toHaveLength(0);
   });
   it("ignores changes reported near a port or across a port call", () => {
-    expect(detectDraughtChanges([r(0, 8, 30.9), r(24, 12)], port, never)).toHaveLength(0);
-    expect(detectDraughtChanges([r(0, 8), r(24, 12)], port, () => true)).toHaveLength(0);
+    expect(detectDraughtChanges([r(0, 8), r(24, 12, 30.9)], port, never, atSea)).toHaveLength(0);
+    expect(detectDraughtChanges([r(0, 8, 30.9), r(24, 12)], port, never, atSea)).toHaveLength(0);
+    expect(detectDraughtChanges([r(0, 8), r(24, 12)], port, () => true, atSea)).toHaveLength(0);
+  });
+  it("uses the last live sighting when the report before the change is old and from port", () => {
+    // Draught set at the loading port, five days waiting offshore, then a lighter draught reported at sea.
+    const reports = [r(0, 14, 30.9), r(120, 8)];
+    expect(detectDraughtChanges(reports, port, never)).toHaveLength(0);
+    expect(detectDraughtChanges(reports, port, never, () => [...track(0, 2, 30.9), ...track(24, 120)])).toEqual([expect.objectContaining({ mmsi: 1, from: 14, to: 8 })]);
+    expect(detectDraughtChanges(reports, port, never, () => track(24, 40))).toHaveLength(0);
+  });
+  it("ignores a change made within a day of being near a port, even before Global Fishing Watch shows the call", () => {
+    // Left port at hour 100: a change at hour 110 is a late update; one at hour 130 is not.
+    const left = () => [...track(80, 100, 30.9), ...track(100, 130)];
+    expect(detectDraughtChanges([r(0, 14, 30.9), r(110, 8)], port, never, left)).toHaveLength(0);
+    expect(detectDraughtChanges([r(0, 14, 30.9), r(130, 8)], port, never, left)).toHaveLength(1);
+  });
+  it("needs the ship tracked through the day before the change", () => {
+    // Entered the live zone from unseen waters an hour before the change, as ships approaching port often do.
+    expect(detectDraughtChanges([r(0, 8), r(1, 12)], port, never, () => track(0, 1))).toHaveLength(0);
+    expect(detectDraughtChanges([r(0, 8), r(30, 12)], port, never, () => track(0, 30))).toHaveLength(1);
+  });
+  it("checks for port calls from a day before the last sighting", () => {
+    const windows: [number, number][] = [];
+    detectDraughtChanges([r(0, 14, 30.9), r(120, 8)], port, (_, from, to) => { windows.push([from / H, to / H]); return false; }, () => track(70, 101));
+    expect(windows.map(([a, b]) => [Math.round(a), b])).toEqual([[77, 120]]);
+  });
+  it("lists only large changes since a date", () => {
+    expect(draughtPairs([r(0, 8), r(24, 12), r(48, 12.5), r(72, 7)])).toHaveLength(2);
+    expect(draughtPairs([r(0, 8), r(24, 12), r(48, 12.5), r(72, 7)], 60 * H)).toHaveLength(1);
+    expect(detectDraughtChanges([r(0, 8), r(24, 12)], port, never, atSea, 48 * H)).toHaveLength(0);
   });
 });

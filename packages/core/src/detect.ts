@@ -155,27 +155,56 @@ export function nearest(points: readonly NamedPoint[], maxNm: number): (p: Point
   };
 }
 
-/** Draught report rule. Values are documented in docs/DETECTORS.md. */
-export const DRAUGHT = { minChangeM: 1.5, minPortNm: 20, maxHoursBetween: 72 } as const;
-export interface DraughtReport { mmsi: number; ts: number; draught: number | null; lat: number; lon: number }
-export interface DraughtEvent { mmsi: number; ts: number; lat: number; lon: number; from: number; to: number; portNm: number | null }
 /**
- * A reported draught change of 1.5 m or more, where the report before it came at most 72 hours earlier, both reports were sent
- * 20 nm or more from any port, and the ship made no port call in between. Crews often update draught late, so the
- * 72-hour limit and the far-from-port test on both ends keep corrections made after leaving port from counting.
+ * Draught report rule. Values are documented in docs/DETECTORS.md. The daily job re-checks changes from the last `lookbackDays`:
+ * positions of every tanker are kept 7 days, so the 97 hours (72 + 24 + 1) before each re-checked change are still stored.
  */
-export function detectDraughtChanges(reports: readonly DraughtReport[], nearPort: (p: Point) => { nm: number } | null, calledPort: (mmsi: number, from: number, to: number) => boolean): DraughtEvent[] {
+export const DRAUGHT = { minChangeM: 1.5, minPortNm: 20, maxHoursBetween: 72, portBufferHours: 24, trackStartHours: 1, lookbackDays: 3 } as const;
+export interface DraughtReport { mmsi: number; ts: number; draught: number | null; lat: number; lon: number }
+export interface DraughtPair { mmsi: number; a: DraughtReport; b: DraughtReport }
+export interface Sighting { ts: number; lat: number; lon: number }
+export interface DraughtEvent { mmsi: number; ts: number; lat: number; lon: number; from: number; to: number; portNm: number | null }
+
+/** Consecutive draught reports from one ship that differ by `minChangeM` or more, the later one sent at or after `since`. */
+export function draughtPairs(reports: readonly DraughtReport[], since = -Infinity): DraughtPair[] {
   const by = new Map<number, DraughtReport[]>();
   for (const r of reports) if (r.draught !== null) by.set(r.mmsi, [...(by.get(r.mmsi) ?? []), r]);
-  const out: DraughtEvent[] = [];
+  const out: DraughtPair[] = [];
   for (const [mmsi, rs] of by) {
     rs.sort((a, b) => a.ts - b.ts);
     for (let i = 1; i < rs.length; i++) {
       const a = rs[i - 1] as DraughtReport, b = rs[i] as DraughtReport;
-      if (Math.abs((b.draught as number) - (a.draught as number)) < DRAUGHT.minChangeM || b.ts - a.ts > DRAUGHT.maxHoursBetween * HOUR) continue;
-      if (nearPort(a) || nearPort(b) || calledPort(mmsi, a.ts, b.ts)) continue;
-      out.push({ mmsi, ts: b.ts, lat: b.lat, lon: b.lon, from: a.draught as number, to: b.draught as number, portNm: null });
+      if (b.ts >= since && Math.abs((b.draught as number) - (a.draught as number)) >= DRAUGHT.minChangeM) out.push({ mmsi, a, b });
     }
+  }
+  return out;
+}
+
+/**
+ * A reported draught change of 1.5 m or more at sea. Reports are stored only when draught or destination changes, so the report
+ * before a change is often days old and was sent in port. The ship's last live position before the change, while it still
+ * reported the old draught, therefore stands in for that report when there is one. `track` gives the ship's live positions before
+ * the change. The change counts when:
+ * - the new report is 20 nm or more from any port;
+ * - the last sighting with the old draught came at most 72 hours before it;
+ * - the ship was tracked through the 24 hours before that sighting (first position within the first hour), every sighting from
+ *   then until the change was 20 nm or more from any port, and the ship made no port call in that time.
+ * Crews often update draught late or on approach to port, so these tests keep corrections made in port, just after leaving it,
+ * or soon after entering a live zone from unseen waters from counting. The live positions also catch recent port stays that
+ * Global Fishing Watch port visits, which run days behind, do not show yet.
+ */
+export function detectDraughtChanges(
+  reports: readonly DraughtReport[], nearPort: (p: Point) => { nm: number } | null, calledPort: (mmsi: number, from: number, to: number) => boolean,
+  track: (pair: DraughtPair) => readonly Sighting[] = () => [], since = -Infinity,
+): DraughtEvent[] {
+  const out: DraughtEvent[] = [];
+  for (const pair of draughtPairs(reports, since)) {
+    const { mmsi, a, b } = pair, before = [a, ...track(pair)].filter((s) => s.ts < b.ts).sort((x, y) => x.ts - y.ts);
+    const seen = before.filter((s) => s.ts >= a.ts).at(-1) ?? a, from = seen.ts - DRAUGHT.portBufferHours * HOUR;
+    const watched = before.filter((s) => s.ts >= from), tracked = (watched[0]?.ts ?? Infinity) <= from + DRAUGHT.trackStartHours * HOUR;
+    if (nearPort(b) || b.ts - seen.ts > DRAUGHT.maxHoursBetween * HOUR || !tracked) continue;
+    if (watched.some((s) => nearPort(s)) || calledPort(mmsi, from, b.ts)) continue;
+    out.push({ mmsi, ts: b.ts, lat: b.lat, lon: b.lon, from: a.draught as number, to: b.draught as number, portNm: null });
   }
   return out;
 }

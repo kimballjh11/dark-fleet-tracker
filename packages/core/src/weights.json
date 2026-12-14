@@ -1,69 +1,77 @@
 {
- "generated_at": "2026-12-14T17:47:40.315Z",
- "scale": 16.6273,
- "intercept": -2.5141,
+ "generated_at": "2026-12-14T20:33:21.027Z",
+ "scale": 14.5976,
+ "intercept": -3.0431,
  "weights": {
-  "age15": 1.0802,
-  "age20": 1.1644,
-  "flag_false": 0.6476,
-  "flag_black": 0.7557,
+  "age15": 1.3778,
+  "age20": 1.3913,
+  "flag_false": 1.1616,
+  "flag_black": 1.192,
   "flag_grey": 0,
-  "flag_ru": 0.6057,
+  "flag_ru": 1.1163,
   "flag_mismatch": 0,
-  "flag_changes": 0.4322,
-  "name_changes": 0.3017,
-  "shared_imo": 0.0212,
-  "exports_ru": 1.337,
-  "exports_sanctioned": 1.337,
-  "gaps": 0,
-  "gap_days": 0.0153,
-  "hub_days": 0.2942,
-  "offshore_days": 0.0152,
-  "no_port": 0.031,
-  "detentions": 0.394
+  "flag_changes": 0.4784,
+  "name_changes": 0.3046,
+  "shared_imo": 0.0664,
+  "exports_ru": 1.6035,
+  "exports_sanctioned": 1.6035,
+  "gaps": 0.0042,
+  "gap_days": 0,
+  "hub_days": 0.2231,
+  "offshore_days": 0.1009,
+  "no_port": 0.0217,
+  "detentions": 0.4085
  },
  "bands": {
-  "elevated": 63,
-  "watch": 45
+  "elevated": 69,
+  "watch": 47
  },
  "validation": {
   "fitted_on": "2026-12-14",
   "positives": 83,
-  "negatives": 2586,
-  "l2": 30,
+  "negatives": 2599,
+  "negatives_left_out_watchlisted": 50,
+  "l2": 10,
   "cv_auc_by_l2": {
-   "1": 0.891,
-   "3": 0.892,
-   "10": 0.894,
+   "1": 0.894,
+   "3": 0.895,
+   "10": 0.895,
    "30": 0.894,
-   "0.3": 0.89
+   "0.3": 0.894
   },
-  "cv_auc": 0.894,
+  "cv_auc": 0.895,
   "time_split": {
    "test_from": "2026-02-24",
    "test_positives": 28,
-   "auc": 0.855,
-   "flagged_watch_or_above_before_listing": "20/28"
+   "test_negatives": 868,
+   "auc": 0.854,
+   "bands_from_earlier_listings": {
+    "elevated": 70,
+    "watch": 50
+   },
+   "flagged_watch_or_above_before_listing": "18/28",
+   "unlisted_flagged_share": 0.129
   },
   "today": {
    "listed": 233,
-   "unlisted": 2636,
-   "auc_listed_vs_unlisted": 0.884,
-   "unlisted_elevated": 186,
-   "unlisted_watch": 197,
-   "listed_would_be_elevated_or_watch": "207/233"
+   "unlisted": 2649,
+   "auc_listed_vs_unlisted": 0.886,
+   "unlisted_elevated": 154,
+   "unlisted_watch": 229,
+   "listed_would_be_elevated_or_watch": "209/233"
   },
   "watchlist_check": {
+   "fit_negatives": 2649,
    "base_rate": 0.019,
-   "top50": 0.34,
+   "top50": 0.32,
    "top100": 0.25,
-   "top200": 0.17
+   "top200": 0.165
   },
   "pre_listing_scores": {
-   "listed_median": 63.1,
-   "listed_p25": 44.7,
-   "unlisted_median": 18.7,
-   "unlisted_p90": 49.5
+   "listed_median": 69.5,
+   "listed_p25": 47.4,
+   "unlisted_median": 21.1,
+   "unlisted_p90": 51.6
   }
  }
 }
