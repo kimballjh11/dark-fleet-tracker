@@ -33,7 +33,7 @@
 32. Close meetings, rule 2: under 0.12 nm, 2 kn or less, 2 hours or more, both 150 m+, 3 nm+ from ports and terminals, busy anchorages kept and tagged by place. Fixed points 6 per meeting, +14 with a listed tanker, cap 24, over 90 days.
 33. Hotspot loitering events (12 hours+) are stored only for ships in a band, to keep the map readable.
 34. REVIEW. Migration 5 (draught and destination changes, draught_change events) is written and tested locally but not applied: the live database password was rejected and the owner sets passwords. The detector skips draught until it is applied.
-35. The daily job uses scripts/fetch_gfw.ts (13 months) and no longer runs fetch_gfw.mjs or backfill_tracks.mjs, which timed out daily Dec 7 to 14. The old files are kept; deleting them is the owner's call.
+35. The daily job uses scripts/fetch_gfw.ts (13 months) and no longer runs fetch_gfw.mjs or backfill_tracks.mjs, which timed out daily Dec 7 to 14. The owner had both deleted on 2026-12-14.
 36. Pruning (decision 23) now deletes only findings the run re-checks inside their own windows. Ran with --prune on 2026-12-14: 9 events (6 old-rule close meetings).
 37. Weights and hotspots are refit by hand with scripts/fit_weights.ts, never by the daily job.
 38. Local Postgres was reinstalled into .tools/pg after the folder move (compiled paths). Next dev agent files (AGENTS.md) are switched off in next.config.ts.
