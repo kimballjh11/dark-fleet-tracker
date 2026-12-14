@@ -1,4 +1,5 @@
 # Progress
+Latest handoff for a new agent: docs/HANDOFF.md (December 14 pass: what changed, why, how to run it, next steps).
 ## Phase 0: done (GFW tested; partial go)
 ## Phase 1: done
 Migrations 1 to 3 were applied by hand in the Supabase SQL editor on 2026-12-02 (project emtruzveysefligcgmjd), so Supabase's migration history does not list them. Migrations 4 and 5 were applied the same way (5 on 2026-12-14).
