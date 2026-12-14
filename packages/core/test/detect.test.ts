@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectGaps, detectSpoof, detectSts, identityChanges, nm, score, type Pos, type ScoreInput, type Track } from "../src/index.js";
+import { detectDraughtChanges, detectGaps, detectSpoof, detectSts, identityChanges, nearest, nm, pointFromEwkb, type DraughtReport, type Pos, type Track } from "../src/index.js";
 const H = 3_600_000, M = 60_000;
 const p = (h: number, lat = 10.1, lon = 10.1, sog: number | null = 10): Pos => ({ ts: h * H, lat, lon, sog });
 const t = (mmsi: number, pts: Pos[]): Track => ({ mmsi, imo: null, pts });
@@ -18,17 +18,20 @@ describe("gaps", () => {
 });
 describe("ship to ship", () => {
   const ship = (id: number, hours: number, lon = 10, sog = 1): Track => t(id, Array.from({ length: hours * 6 + 1 }, (_, i) => p(i / 6, 10, lon, sog)));
-  it("fires at one hour, not below", () => {
-    expect(detectSts([ship(1, 1), ship(2, 1, 10.005)], [])).toHaveLength(1);
-    expect(detectSts([ship(1, 0.5), ship(2, 0.5, 10.005)], [])).toHaveLength(0);
+  it("fires at two hours, not below", () => {
+    expect(detectSts([ship(1, 2), ship(2, 2, 10.001)], [])).toHaveLength(1);
+    expect(detectSts([ship(1, 1.5), ship(2, 1.5, 10.001)], [])).toHaveLength(0);
   });
-  it("needs closeness and low speed", () => {
-    expect(detectSts([ship(1, 2), ship(2, 2, 10.02)], [])).toHaveLength(0);
-    expect(detectSts([ship(1, 2, 10, 4), ship(2, 2, 10.005, 4)], [])).toHaveLength(0);
+  it("needs ships alongside, not merely nearby, and slow", () => {
+    expect(detectSts([ship(1, 3), ship(2, 3, 10.002)], [])).toHaveLength(1);
+    expect(detectSts([ship(1, 3), ship(2, 3, 10.0025)], [])).toHaveLength(0);
+    expect(detectSts([ship(1, 3, 10, 2.5), ship(2, 3, 10.001, 2.5)], [])).toHaveLength(0);
   });
-  it("ignores ports and anchorages", () => {
-    expect(detectSts([ship(1, 2), ship(2, 2, 10.005)], [{ lat: 10.2, lon: 10 }])).toHaveLength(0);
-    expect(detectSts([1, 2, 3, 4, 5].map((i) => ship(i, 2, 10 + i / 1000)), [])).toHaveLength(0);
+  it("ignores berths but keeps busy anchorages, where transfer hubs are", () => {
+    expect(detectSts([ship(1, 3), ship(2, 3, 10.001)], [{ lat: 10.02, lon: 10 }])).toHaveLength(0);
+    expect(detectSts([ship(1, 3), ship(2, 3, 10.001)], [{ lat: 10.06, lon: 10 }])).toHaveLength(1);
+    expect(detectSts([1, 2, 3, 4, 5].map((i) => ship(i, 3, 10 + i * 0.004)), [])).toHaveLength(0);
+    expect(detectSts([1, 2, 3, 4, 5, 6].map((i) => ship(i, 3, 10 + Math.floor(i / 2) * 0.01 + (i % 2) * 0.001)), [])).toHaveLength(2);
   });
   it("splits runs broken by silence", () => expect(detectSts([1, 2].map((i) => t(i, [0, 10, 20, 90, 100, 110].map((m) => ({ ts: m * M, lat: 10, lon: 10, sog: 0 })))), [])).toHaveLength(0));
 });
@@ -46,13 +49,27 @@ it("ignores shipyard-to-owner changes on new ships", () => {
   const i = (mmsi: string, flag: string, name: string, from: string) => ({ mmsi, flag, name, from, to: from });
   expect(identityChanges([i("1", "CHN", "YARD 18", "2026-01-01"), i("2", "IDN", "OWNER", "2026-03-01")], Date.parse("2026-12-02"))).toEqual({ flags: 0, names: 0, mmsis: 0 });
 });
-describe("score", () => {
-  const z: ScoreInput = { listed: false, gfwGaps: 0, gfwGapHours: 0, sts: 0, flags: 0, names: 0, mmsis: 0 };
-  it("floors listed vessels but reports behavior separately", () => expect(score({ ...z, listed: true })).toMatchObject({ score: 80, behavior: 0, band: "listed" }));
-  it("bands at 30 and 60", () => {
-    expect(score(z).band).toBe("normal");
-    expect(score({ ...z, flags: 2 }).band).toBe("watch");
-    expect(score({ ...z, flags: 3, sts: 2 }).band).toBe("elevated");
+it("reads PostGIS points as PostgREST returns them", () => {
+  expect(pointFromEwkb("0101000020E610000073D712F241EB374062FBB64DDE014E40")).toEqual({ lat: expect.closeTo(60.0146, 3) as number, lon: expect.closeTo(23.9190, 3) as number });
+  expect(pointFromEwkb("0101000000000000000000F03F0000000000000040")).toEqual({ lat: 2, lon: 1 });
+  expect(pointFromEwkb("0102000020E6100000")).toBeNull();
+  expect(pointFromEwkb(null)).toBeNull();
+});
+it("finds the nearest named point within range", () => {
+  const near = nearest([{ name: "A", lat: 10, lon: 10 }, { name: "B", lat: 10.5, lon: 10 }], 20);
+  expect(near({ lat: 10.4, lon: 10 })?.name).toBe("B");
+  expect(near({ lat: 12, lon: 10 })).toBeNull();
+});
+describe("draught change at sea", () => {
+  const r = (h: number, draught: number, lat = 30): DraughtReport => ({ mmsi: 1, ts: h * 3_600_000, draught, lat, lon: 30 });
+  const port = nearest([{ name: "P", lat: 31, lon: 30 }], 20), never = (): boolean => false;
+  it("fires on 1.5 m within 72 hours, far from port", () => {
+    expect(detectDraughtChanges([r(0, 8), r(24, 12)], port, never)).toHaveLength(1);
+    expect(detectDraughtChanges([r(0, 8), r(24, 9.4)], port, never)).toHaveLength(0);
+    expect(detectDraughtChanges([r(0, 8), r(80, 12)], port, never)).toHaveLength(0);
   });
-  it("has no component for live gaps or position jumps", () => expect(Object.keys(score(z).components).sort()).toEqual(["behavior", "gfw_gaps", "identity", "sanctions", "sts"]));
+  it("ignores changes reported near a port or across a port call", () => {
+    expect(detectDraughtChanges([r(0, 8, 30.9), r(24, 12)], port, never)).toHaveLength(0);
+    expect(detectDraughtChanges([r(0, 8), r(24, 12)], port, () => true)).toHaveLength(0);
+  });
 });

@@ -1,4 +1,4 @@
-import { loadEnv } from "../packages/core/src/config.ts";
+import { loadEnv } from "../packages/core/src/config.js";
 const env = loadEnv();
 const h = { apikey: env.SUPABASE_SERVICE_ROLE_KEY };
 export const get = async (p: string) => (await fetch(`${env.SUPABASE_URL}/rest/v1/${p}`, { headers: h })).json();

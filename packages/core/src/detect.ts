@@ -2,8 +2,8 @@
 export const T = {
   gapHours: 12, gapMinReportsBefore: 6, gapPriorHours: 24,
   coverageCellDeg: 0.5, coverageMinVessels: 10, coverageMaxExitRate: 0.1,
-  stsNm: 0.5, stsMaxKn: 3, stsMinHours: 1, stsPortNm: 20, stsMaxStepMin: 45, stsPairMin: 12,
-  anchorageCellDeg: 0.1, anchorageMinVessels: 5, anchorageMaxKn: 1,
+  // Alongside, not merely nearby: ships transferring cargo lie under about 0.1 nm apart; anchored neighbours keep 0.2 nm or more.
+  stsNm: 0.12, stsMaxKn: 2, stsMinHours: 2, stsPortNm: 3, stsMaxStepMin: 45, stsPairMin: 12, stsMinLengthM: 150, stsLookbackDays: 7,
   spoofKn: 30, spoofMinNm: 10, spoofMinMinutes: 2, spoofMaxHours: 6, jamCellDeg: 1, jamMinVessels: 3,
   identityMonths: 12, newbuildMonths: 24,
 } as const;
@@ -48,14 +48,11 @@ export function detectGaps(tracks: readonly Track[], minHours: number = T.gapHou
   return { kept, dropped: raw.length - kept.length };
 }
 
-export function anchorages(tracks: readonly Track[]): Set<string> {
-  const m = new Map<string, Set<number>>();
-  for (const t of tracks) for (const p of t.pts) if (p.sog !== null && p.sog <= T.anchorageMaxKn) add(m, cell(p, T.anchorageCellDeg), t.mmsi);
-  return new Set([...m].filter(([, s]) => s.size >= T.anchorageMinVessels).map(([c]) => c));
-}
-
+/**
+ * Two tankers alongside at low speed for hours, away from berths. Busy anchorages are not excluded: transfer hubs are anchorages,
+ * so meetings are tagged by place afterwards (hub, near a port, open sea) instead of being dropped. Callers pass large tankers only.
+ */
 export function detectSts(tracks: readonly Track[], ports: readonly Point[]): StsEvent[] {
-  const busy = anchorages(tracks);
   const portGrid = new Map<string, Point[]>();
   for (const p of ports) { const k = cell(p, 1); portGrid.set(k, [...(portGrid.get(k) ?? []), p]); }
   const nearPort = (p: Point): boolean => {
@@ -64,7 +61,7 @@ export function detectSts(tracks: readonly Track[], ports: readonly Point[]): St
   };
   const slot = T.stsPairMin * 60_000, grid = new Map<string, { m: number; p: Pos }[]>();
   for (const t of tracks) for (const p of t.pts) {
-    if (p.sog === null || p.sog > T.stsMaxKn || busy.has(cell(p, T.anchorageCellDeg)) || nearPort(p)) continue;
+    if (p.sog === null || p.sog > T.stsMaxKn || nearPort(p)) continue;
     const k = `${Math.floor(p.ts / slot)}|${cell(p, 0.05)}`;
     const g = grid.get(k); if (g) g.push({ m: t.mmsi, p }); else grid.set(k, [{ m: t.mmsi, p }]);
   }
@@ -130,15 +127,55 @@ export function identityChanges(ids: readonly Identity[], now: number): { flags:
   return n;
 }
 
-/** Live gaps and position jumps are deliberately not scored: calibration showed they track receiver coverage and regional interference. */
-export interface ScoreInput { listed: boolean; gfwGaps: number; gfwGapHours: number; sts: number; flags: number; names: number; mmsis: number }
-export function score(x: ScoreInput): { score: number; behavior: number; band: "listed" | "elevated" | "watch" | "normal"; components: Record<string, number> } {
-  const cap = (v: number, m: number): number => Math.min(m, v);
-  const c = {
-    gfw_gaps: cap(x.gfwGaps * 12 + x.gfwGapHours / 24, 30), sts: cap(x.sts * 10, 20),
-    identity: cap(x.flags * 15 + x.names * 8 + Math.max(0, x.mmsis - x.flags) * 5, 40),
+/** Reads a point from PostGIS extended well-known binary, the hex form PostgREST returns for geography columns. */
+export function pointFromEwkb(hex: string | null | undefined): Point | null {
+  if (!hex || hex.length < 42 || !/^[0-9a-fA-F]+$/.test(hex)) return null;
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.slice(2 * i, 2 * i + 2), 16);
+  const v = new DataView(bytes.buffer), le = bytes[0] === 1, type = v.getUint32(1, le);
+  if ((type & 0xff) !== 1) return null;
+  const off = 5 + (type & 0x20000000 ? 4 : 0);
+  if (bytes.length < off + 16) return null;
+  const lon = v.getFloat64(off, le), lat = v.getFloat64(off + 8, le);
+  return Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : null;
+}
+
+export interface NamedPoint extends Point { name: string }
+/** Nearest named point within `maxNm`, using a one-degree grid. */
+export function nearest(points: readonly NamedPoint[], maxNm: number): (p: Point) => (NamedPoint & { nm: number }) | null {
+  const grid = new Map<string, NamedPoint[]>();
+  for (const q of points) { const k = cell(q, 1); grid.set(k, [...(grid.get(k) ?? []), q]); }
+  return (p) => {
+    let best: (NamedPoint & { nm: number }) | null = null;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of grid.get(`${Math.floor(p.lat) + i}_${Math.floor(p.lon) + j}`) ?? []) {
+      const d = nm(p, q);
+      if (d <= maxNm && (!best || d < best.nm)) best = { ...q, nm: d };
+    }
+    return best;
   };
-  const behavior = Math.round(cap(Object.values(c).reduce((a, b) => a + b, 0), 100) * 10) / 10;
-  const total = x.listed ? Math.max(80, behavior) : behavior;
-  return { score: total, behavior, band: x.listed ? "listed" : behavior >= 60 ? "elevated" : behavior >= 30 ? "watch" : "normal", components: { ...c, sanctions: x.listed ? 80 : 0, behavior } };
+}
+
+/** Draught report rule. Values are documented in docs/DETECTORS.md. */
+export const DRAUGHT = { minChangeM: 1.5, minPortNm: 20, maxHoursBetween: 72 } as const;
+export interface DraughtReport { mmsi: number; ts: number; draught: number | null; lat: number; lon: number }
+export interface DraughtEvent { mmsi: number; ts: number; lat: number; lon: number; from: number; to: number; portNm: number | null }
+/**
+ * A reported draught change of 1.5 m or more, where the report before it came at most 72 hours earlier, both reports were sent
+ * 20 nm or more from any port, and the ship made no port call in between. Crews often update draught late, so the
+ * 72-hour limit and the far-from-port test on both ends keep corrections made after leaving port from counting.
+ */
+export function detectDraughtChanges(reports: readonly DraughtReport[], nearPort: (p: Point) => { nm: number } | null, calledPort: (mmsi: number, from: number, to: number) => boolean): DraughtEvent[] {
+  const by = new Map<number, DraughtReport[]>();
+  for (const r of reports) if (r.draught !== null) by.set(r.mmsi, [...(by.get(r.mmsi) ?? []), r]);
+  const out: DraughtEvent[] = [];
+  for (const [mmsi, rs] of by) {
+    rs.sort((a, b) => a.ts - b.ts);
+    for (let i = 1; i < rs.length; i++) {
+      const a = rs[i - 1] as DraughtReport, b = rs[i] as DraughtReport;
+      if (Math.abs((b.draught as number) - (a.draught as number)) < DRAUGHT.minChangeM || b.ts - a.ts > DRAUGHT.maxHoursBetween * HOUR) continue;
+      if (nearPort(a) || nearPort(b) || calledPort(mmsi, a.ts, b.ts)) continue;
+      out.push({ mmsi, ts: b.ts, lat: b.lat, lon: b.lon, from: a.draught as number, to: b.draught as number, portNm: null });
+    }
+  }
+  return out;
 }

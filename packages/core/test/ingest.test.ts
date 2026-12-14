@@ -62,6 +62,23 @@ it("records an identity change for the same IMO", async () => {
   expect((await db.query("select mmsi::int, flag from public.vessels where imo = '9187629'")).rows).toEqual([{ mmsi: 202, flag: "BB" }]);
   expect(await count("public.vessel_identity_history h join public.vessels v on v.id = h.vessel_id where v.imo = '9187629'")).toBe(2);
 });
+it("stores draught and destination only when they change", async () => {
+  const f = (draught: number, destination: string, seen: string) => ({ features: [{ geometry: { type: "Point", coordinates: [25, 60] }, properties: { kind: "vessel", mmsi: 301, imo: 9187655, type: 80, draught, destination, seen, source: "digitraffic" } }] });
+  await snap(f(8.5, "primorsk", "2026-12-02T20:00:00Z"));
+  await snap(f(8.5, "primorsk", "2026-12-02T21:00:00Z"));
+  await snap(f(12.1, "primorsk", "2026-12-02T22:00:00Z"));
+  await snap(f(99, "primorsk", "2026-12-02T22:10:00Z"));
+  const r = await db.query("select draught, destination from public.voyage_reports where mmsi = 301 order by ts");
+  expect(r.rows.map((x) => [x.draught === null ? null : Number(Number(x.draught).toFixed(1)), x.destination])).toEqual([[8.5, "PRIMORSK"], [12.1, "PRIMORSK"], [null, "PRIMORSK"]]);
+  const c = await db.query("select mmsi::int, draught, lat, lon from public.voyage_changes(36500) where mmsi = 301");
+  expect(c.rows).toHaveLength(3);
+  expect(c.rows[0]).toMatchObject({ mmsi: 301, lat: 60, lon: 25 });
+});
+it("allows draught change events", async () => {
+  await db.query("insert into public.vessels (imo) values ('9000001') on conflict do nothing");
+  await db.query("insert into public.events (type, vessel_id, start_ts, confidence, source, dedupe_key) select 'draught_change', id, now(), 0.4, 'openwaters', 'draught:t' from public.vessels where imo = '9000001'");
+  await expect(db.query("insert into public.events (type, vessel_id, start_ts, confidence, source, dedupe_key) select 'port_call', id, now(), 0.4, 'x', 'pc:t' from public.vessels where imo = '9000001'")).rejects.toThrow(/events_type_check/);
+});
 it("rejects an error payload", async () => expect(snap({ error: "x" })).rejects.toThrow(/FeatureCollection/));
 it("retention keeps listed vessels longer and drops the rest", async () => {
   await db.query("truncate public.positions");

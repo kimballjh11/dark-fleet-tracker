@@ -1,5 +1,5 @@
 /** Checks table permissions on the live project. Writes one probe row with the service key, then removes it. */
-import { loadEnv } from "../packages/core/src/config.ts";
+import { loadEnv } from "../packages/core/src/config.js";
 const env = loadEnv();
 async function call(key: string, method: string, path: string, body?: unknown) {
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {

@@ -1,6 +1,6 @@
 /** Upserts sanctions; loads ports only into an empty table, so re-runs add no duplicates. */
 import { readFileSync } from "node:fs";
-import { loadEnv } from "../packages/core/src/config.ts";
+import { loadEnv } from "../packages/core/src/config.js";
 const env = loadEnv();
 const h = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, "content-type": "application/json" };
 const url = (p: string) => `${env.SUPABASE_URL}/rest/v1/${p}`;

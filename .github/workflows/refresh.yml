@@ -8,7 +8,7 @@ concurrency: { group: refresh, cancel-in-progress: false }
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -20,9 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: pnpm install --frozen-lockfile
-      - run: mkdir -p fixtures/private/tracks
+      - run: mkdir -p fixtures/private/gfw
       - run: bash scripts/download_reference.sh "$RUNNER_TEMP/ref" fixtures/private
       - run: pnpm exec tsx scripts/load_reference_data.ts --prune
-      - run: node scripts/fetch_gfw.mjs
-      - run: node scripts/backfill_tracks.mjs
+      # Scoring looks back 12 months; one extra month covers port calls that started before the window.
+      - run: pnpm exec tsx scripts/fetch_gfw.ts --since "$(date -u -d '13 months ago' +%F)"
       - run: pnpm exec tsx scripts/detect.ts --write --prune
