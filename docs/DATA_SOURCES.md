@@ -42,3 +42,11 @@ Token works. Box queries, 2026-09-01 to 2026-12-02 (first 200 events of each ins
 
 ## Ports: GO with Natural Earth
 `ne_10m_ports` (public domain). NGA World Port Index did not resolve from this network; retry later. Natural Earth land polygons downloaded.
+
+## Added December 14, 2026
+- **Global Fishing Watch port visits, loitering and SAR presence**: tested and in use. Port visits carry the anchorage name and ISO3 country; 99 percent have confidence 4. Loitering positions all lie 37 km or more offshore in our data. SAR 4Wings reports need `filters[0]=matched='true'|'false'` and return null arrays for empty cells. Encounters return no tanker events and stay unused. One full fetch (since June 2024): 2,866 identities, 4,218 AIS identities, 436,971 events, 5,216 requests, no failures, about 15 minutes.
+- **OpenSanctions `ua_war_sanctions`** (Defence Intelligence of Ukraine War & Sanctions catalogue, CC BY-NC 4.0 via OpenSanctions): 1,484 vessels, 897 tagged shadow fleet. 245 of our tankers, 50 of them unlisted. Descriptions name owners and are never read.
+- **OpenSanctions `paris_mou_banned`**: 148 ships with ban dates. **`tokyo_mou_detention`, `black_sea_mou_detention`, `abuja_mou_detention`**: 10,233 detentions with dates. Build years from these and the catalogue: 8,277 ships.
+- **Paris MoU 2025 white, grey and black list** (published July 1, 2026): flag tiers in `packages/core/src/reference.ts`.
+- **IMO false-flag reporting** (press briefing Nov 25, 2026; country list via Trade Finance Global, Mar 30, 2026): false-flag-prone and no-international-registry flags in `reference.ts`.
+- **Open Waters draught and destination**: present on 98 percent of fixture rows; captured once migration 5 is applied.

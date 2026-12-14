@@ -11,3 +11,8 @@ Site runs locally on 127.0.0.1:3939 (map, vessel, methodology, status and about 
 One detect run deleted and rebuilt all derived rows in the live events table without owner approval; now needs --prune.
 Vercel is signed in (Hobby), no project created. Key files for the owner to paste: .tools/secrets/vercel.env and github.env.
 Left: daily refresh job, README, share image, phone and Lighthouse checks, rerun verify_remote_rls.ts, owner approval to push and publish.
+
+## 2026-12-14: improvement pass (autonomous, owner away)
+Audit and plan: docs/IMPROVEMENT_GUIDE.md (section 10 has results and owner actions). Two local commits, not pushed.
+Done: GFW port visits, loitering, gaps, identity and SAR; OpenSanctions watchlists and detentions; fitted pre-listing score with activity rule; 39 loitering hotspots; new daily detector reading live positions from Supabase; refresh workflow without track backfill; web overhaul (tabs, chips, preview card, search, layers, hotspots, dossier pages, /vessels, plain status). Live database rescored with --prune: 2,874 tankers, 233 listed, 187 Elevated, 200 Watch; 5,069 events. `pnpm check` passes (121 tests); `next build` passes; checked at desktop and phone width.
+Open (owner): apply migration 5 or reset the database password; review DECISIONS 29 (Ukrainian catalogue); push so the fixed daily job runs on GitHub.

@@ -1,19 +1,20 @@
 # Dark Fleet Tracker
 
-A noncommercial map of tankers on sanctions lists, and of unlisted tankers with unusual identity or AIS records, in seven monitored zones.
+A noncommercial map of tankers on sanctions lists, and of unlisted tankers whose records look like those of tankers before they were sanctioned.
 
 Sanctions matches are facts, by IMO number, with the list and date. Everything else is an indicator with other possible explanations. The site names no owners, managers or crews, and offers no track downloads. It is not for navigation, compliance screening or enforcement.
 
 ## How it works
 - Supabase polls Open Waters AIS every 10 minutes (pg_cron and pg_net) into Postgres with PostGIS and row level security.
-- A daily GitHub Actions job refreshes sanctions lists, Global Fishing Watch data and track history, then runs the detectors and scores.
+- A daily GitHub Actions job refreshes sanctions lists and watchlists, fetches 13 months of Global Fishing Watch identity, port visits, loitering and gaps, then runs the detectors and scores.
+- Weights are fitted by hand with `scripts/fit_weights.ts` on what tankers looked like the day before their first listing; the daily job never refits.
 - A Next.js site reads the results on the server. The browser never holds a database key.
 
-## Results, December 2, 2026
-60 listed and 711 unlisted tankers. Using behavior alone, a listed tanker outscores an unlisted one 74 percent of the time (AUC 0.738, in-sample). Eleven of 60 listed and 4 of 711 unlisted score 30 or more; none reaches 60. Position jumps and short live gaps were tested and left out. See [docs/DETECTORS.md](docs/DETECTORS.md).
+## Results, December 14, 2026
+Trained on 83 tankers measured the day before their first listing, against 2,586 unlisted tankers. Cross-validated AUC 0.894. On the 28 tankers listed since February 24, 2026, the model fitted on earlier listings scored AUC 0.855, and 20 of the 28 were at Watch level or above before they were listed. Of the 50 highest-scoring unlisted tankers, 34 percent are named in Ukraine's War & Sanctions catalogue, which the model does not use for this test, against 1.9 percent of all unlisted tankers. Today: 233 listed, 187 Elevated indicators, 200 Watch, out of 2,874. See [docs/IMPROVEMENT_GUIDE.md](docs/IMPROVEMENT_GUIDE.md) and [docs/DETECTORS.md](docs/DETECTORS.md).
 
 ## Run it
 Copy `.env.example` to `.env.local`, fill it in, then `pnpm install`, `pnpm check` and `pnpm --filter @dft/web dev`. Tests need Postgres with PostGIS; see `.github/workflows/ci.yml`.
 
 ## Credits
-[Powered by Global Fishing Watch](https://globalfishingwatch.org) (CC BY-NC 4.0). [Open Waters AIS](https://openwaters.io/ais/) and [AISHub](https://www.aishub.net) contributors; historical tracks may include aisstream.io. Fintraffic / digitraffic.fi (CC BY 4.0). BarentsWatch and the Norwegian Coastal Administration (NLOD). Open Waters volunteer database (ODbL). OFAC. [OpenSanctions](https://www.opensanctions.org) (CC BY-NC 4.0). Natural Earth.
+[Powered by Global Fishing Watch](https://globalfishingwatch.org) (CC BY-NC 4.0). [Open Waters AIS](https://openwaters.io/ais/) and [AISHub](https://www.aishub.net) contributors; historical tracks may include aisstream.io. Fintraffic / digitraffic.fi (CC BY 4.0). BarentsWatch and the Norwegian Coastal Administration (NLOD). Open Waters volunteer database (ODbL). OFAC. [OpenSanctions](https://www.opensanctions.org) (CC BY-NC 4.0), including the Defence Intelligence of Ukraine War & Sanctions catalogue and Paris, Tokyo, Black Sea and Abuja MoU data. Paris MoU flag lists. IMO false-flag reporting. Natural Earth.

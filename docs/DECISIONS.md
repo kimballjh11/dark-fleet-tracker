@@ -22,3 +22,18 @@
 21. UK, EU, Canada, Switzerland and UN listings added with dates from OpenSanctions; EU needs two sources.
 22. Identity changes are ignored on ships with under 24 months of identity records (shipyard-to-owner false positives).
 23. detect.ts never deletes stored events unless run with --prune, which needs owner approval. Owner approved 2026-12-02 for the daily job: delisted sanctions rows and stale events.
+24. 2026-12-14 improvement pass (owner asked for it and was away; items marked REVIEW need a look). Scoring is fitted on each tanker's record before its first listing. Listings add no points: the listed floor of 80 is gone. Listed stays a separate, factual band. Supersedes the score rules in decision 8 and DETECTORS.md of Dec 2.
+25. Bands come from the fit: Elevated indicators at the median pre-listing score of sanctioned tankers, Watch at the 25th percentile. Both need at least 10 points of observed activity (not age, flag or detentions).
+26. An export voyage is a GFW port visit (confidence 3+) in Russia, Iran, Venezuela or North Korea whose next visit is in another country. Domestic shuttles do not count. Syria left out.
+27. The Russian flag counts only for ocean-going tankers (120 m+, or 5,000 GT+ when length is unknown). Before this, small domestic Russian tankers topped the list.
+28. Voyages from Iran, Venezuela or North Korea weigh at least as much as voyages from Russia (judgment: few training examples).
+29. REVIEW. Third-party watchlists add fixed points and are never fitted or shown as listings: War & Sanctions catalogue shadow fleet 25, vessel of interest 10; Paris MoU ban 10. The catalogue is credited to the Defence Intelligence of Ukraine as a party to the war. Its descriptions, which name owners, are never read.
+30. Port state detentions (Tokyo, Black Sea, Abuja MoU, 5 years) are a profile indicator, labelled as safety findings.
+31. Loitering hotspots are derived from data (4+ different sanctioned tankers in a 0.25 degree cell over 24 months, neighbours merged, self-exclusion) and named from a fixed table. Satellite radar counts are shown as context, not scored. "Hotspot" replaces "transfer hub" in all wording: the data shows waiting, not transfers.
+32. Close meetings, rule 2: under 0.12 nm, 2 kn or less, 2 hours or more, both 150 m+, 3 nm+ from ports and terminals, busy anchorages kept and tagged by place. Fixed points 6 per meeting, +14 with a listed tanker, cap 24, over 90 days.
+33. Hotspot loitering events (12 hours+) are stored only for ships in a band, to keep the map readable.
+34. REVIEW. Migration 5 (draught and destination changes, draught_change events) is written and tested locally but not applied: the live database password was rejected and the owner sets passwords. The detector skips draught until it is applied.
+35. The daily job uses scripts/fetch_gfw.ts (13 months) and no longer runs fetch_gfw.mjs or backfill_tracks.mjs, which timed out daily Dec 7 to 14. The old files are kept; deleting them is the owner's call.
+36. Pruning (decision 23) now deletes only findings the run re-checks inside their own windows. Ran with --prune on 2026-12-14: 9 events (6 old-rule close meetings).
+37. Weights and hotspots are refit by hand with scripts/fit_weights.ts, never by the daily job.
+38. Local Postgres was reinstalled into .tools/pg after the folder move (compiled paths). Next dev agent files (AGENTS.md) are switched off in next.config.ts.
