@@ -171,7 +171,7 @@ Numbers from the evening refit of December 14 (decisions 39 to 41). The morning'
   * geography columns come back as EWKB hex; decode them with `pointFromEwkb` in `packages/core/src/detect.ts`
 * **Dev server:**
   * Start it on its own port: `cd apps/web && node copy-worker.mjs && pnpm exec next dev -p 3940 -H 127.0.0.1`.
-  * Port 3939 is often taken by an older copy of this project in another folder, which runs an old build with `next start`. Leave it alone.
+  * Port 3939 runs this folder's production build with `next start` (log in `.tools/web.log`). The owner had it restarted on December 14. It does not reload: after a change, run `pnpm --filter @dft/web build` and restart it, or check the change on a dev server on another port.
   * `next dev` rewrites `apps/web/next-env.d.ts`. Run `git checkout -- apps/web/next-env.d.ts` before committing.
   * `next.config.ts` turns off the generated `AGENTS.md` files.
 * **Data licensing (from `CLAUDE.md`):**
